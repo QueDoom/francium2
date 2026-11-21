@@ -7,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.prickle.FranciumConfigs;
 import net.quedoom.francium.init.ModBlocks;
+import net.quedoom.francium.init.ModCreativeModeTabs;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.BedrockCrushingRecipe;
@@ -230,7 +231,9 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         qtTranslationBuilder.auto(ModBlocks.ALLOWED_WAXED_CUT_COPPER_SLAB);
         qtTranslationBuilder.auto(ModBlocks.ALLOWED_GOLD_BLOCK);
 
-        qtTranslationBuilder.translateAllTabs();
+        qtTranslationBuilder.auto(ModCreativeModeTabs.FRANCIUM_TAB_KEY);
+        qtTranslationBuilder.auto(ModCreativeModeTabs.ALLOWED_BLOCKS_TAB_KEY);
+        qtTranslationBuilder.auto(ModCreativeModeTabs.OH_MY_METEORS_KEY);
 
         // API
         qtTranslationBuilder.builder().add(Francium.MOD_ID + ".options", "Options");

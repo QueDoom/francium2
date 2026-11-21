@@ -1,10 +1,13 @@
 package net.quedoom.francium.init;
 
+import me.emafire003.dev.ohmymeteors.blocks.OMMBlocks;
+import me.emafire003.dev.ohmymeteors.items.OMMItems;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.Francium;
 import net.quedoom.quet.init.QueTCreativeTab;
+import net.quedoom.quet.init.QueTTag;
 
 public class  ModCreativeModeTabs {
     private static final QueTCreativeTab Q = new QueTCreativeTab(Francium.MOD_ID);
@@ -269,9 +272,22 @@ public class  ModCreativeModeTabs {
         output.accept(ModBlocks.ALLOWED_WAXED_CUT_COPPER_SLAB);
     });
 
+    public static final ResourceKey<CreativeModeTab> OH_MY_METEORS_KEY = Q.create("oh_my_meteors");
+
+    public static final CreativeModeTab OH_MY_METEORS = Q.register(OMMBlocks.BASIC_METEOR_LASER.asItem(), "oh_my_meteors", (parameters, output) -> {
+        output.accept(OMMBlocks.BASIC_METEOR_LASER);
+        output.accept(OMMBlocks.ADVANCED_METEOR_LASER);
+        output.accept(OMMBlocks.METEORIC_ROCK);
+        output.accept(OMMItems.METEORIC_CHUNK);
+        output.accept(OMMItems.METEORIC_ALLOY);
+        output.accept(OMMItems.FOCUSING_LENSES);
+        output.accept(OMMItems.METEOR_CAT_SPAWN_EGG);
+    });
+
     public static void registerTabs() {
         QueTCreativeTab.connectEntries(FRANCIUM_TAB, FRANCIUM_TAB_KEY);
         QueTCreativeTab.connectEntries(ALLOWED_BLOCKS_TAB, ALLOWED_BLOCKS_TAB_KEY);
+        QueTCreativeTab.connectEntries(OH_MY_METEORS, OH_MY_METEORS_KEY);
     }
 
 }
