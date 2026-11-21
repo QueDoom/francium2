@@ -103,7 +103,7 @@ public class AncientBunsBlock extends Block {
         };
     }
 
-    private static int trueProperties(BlockState state) {
+    public static int trueProperties(BlockState state) {
         return getShownBuns(state).size();
     }
 }

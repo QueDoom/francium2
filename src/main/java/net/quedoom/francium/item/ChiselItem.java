@@ -97,6 +97,9 @@ public class ChiselItem extends Item {
             particle = false;
             destroy = false;
         }
+        if (state.is(ModBlocks.ANCIENT_BUNS)) {
+            drop = ModItems.ANCIENT_BUN.getDefaultInstance().copyWithCount(AncientBunsBlock.trueProperties(state));
+        }
 
         ChiselItem.mixinPlace();
 
