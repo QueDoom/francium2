@@ -16,6 +16,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,6 +27,7 @@ import net.quedoom.francium.block.entity.BlockContainingEntity;
 import net.quedoom.francium.block.entity.BlockContainingItemsEntity;
 import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
 import net.quedoom.francium.init.ModBlocks;
+import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.util.EighthsEatableOctant;
 
@@ -99,6 +101,9 @@ public class ChiselItem extends Item {
         }
         if (state.is(ModBlocks.ANCIENT_BUNS)) {
             drop = ModItems.ANCIENT_BUN.getDefaultInstance().copyWithCount(AncientBunsBlock.trueProperties(state));
+        }
+        if (state.is(Blocks.PISTON_HEAD)) {
+            drop = ItemStack.EMPTY;
         }
 
         ChiselItem.mixinPlace();
