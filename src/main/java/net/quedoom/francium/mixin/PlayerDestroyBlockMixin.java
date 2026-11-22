@@ -82,7 +82,7 @@ public class PlayerDestroyBlockMixin {
             if (destroyedWith.is(ItemTags.HOES)) {
                 level.setBlockAndUpdate(pos, Blocks.FARMLAND.defaultBlockState());
                 ci.cancel();
-            } else if (destroyedWith.is(ItemTags.SHOVELS)) {
+            } else if (destroyedWith.is(ItemTags.SHOVELS) && !state.is(Blocks.DIRT_PATH)) {
                 level.setBlockAndUpdate(pos, Blocks.DIRT_PATH.defaultBlockState());
                 ci.cancel();
             } else {
