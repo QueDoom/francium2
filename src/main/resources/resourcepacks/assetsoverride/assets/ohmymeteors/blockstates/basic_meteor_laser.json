@@ -1,0 +1,16 @@
+{
+  "multipart": [
+    {
+      "when": { "firing": "false", "in_cooldown": "false" },
+      "apply": { "model": "ohmymeteors:block/basic_meteor_laser" }
+    },
+    {
+      "when": { "firing": "true" },
+      "apply": { "model": "ohmymeteors:block/basic_meteor_laser_firing" }
+    },
+    {
+      "when": { "firing": "false", "in_cooldown": "true" },
+      "apply": { "model": "ohmymeteors:block/basic_meteor_laser_cooldown" }
+    }
+  ]
+}

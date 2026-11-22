@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "I":  "minecraft:iron_ingot",
+    "L": "ohmymeteors:focusing_lenses",
+    "D": "minecraft:daylight_detector",
+    "O": "minecraft:observer",
+    "R": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "ILI",
+    "IDI",
+    "ROR"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ohmymeteors:basic_meteor_laser"
+  }
+}

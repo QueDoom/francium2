@@ -1,0 +1,12 @@
+{
+  "type": "francium_2:obsidian_mixing",
+  "firstItem": "ohmymeteors:meteoric_chunk",
+  "secondItem": "minecraft:iron_ingot",
+  "thirdItem": "minecraft:iron_ingot",
+  "fourthItem": "ohmymeteors:meteoric_chunk",
+  "result": {
+    "id": "ohmymeteors:meteoric_alloy",
+    "count": 2
+  },
+  "time": 100
+}

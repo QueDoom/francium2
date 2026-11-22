@@ -70,6 +70,6 @@ public class Francium implements ModInitializer {
 
 		FlammableBlockRegistry.getDefaultInstance().add(Blocks.CACTUS, 5, 5);
 
-		packs.add("generic", "tools", "armor");
+		packs.add("dataoverride", "assetsoverride", "tools", "armor");
 	}
 }

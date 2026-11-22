@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+
+  "key": {
+    "S": "minecraft:lime_stained_glass",
+    "Q": "minecraft:quartz",
+    "P": "francium_2:plastic_sheet"
+  },
+  "pattern": [
+    " S ",
+    "SQS",
+    "PPP"
+  ],
+  "result": {
+    "count": 1,
+    "id": "ohmymeteors:focusing_lenses"
+  }
+}
