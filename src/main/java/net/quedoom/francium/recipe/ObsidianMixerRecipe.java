@@ -23,7 +23,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class ObsidianMixerRecipe implements Recipe<ObsidianMixerRecipeInput> {
+public record ObsidianMixerRecipe(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem,
+                                  Ingredient fourthItem, int time,
+                                  ItemStackTemplate result) implements Recipe<ObsidianMixerRecipeInput> {
     public static final MapCodec<ObsidianMixerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Ingredient.CODEC.fieldOf("firstItem").forGetter(ObsidianMixerRecipe::firstItem),
@@ -54,40 +56,8 @@ public class ObsidianMixerRecipe implements Recipe<ObsidianMixerRecipeInput> {
             ObsidianMixerRecipe::new
     );
 
-    private final Ingredient firstItem, secondItem, thirdItem, fourthItem;
-    private final int time;
-    private final ItemStackTemplate result;
-
-    public ObsidianMixerRecipe(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem, Ingredient fourthItem, int time, ItemStackTemplate result) {
-        this.firstItem = firstItem;
-        this.secondItem = secondItem;
-        this.thirdItem = thirdItem;
-        this.fourthItem = fourthItem;
-        this.time = time;
-        this.result = result;
-    }
-
-    public Ingredient firstItem() {
-        return firstItem;
-    }
-    public Ingredient secondItem() {
-        return secondItem;
-    }
-    public Ingredient thirdItem() {
-        return thirdItem;
-    }
-    public Ingredient fourthItem() {
-        return fourthItem;
-    }
-    public int time() {
-        return time;
-    }
-    public ItemStackTemplate result() {
-        return result;
-    }
-
     public static Optional<RecipeHolder<ObsidianMixerRecipe>> find(Level level, ObsidianMixerEntity entity) {
-        if (!(level instanceof ServerLevel server))  return Optional.empty();
+        if (!(level instanceof ServerLevel server)) return Optional.empty();
         ObsidianMixerRecipeInput input = new ObsidianMixerRecipeInput(entity.getItem(0), entity.getItem(1), entity.getItem(2), entity.getItem(3));
         return server.recipeAccess().getRecipeFor(ModRecipeTypes.OBSIDIAN_MIXING, input, level);
     }
@@ -123,6 +93,7 @@ public class ObsidianMixerRecipe implements Recipe<ObsidianMixerRecipeInput> {
     public ItemStack assemble(ObsidianMixerRecipeInput input) {
         return result.create();
     }
+
     public ItemStack assemble() {
         return result.create();
     }
@@ -161,7 +132,7 @@ public class ObsidianMixerRecipe implements Recipe<ObsidianMixerRecipeInput> {
         private Type() {
         }
 
-        public static final ObsidianMixerRecipe.Type INSTANCE = new ObsidianMixerRecipe.Type();
+        public static final Type INSTANCE = new Type();
         public static final String ID = "obsidian_mixing";
     }
 }
