@@ -57,7 +57,6 @@ public class RegisterBlockMixin {
 
         reRegister(name.contains("stonecutter"), id, cir, RotatableStonecutterBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(3.5F).noOcclusion());
 
-        reRegister(name.equals(string("bedrock")), id, cir, factory, BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM).strength(10.0F, 3600000.0F).isValidSpawn(Blocks::never).requiresCorrectToolForDrops());
         if (name.equals(string("cactus"))) {
             reRegister(id, cir, factory, properties.ignitedByLava());
         }
