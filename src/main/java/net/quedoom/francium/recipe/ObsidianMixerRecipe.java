@@ -3,29 +3,24 @@ package net.quedoom.francium.recipe;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.PrimitiveCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.BlockState;
-import net.quedoom.francium.block.entity.ObsidianMixerEntity;
-import net.quedoom.francium.init.ModItems;
+import net.quedoom.francium.block.entity.MixerEntity;
 import net.quedoom.francium.init.ModRecipeTypes;
 import net.quedoom.quet.misc.GetPath;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public record ObsidianMixerRecipe(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem,
                                   Ingredient fourthItem, int time,
-                                  ItemStackTemplate result) implements Recipe<ObsidianMixerRecipeInput> {
+                                  ItemStackTemplate result) implements Recipe<MixerRecipeInput> {
     public static final MapCodec<ObsidianMixerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
             instance.group(
                     Ingredient.CODEC.fieldOf("firstItem").forGetter(ObsidianMixerRecipe::firstItem),
@@ -56,14 +51,14 @@ public record ObsidianMixerRecipe(Ingredient firstItem, Ingredient secondItem, I
             ObsidianMixerRecipe::new
     );
 
-    public static Optional<RecipeHolder<ObsidianMixerRecipe>> find(Level level, ObsidianMixerEntity entity) {
+    public static Optional<RecipeHolder<ObsidianMixerRecipe>> find(Level level, MixerEntity entity) {
         if (!(level instanceof ServerLevel server)) return Optional.empty();
-        ObsidianMixerRecipeInput input = new ObsidianMixerRecipeInput(entity.getItem(0), entity.getItem(1), entity.getItem(2), entity.getItem(3));
+        MixerRecipeInput input = new MixerRecipeInput(entity.getItem(0), entity.getItem(1), entity.getItem(2), entity.getItem(3));
         return server.recipeAccess().getRecipeFor(ModRecipeTypes.OBSIDIAN_MIXING, input, level);
     }
 
     @Override
-    public boolean matches(ObsidianMixerRecipeInput input, Level level) {
+    public boolean matches(MixerRecipeInput input, Level level) {
         List<Ingredient> ingredients = List.of(firstItem, secondItem, thirdItem, fourthItem);
         List<ItemStack> stacks = List.of(
                 input.firstItem(), input.secondItem(), input.thirdItem(), input.fourthItem());
@@ -90,7 +85,7 @@ public record ObsidianMixerRecipe(Ingredient firstItem, Ingredient secondItem, I
     }
 
     @Override
-    public ItemStack assemble(ObsidianMixerRecipeInput input) {
+    public ItemStack assemble(MixerRecipeInput input) {
         return result.create();
     }
 
@@ -109,12 +104,12 @@ public record ObsidianMixerRecipe(Ingredient firstItem, Ingredient secondItem, I
     }
 
     @Override
-    public RecipeSerializer<? extends Recipe<ObsidianMixerRecipeInput>> getSerializer() {
+    public RecipeSerializer<? extends Recipe<MixerRecipeInput>> getSerializer() {
         return ModRecipeTypes.OBSIDIAN_MIXING_SERIALIZER;
     }
 
     @Override
-    public RecipeType<? extends Recipe<ObsidianMixerRecipeInput>> getType() {
+    public RecipeType<? extends Recipe<MixerRecipeInput>> getType() {
         return ModRecipeTypes.OBSIDIAN_MIXING;
     }
 

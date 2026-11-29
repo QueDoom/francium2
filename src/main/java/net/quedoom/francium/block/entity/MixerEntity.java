@@ -21,20 +21,16 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
+import net.quedoom.francium.recipe.BedrockMixerRecipe;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collections;
 import java.util.Optional;
 
-public class ObsidianMixerEntity extends BlockEntity implements Container {
+public class MixerEntity extends BlockEntity implements Container {
     public NonNullList<ItemStack> CONTAINER = NonNullList.withSize(4, ItemStack.EMPTY);
-    /**
-     * item 0 = idle;<br>
-     * item 1 = mixing;<br>
-     * item 2 = resetting;
-     */
-    private int state = 0;
+
     private boolean mixing = false;
 
     private int progress = 0;
@@ -43,12 +39,12 @@ public class ObsidianMixerEntity extends BlockEntity implements Container {
 
     private int mixTime = 1;
 
-    public ObsidianMixerEntity(BlockPos worldPosition, BlockState blockState) {
-        super(ModBlockEntities.OBSIDIAN_MIXER, worldPosition, blockState);
+    public MixerEntity(BlockPos worldPosition, BlockState blockState) {
+        super(ModBlockEntities.MIXER, worldPosition, blockState);
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, final BlockEntity e, BlockState below) {
-        if (!(e instanceof final ObsidianMixerEntity entity)) return;
+        if (!(e instanceof final MixerEntity entity)) return;
 
         if (level.isClientSide()) {
             if (entity.mixing) {
@@ -67,6 +63,19 @@ public class ObsidianMixerEntity extends BlockEntity implements Container {
         }
 
         boolean wasMixing = entity.mixing;
+
+        if (state.is(ModBlocks.OBSIDIAN_MIXER)) {
+            obsidianMixing(level, pos, entity, below);
+        } else if (state.is(ModBlocks.BEDROCK_MIXER)) {
+            bedrockMixing(level, pos, entity, below);
+        }
+
+        if (entity.mixing != wasMixing) {
+            entity.setChanged();
+        }
+    }
+
+    protected static void obsidianMixing(Level level, BlockPos pos, final MixerEntity entity, BlockState below) {
         Optional<RecipeHolder<ObsidianMixerRecipe>> recipe = entity.getAvailableSlots() == 0
                 ? ObsidianMixerRecipe.find(level, entity)
                 : Optional.empty();
@@ -93,10 +102,35 @@ public class ObsidianMixerEntity extends BlockEntity implements Container {
             entity.progress = 0;
             entity.mixing = false;
         });
+    }
 
-        if (entity.mixing != wasMixing) {
-            entity.setChanged();
-        }
+    protected static void bedrockMixing(Level level, BlockPos pos, final MixerEntity entity, BlockState below) {
+        Optional<RecipeHolder<BedrockMixerRecipe>> recipe = entity.getAvailableSlots() == 0
+                ? BedrockMixerRecipe.find(level, entity)
+                : Optional.empty();
+
+        recipe.ifPresentOrElse(bedrockMixerRecipeRecipeHolder -> {
+            entity.mixing = true;
+            entity.mixTime = Math.max(1, bedrockMixerRecipeRecipeHolder.value().time());
+            if (below.is(ModBlocks.STOKED_FIRE)) {
+                entity.progress += 1;
+                if (entity.progress >= bedrockMixerRecipeRecipeHolder.value().time()) {
+                    entity.clearContent();
+                    Containers.dropItemStack(level, pos.getCenter().x, pos.getCenter().y, pos.getCenter().z, bedrockMixerRecipeRecipeHolder.value().assemble());
+
+                    entity.progress = 0;
+                    entity.mixing = false;
+                }
+            } else if (entity.progress > 0) {
+                entity.mixing = true;
+                entity.progress -= 1;
+            } else {
+                entity.mixing = false;
+            }
+        }, () -> {
+            entity.progress = 0;
+            entity.mixing = false;
+        });
     }
 
     public float getMergeAmount(float partialTicks) {
@@ -213,7 +247,6 @@ public class ObsidianMixerEntity extends BlockEntity implements Container {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, CONTAINER, true);
-        output.putInt("item", state);
         output.putInt("progress", progress);
         output.putBoolean("mixing", mixing);
         output.putInt("mixTime", mixTime);
@@ -224,7 +257,6 @@ public class ObsidianMixerEntity extends BlockEntity implements Container {
         super.loadAdditional(input);
         Collections.fill(CONTAINER, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, CONTAINER);
-        state = input.getInt("item").orElse(0);
         progress = input.getIntOr("progress", 0);
         mixing = input.getBooleanOr("mixing", false);
         mixTime = input.getIntOr("mixTime", 0);

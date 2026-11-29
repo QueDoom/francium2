@@ -1,10 +1,9 @@
 package net.quedoom.francium.recipe;
 
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeInput;
 
-public record ObsidianMixerRecipeInput(ItemStack firstItem, ItemStack secondItem, ItemStack thirdItem, ItemStack fourthItem) implements RecipeInput {
+public record MixerRecipeInput(ItemStack firstItem, ItemStack secondItem, ItemStack thirdItem, ItemStack fourthItem) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return switch (index) {

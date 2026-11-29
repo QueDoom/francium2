@@ -17,7 +17,7 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 
-public class ObsidianMixerRenderer implements BlockEntityRenderer<ObsidianMixerEntity, ObsidianMixerRenderer.ObsidianMixerRenderState> {
+public class MixerRenderer implements BlockEntityRenderer<MixerEntity, MixerRenderer.MixerRenderState> {
     private static final int SLOTS = 4;
 
     private static final float[] SLOT_ANGLE = {225f, 315f, 135f, 45f};
@@ -37,17 +37,17 @@ public class ObsidianMixerRenderer implements BlockEntityRenderer<ObsidianMixerE
 
     private final ItemModelResolver itemModelResolver;
 
-    public ObsidianMixerRenderer(BlockEntityRendererProvider.Context context) {
+    public MixerRenderer(BlockEntityRendererProvider.Context context) {
         this.itemModelResolver = context.itemModelResolver();
     }
 
     @Override
-    public ObsidianMixerRenderState createRenderState() {
-        return new ObsidianMixerRenderState();
+    public MixerRenderState createRenderState() {
+        return new MixerRenderState();
     }
 
     @Override
-    public void extractRenderState(ObsidianMixerEntity blockEntity, ObsidianMixerRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
+    public void extractRenderState(MixerEntity blockEntity, MixerRenderState state, float partialTicks, Vec3 cameraPosition, ModelFeatureRenderer.@Nullable CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(blockEntity, state, partialTicks, cameraPosition, breakProgress);
 
         itemModelResolver.updateForTopItem(state.stickItemStackRenderState, Items.STICK.getDefaultInstance(),
@@ -71,7 +71,7 @@ public class ObsidianMixerRenderer implements BlockEntityRenderer<ObsidianMixerE
     }
 
     @Override
-    public void submit(ObsidianMixerRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
+    public void submit(MixerRenderState state, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState camera) {
         poseStack.pushPose();
         poseStack.translate(0.5f, 0, 0.5f);
         poseStack.mulPose(Axis.YP.rotationDegrees(-state.stirAngle * 0.98f));
@@ -119,7 +119,7 @@ public class ObsidianMixerRenderer implements BlockEntityRenderer<ObsidianMixerE
         return (h & 0xFFFF) / 32767.5f - 1f;
     }
 
-    public static class ObsidianMixerRenderState extends BlockEntityRenderState {
+    public static class MixerRenderState extends BlockEntityRenderState {
         final ItemStackRenderState stickItemStackRenderState = new ItemStackRenderState();
 
         float stirAngle = 0f;
@@ -129,7 +129,7 @@ public class ObsidianMixerRenderer implements BlockEntityRenderer<ObsidianMixerE
         final ItemStackRenderState[] items = new ItemStackRenderState[SLOTS];
         final boolean[] hasItem = new boolean[SLOTS];
 
-        public ObsidianMixerRenderState() {
+        public MixerRenderState() {
             for (int i = 0; i < SLOTS; i++) {
                 items[i] = new ItemStackRenderState();
             }
