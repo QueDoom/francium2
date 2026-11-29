@@ -121,6 +121,23 @@ public class ModRecipeTypes {
             }
     );
 
+    public static final RecipeSerializer<BedrockMixerRecipe> BEDROCK_MIXING_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            Francium.of(BedrockMixerRecipe.Type.ID),
+            new RecipeSerializer<>(BedrockMixerRecipe.CODEC, BedrockMixerRecipe.STREAM_CODEC)
+    );
+
+    public static final RecipeType<BedrockMixerRecipe> BEDROCK_MIXING = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            Francium.of(BedrockMixerRecipe.Type.ID),
+            new RecipeType<BedrockMixerRecipe>() {
+                @Override
+                public String toString() {
+                    return BedrockMixerRecipe.Type.ID;
+                }
+            }
+    );
+
     public static final RecipeSerializer<TradingRecipe> TRADING_SERIALIZER = Registry.register(
             BuiltInRegistries.RECIPE_SERIALIZER,
             Francium.of(TradingRecipe.Type.ID),

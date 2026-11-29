@@ -25,8 +25,11 @@ public class Francium implements ModInitializer {
 		return Identifier.fromNamespaceAndPath(MOD_ID, path);
 	}
 
-	public static Component translatable(String suffix, String prefix) {
-		return Component.translatable(translationString(suffix, prefix));
+	public static Component translatable(String prefix, String suffix) {
+		return Component.translatable(translationString(prefix, suffix));
+	}
+	public static Component translatable(String prefix, String suffix, String... suffixes) {
+		return Component.translatable(translationString(prefix, suffix, suffixes));
 	}
 
 	public static String translationString(String prefix, String suffix) {

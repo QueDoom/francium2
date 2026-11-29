@@ -1,22 +1,24 @@
 package net.quedoom.francium.datagen.model;
 
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.MultiVariant;
+import net.minecraft.client.data.models.blockstates.BlockModelDefinitionGenerator;
+import net.minecraft.client.data.models.blockstates.ConditionBuilder;
+import net.minecraft.client.data.models.blockstates.MultiPartGenerator;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.model.*;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.Francium;
+import net.quedoom.francium.init.ModModels;
+import net.quedoom.francium.init.ModProperties;
+import net.quedoom.quet.datagen.models.QTBlockModelGenerators;
 
 import java.util.Optional;
 
-public class FranciumBlockModelGenerators {
-    public static final ModelTemplate EIGHTHS_EATABLE_OCTANT = block("eighths_eatable_octant", TextureSlot.SIDE, TextureSlot.TOP, TextureSlot.INSIDE);
-
-
-    // helper method for creating Models
-    private static ModelTemplate block(String parent, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("item/" + parent)), Optional.empty(), requiredTextureKeys);
-    }
-
-    // helper method for creating Models with variants
-    private static ModelTemplate block(String parent, String variant, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("item/" + parent)), Optional.of(variant), requiredTextureKeys);
+public record FranciumBlockModelGenerators(BlockModelGenerators vanilla, QTBlockModelGenerators qt) {
+    public static ConditionBuilder condition() {
+        return new ConditionBuilder();
     }
 
 

@@ -5,7 +5,6 @@ import cc.cassian.rrv.api.recipe.ItemView;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
-import net.fabricmc.fabric.api.event.player.UseItemCallback;
 import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -40,7 +39,7 @@ public class FranciumClient implements ClientModInitializer {
 
         BlockEntityRenderers.register(ModBlockEntities.DEEP_MERGER, DeepMergerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.GLUE_MIXER, GlueMixerRenderer::new);
-        BlockEntityRenderers.register(ModBlockEntities.OBSIDIAN_MIXER, ObsidianMixerRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.MIXER, MixerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BLOCK_CONTAINING, BlockContainingRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BLOCK_CONTAINING_ITEMS, BlockContainingItemsRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.FAN, FanBlockEntityRenderer::new);

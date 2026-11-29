@@ -39,6 +39,7 @@ public class Models extends QueTModelProvider {
         blockModelGenerators.family(ModBlocks.ECHO_BLOCK);
         blockModelGenerators.family(ModBlocks.RUBBER_BLOCK);
         blockModelGenerators.family(ModBlocks.STEEL_BLOCK);
+        blockModelGenerators.family(ModBlocks.INFUSED_BEDROCK);
 
         blockModelGenerators.family(ModBlocks.COBBLED_TUFF);
         blockModelGenerators.family(ModBlocks.COAL_TUFF_ORE);
@@ -47,6 +48,7 @@ public class Models extends QueTModelProvider {
         Identifier woodenCasingModel = ModelLocationUtils.getModelLocation(ModBlocks.WOODEN_CASING);
         Identifier stoneCasingModel = ModelLocationUtils.getModelLocation(ModBlocks.STONE_CASING);
         Identifier obsidianCasingModel = ModelLocationUtils.getModelLocation(ModBlocks.OBSIDIAN_CASING);
+        Identifier bedrockCasingModel = ModelLocationUtils.getModelLocation(ModBlocks.BEDROCK_CASING);
 
         // region slabs
 
@@ -74,9 +76,11 @@ public class Models extends QueTModelProvider {
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, BlockModelGenerators.plainVariant(woodenCasingModel)));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.STONE_CASING_CONTAINING_BLOCK, BlockModelGenerators.plainVariant(stoneCasingModel)));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.OBSIDIAN_CASING_CONTAINING_BLOCK, BlockModelGenerators.plainVariant(obsidianCasingModel)));
+        blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, BlockModelGenerators.plainVariant(bedrockCasingModel)));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.WOODEN_CASING_CONTAINING_ITEMS, BlockModelGenerators.plainVariant(woodenCasingModel)));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.STONE_CASING_CONTAINING_ITEMS, BlockModelGenerators.plainVariant(stoneCasingModel)));
         blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, BlockModelGenerators.plainVariant(obsidianCasingModel)));
+        blockModelGenerators.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, BlockModelGenerators.plainVariant(bedrockCasingModel)));
 
         // region Allowed
 

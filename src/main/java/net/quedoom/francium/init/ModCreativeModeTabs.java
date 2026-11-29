@@ -41,6 +41,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.SHARP_BEDROCK_ROCK);
 
       output.accept(ModBlocks.OBSIDIAN_MIXER);
+      output.accept(ModBlocks.BEDROCK_MIXER);
       output.accept(ModBlocks.GLUE_MIXER);
       output.accept(ModItems.GLUE_BOTTLE);
       output.accept(ModItems.GLUE);
@@ -107,6 +108,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModBlocks.WOODEN_CASING);
       output.accept(ModBlocks.STONE_CASING);
       output.accept(ModBlocks.OBSIDIAN_CASING);
+      output.accept(ModBlocks.BEDROCK_CASING);
 
       output.accept(ModItems.OBSIDIAN_CHISEL);
       output.accept(ModItems.BEDROCK_CHISEL);

@@ -14,8 +14,8 @@ public class ModBlockEntities {
     public static final BlockEntityType<GlueMixerEntity> GLUE_MIXER =
             Q.register("glue_mixer", GlueMixerEntity::new, ModBlocks.GLUE_MIXER);
 
-    public static final BlockEntityType<ObsidianMixerEntity> OBSIDIAN_MIXER =
-            Q.register("obsidian_mixer", ObsidianMixerEntity::new, ModBlocks.OBSIDIAN_MIXER);
+    public static final BlockEntityType<MixerEntity> MIXER =
+            Q.register("mixer", MixerEntity::new, ModBlocks.OBSIDIAN_MIXER, ModBlocks.BEDROCK_MIXER);
 
     public static final BlockEntityType<BlockContainingEntity> BLOCK_CONTAINING =
             Q.register("block_containing_block", BlockContainingEntity::new, ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, ModBlocks.STONE_CASING_CONTAINING_BLOCK, ModBlocks.OBSIDIAN_CASING_CONTAINING_BLOCK);

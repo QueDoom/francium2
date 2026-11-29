@@ -25,10 +25,10 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
                 .save(output, namespace + ":anvil_pressing/basic/" + GetPath.get(result.asItem()))
         ;
     }
-    public void anvilCompacting(ItemLike item, int xByX, Block block, ItemLike result, String prefix) {
+    public void anvilCompacting(ItemLike item, int xByX, Block block, ItemLike result, String suffix) {
         new BasicPressingRecipeBuilder(RecipeCategory.MISC, Ingredient.of(item), xByX * xByX, block, new ItemStackTemplate(result.asItem()))
                 .unlockedBy(RecipeProvider.getHasName(block.asItem()), provider.has(block.asItem()))
-                .save(output, namespace + ":anvil_pressing/basic/" + GetPath.get(result.asItem()) + '_' + prefix)
+                .save(output, namespace + ":anvil_pressing/basic/" + GetPath.get(result.asItem()) + '_' + suffix)
         ;
     }
     public void anvilWoodenCompacting(ItemLike item, int xByX, ItemLike result) {
@@ -37,11 +37,11 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     public void anvilWoodenCompacting2x2(ItemLike item, ItemLike result) {
         anvilWoodenCompacting(item, 2, result);
     }
-    public void anvilWoodenCompacting(ItemLike item, int xByX, ItemLike result, String prefix) {
-        anvilCompacting(item, xByX, ModBlocks.WOODEN_CASING, result, prefix);
+    public void anvilWoodenCompacting(ItemLike item, int xByX, ItemLike result, String suffix) {
+        anvilCompacting(item, xByX, ModBlocks.WOODEN_CASING, result, suffix);
     }
-    public void anvilWoodenCompacting2x2(ItemLike item, ItemLike result, String prefix) {
-        anvilWoodenCompacting(item, 2, result, prefix);
+    public void anvilWoodenCompacting2x2(ItemLike item, ItemLike result, String suffix) {
+        anvilWoodenCompacting(item, 2, result, suffix);
     }
 
     public void blocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock, ItemLike result) {
@@ -50,10 +50,10 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
                 .save(output, namespace + ":anvil_pressing/twoblock/" + GetPath.get(result.asItem()))
         ;
     }
-    public void blocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock, ItemLike result, String prefix) {
+    public void blocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock, ItemLike result, String suffix) {
         new TwoBlockPressingRecipeBuilder(RecipeCategory.MISC, Optional.of(Ingredient.of(item)), count, topBlock, bottomBlock, new ItemStackTemplate(result.asItem()))
                 .unlockedBy(RecipeProvider.getHasName(item), provider.has(item))
-                .save(output, namespace + ":anvil_pressing/twoblock/" + GetPath.get(result.asItem()) + '_' + prefix)
+                .save(output, namespace + ":anvil_pressing/twoblock/" + GetPath.get(result.asItem()) + '_' + suffix)
         ;
     }
     public void blocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock, ItemLike result) {
@@ -62,19 +62,19 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     public void blocksAnvilPressing(Block topBlock, Block bottomBlock, ItemLike result) {
         blocksAnvilPressing(ModItems.UNUSED_ITEM_BECAUSE_I_CANT_FIGURE_OUT_HOW_TO_MAKE_OPTIONAL_ITEMS_BECAUSE_IM_STUPID, 1, topBlock, bottomBlock, result);
     }
-    public void blocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock, ItemLike result, String prefix) {
-        blocksAnvilPressing(item, 1, topBlock, bottomBlock, result, prefix);
+    public void blocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock, ItemLike result, String suffix) {
+        blocksAnvilPressing(item, 1, topBlock, bottomBlock, result, suffix);
     }
-    public void blocksAnvilPressing(Block topBlock, Block bottomBlock, ItemLike result, String prefix) {
-        blocksAnvilPressing(ModItems.UNUSED_ITEM_BECAUSE_I_CANT_FIGURE_OUT_HOW_TO_MAKE_OPTIONAL_ITEMS_BECAUSE_IM_STUPID, 1, topBlock, bottomBlock, result, prefix);
+    public void blocksAnvilPressing(Block topBlock, Block bottomBlock, ItemLike result, String suffix) {
+        blocksAnvilPressing(ModItems.UNUSED_ITEM_BECAUSE_I_CANT_FIGURE_OUT_HOW_TO_MAKE_OPTIONAL_ITEMS_BECAUSE_IM_STUPID, 1, topBlock, bottomBlock, result, suffix);
     }
 
     private void twoBlockCore(Optional<Ingredient> ingredient, int count,
                               Block topBlock, Block bottomBlock, Block bottomBlockStorage,
                               ItemLike result, int countResult,
-                              String unlockName, Criterion<?> criterion, String prefix) {
+                              String unlockName, Criterion<?> criterion, String suffixx) {
         String base = namespace + ":anvil_pressing/twoblock/" + GetPath.get(result.asItem());
-        String suffix = prefix == null ? "" : "_" + prefix;
+        String suffix = suffixx == null ? "" : "_" + suffixx;
 
         TwoBlockPressingRecipeBuilder normal = new TwoBlockPressingRecipeBuilder(
                 RecipeCategory.MISC, ingredient, count, topBlock, bottomBlock,
@@ -95,9 +95,9 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock,
-                                         Block bottomBlockStorage, ItemLike result, int countResult, String prefix) {
+                                         Block bottomBlockStorage, ItemLike result, int countResult, String suffix) {
         twoBlockCore(Optional.of(Ingredient.of(item)), count, topBlock, bottomBlock, bottomBlockStorage,
-                result, countResult, RecipeProvider.getHasName(item), provider.has(item), prefix);
+                result, countResult, RecipeProvider.getHasName(item), provider.has(item), suffix);
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock,
@@ -106,8 +106,8 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock,
-                                         Block bottomBlockStorage, ItemLike result, String prefix) {
-        itemsBlocksAnvilPressing(item, count, topBlock, bottomBlock, bottomBlockStorage, result, 1, prefix);
+                                         Block bottomBlockStorage, ItemLike result, String suffix) {
+        itemsBlocksAnvilPressing(item, count, topBlock, bottomBlock, bottomBlockStorage, result, 1, suffix);
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, int count, Block topBlock, Block bottomBlock,
@@ -116,8 +116,8 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock,
-                                         Block bottomBlockStorage, ItemLike result, int countResult, String prefix) {
-        itemsBlocksAnvilPressing(item, 1, topBlock, bottomBlock, bottomBlockStorage, result, countResult, prefix);
+                                         Block bottomBlockStorage, ItemLike result, int countResult, String suffix) {
+        itemsBlocksAnvilPressing(item, 1, topBlock, bottomBlock, bottomBlockStorage, result, countResult, suffix);
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock,
@@ -126,8 +126,8 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock,
-                                         Block bottomBlockStorage, ItemLike result, String prefix) {
-        itemsBlocksAnvilPressing(item, 1, topBlock, bottomBlock, bottomBlockStorage, result, 1, prefix);
+                                         Block bottomBlockStorage, ItemLike result, String suffix) {
+        itemsBlocksAnvilPressing(item, 1, topBlock, bottomBlock, bottomBlockStorage, result, 1, suffix);
     }
 
     public void itemsBlocksAnvilPressing(ItemLike item, Block topBlock, Block bottomBlock,
@@ -136,9 +136,9 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(TagKey<Item> items, int count, Block topBlock, Block bottomBlock,
-                                         Block bottomBlockStorage, ItemLike result, int countResult, String prefix) {
+                                         Block bottomBlockStorage, ItemLike result, int countResult, String suffix) {
         twoBlockCore(Optional.of(provider.tag(items)), count, topBlock, bottomBlock, bottomBlockStorage,
-                result, countResult, "has_" + GetPath.get(result.asItem()), provider.has(items), prefix);
+                result, countResult, "has_" + GetPath.get(result.asItem()), provider.has(items), suffix);
     }
 
     public void itemsBlocksAnvilPressing(TagKey<Item> items, int count, Block topBlock, Block bottomBlock,
@@ -147,8 +147,8 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(TagKey<Item> items, int count, Block topBlock, Block bottomBlock,
-                                         Block bottomBlockStorage, ItemLike result, String prefix) {
-        itemsBlocksAnvilPressing(items, count, topBlock, bottomBlock, bottomBlockStorage, result, 1, prefix);
+                                         Block bottomBlockStorage, ItemLike result, String suffix) {
+        itemsBlocksAnvilPressing(items, count, topBlock, bottomBlock, bottomBlockStorage, result, 1, suffix);
     }
 
     public void itemsBlocksAnvilPressing(TagKey<Item> items, int count, Block topBlock, Block bottomBlock,
@@ -157,9 +157,9 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(Block topBlock, Block bottomBlock, Block bottomBlockStorage,
-                                         ItemLike result, int countResult, String prefix) {
+                                         ItemLike result, int countResult, String suffix) {
         twoBlockCore(Optional.empty(), 1, topBlock, bottomBlock, bottomBlockStorage,
-                result, countResult, null, null, prefix);
+                result, countResult, null, null, suffix);
     }
 
     public void itemsBlocksAnvilPressing(Block topBlock, Block bottomBlock, Block bottomBlockStorage,
@@ -168,8 +168,8 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
 
     public void itemsBlocksAnvilPressing(Block topBlock, Block bottomBlock, Block bottomBlockStorage,
-                                         ItemLike result, String prefix) {
-        itemsBlocksAnvilPressing(topBlock, bottomBlock, bottomBlockStorage, result, 1, prefix);
+                                         ItemLike result, String suffix) {
+        itemsBlocksAnvilPressing(topBlock, bottomBlock, bottomBlockStorage, result, 1, suffix);
     }
 
     public void itemsBlocksAnvilPressing(Block topBlock, Block bottomBlock, Block bottomBlockStorage,
@@ -227,8 +227,40 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
     public void obsidianMixing(ItemLike firstItem, ItemLike secondItem, ItemLike thirdItem, ItemLike fourthItem, int time, ItemLike result, int count) {
         new ObsidianMixingRecipeBuilder(RecipeCategory.MISC, Ingredient.of(firstItem), Ingredient.of(secondItem), Ingredient.of(thirdItem), Ingredient.of(fourthItem), time, new ItemStackTemplate(result.asItem(), count))
+                .unlockedBy(RecipeProvider.getHasName(firstItem), provider.has(firstItem));
+    }
+    public void bedrockMixing(ItemLike firstItem, ItemLike secondItem, ItemLike thirdItem, ItemLike fourthItem, int time, ItemLike result, String suffix) {
+        bedrockMixing(firstItem, secondItem, thirdItem, fourthItem, time, result, 1, suffix);
+    }
+    public void bedrockMixing(ItemLike firstItem, ItemLike secondItem, ItemLike thirdItem, ItemLike fourthItem, int time, ItemLike result) {
+        bedrockMixing(firstItem, secondItem, thirdItem, fourthItem, time, result, 1);
+    }
+    public void bedrockMixing(ItemLike firstItem, ItemLike secondItem, ItemLike thirdItem, ItemLike fourthItem, int time, ItemLike result, int count, String suffix) {
+        new BedrockMixingRecipeBuilder(RecipeCategory.MISC, Ingredient.of(firstItem), Ingredient.of(secondItem), Ingredient.of(thirdItem), Ingredient.of(fourthItem), time, new ItemStackTemplate(result.asItem(), count))
                 .unlockedBy(RecipeProvider.getHasName(firstItem), provider.has(firstItem))
-                .save(output, namespace + ":obsidian_mixing/" + GetPath.get(result.asItem()));
+                .save(output, namespace + ":bedrock_mixing/" + GetPath.get(result.asItem()) + '_' + suffix);
+    }
+    public void bedrockMixing(ItemLike firstItem, ItemLike secondItem, ItemLike thirdItem, ItemLike fourthItem, int time, ItemLike result, int count) {
+        new BedrockMixingRecipeBuilder(RecipeCategory.MISC, Ingredient.of(firstItem), Ingredient.of(secondItem), Ingredient.of(thirdItem), Ingredient.of(fourthItem), time, new ItemStackTemplate(result.asItem(), count))
+                .unlockedBy(RecipeProvider.getHasName(firstItem), provider.has(firstItem))
+                .save(output, namespace + ":bedrock_mixing/" + GetPath.get(result.asItem()));
+    }
+
+    public void bedrockMixing(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem, Ingredient fourthItem, int time, ItemLike result, String suffix) {
+        bedrockMixing(firstItem, secondItem, thirdItem, fourthItem, time, result, 1, suffix);
+    }
+    public void bedrockMixing(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem, Ingredient fourthItem, int time, ItemLike result) {
+        bedrockMixing(firstItem, secondItem, thirdItem, fourthItem, time, result, 1);
+    }
+    public void bedrockMixing(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem, Ingredient fourthItem, int time, ItemLike result, int count, String suffix) {
+        new BedrockMixingRecipeBuilder(RecipeCategory.MISC, firstItem, secondItem, thirdItem, fourthItem, time, new ItemStackTemplate(result.asItem(), count))
+                .unlockedBy(RecipeProvider.getHasName(firstItem.values.get(0).value()), provider.has(firstItem.values.get(0).value()))
+                .save(output, namespace + ":bedrock_mixing/" + GetPath.get(result.asItem()) + '_' + suffix);
+    }
+    public void bedrockMixing(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem, Ingredient fourthItem, int time, ItemLike result, int count) {
+        new BedrockMixingRecipeBuilder(RecipeCategory.MISC, firstItem, secondItem, thirdItem, fourthItem, time, new ItemStackTemplate(result.asItem(), count))
+                .unlockedBy(RecipeProvider.getHasName(firstItem.values.get(0).value()), provider.has(firstItem.values.get(0).value()))
+                .save(output, namespace + ":bedrock_mixing/" + GetPath.get(result.asItem()));
     }
 
     public void bedrockCrushing(Ingredient item, ItemLike name, double fallDistance, ItemLike result) {

@@ -115,6 +115,8 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 recipes.obsidianMixing(ModItems.FIRE_ESSENCE, Items.NETHERRACK, Items.NETHERRACK, ModItems.FIRE_ESSENCE, 60, Items.MAGMA_BLOCK);
                 recipes.obsidianMixing(ModItems.GLASS_SHARDS, Items.MAGMA_CREAM, Items.MAGMA_CREAM, Items.MAGMA_BLOCK, 200, Glue.NETHER, 6);
 
+                recipes.bedrockMixing(ModItems.LAPIS_ESSENCE, ModItems.FIRE_ESSENCE, ModItems.ANOTHER_OFF_BLUE_DYE, Glue.SUPER, 120, ModBlocks.MINERAL_MIX_BLOCK);
+
                 registerMetalMixing(recipes, this,
                         Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
                         ModItems.IRON_ORE_PILE, ModItems.DEEPSLATE_IRON_ORE_PILE, ModItems.IRON_DUST,

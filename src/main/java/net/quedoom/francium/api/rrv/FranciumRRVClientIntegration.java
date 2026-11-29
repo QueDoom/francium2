@@ -78,6 +78,14 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
                 Ingredient fourthItem = recipe.fourthItem();
                 recipeList.add(new ObsidianMixingClientRecipe(firstItem, secondItem, thirdItem, fourthItem, recipe.time(), recipe.result()));
             });
+            ClientRecipeManager.INSTANCE.getRecipesForType(ModRecipeTypes.BEDROCK_MIXING).forEach(bedrockMixerRecipeRecipeHolder -> {
+                BedrockMixerRecipe recipe = bedrockMixerRecipeRecipeHolder.value();
+                Ingredient firstItem = recipe.firstItem();
+                Ingredient secondItem = recipe.secondItem();
+                Ingredient thirdItem = recipe.thirdItem();
+                Ingredient fourthItem = recipe.fourthItem();
+                recipeList.add(new BedrockMixingClientRecipe(firstItem, secondItem, thirdItem, fourthItem, recipe.time(), recipe.result()));
+            });
             ClientRecipeManager.INSTANCE.getRecipesForType(ModRecipeTypes.BEDROCK_CRUSHING).forEach(bedrockCrushingRecipeRecipeHolder -> {
                 BedrockCrushingRecipe recipe = bedrockCrushingRecipeRecipeHolder.value();
                 recipeList.add(new BedrockCrushingClientRecipe(recipe.item(), ((int) recipe.fallDistance()), recipe.result()));

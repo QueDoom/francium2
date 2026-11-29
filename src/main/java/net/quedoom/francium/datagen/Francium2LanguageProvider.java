@@ -91,6 +91,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         qtTranslationBuilder.auto(ModBlocks.SMOOTH_CACTUS);
         qtTranslationBuilder.auto(ModBlocks.BEDROCK_CHUNK);
         qtTranslationBuilder.auto(ModBlocks.OBSIDIAN_MIXER);
+        qtTranslationBuilder.auto(ModBlocks.BEDROCK_MIXER);
 
         qtTranslationBuilder.auto(ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL);
 
@@ -168,8 +169,9 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add(Francium.translationString("rrv", "blowing"), "Blowing");
         translationBuilder.add(Francium.translationString("rrv", "anvil_pressing"), "Anvil Pressing");
         translationBuilder.add(Francium.translationString("rrv", "two_block_anvil_pressing"), "BIIIG Anvil Pressing");
-        translationBuilder.add(Francium.translationString("rrv", "obsidian_mixing.time"), "Time: %ss");
+        translationBuilder.add(Francium.translationString("rrv", "mixing.time"), "Time: %ss");
         translationBuilder.add(Francium.translationString("rrv", "obsidian_mixing"), "Obsidian Mixing");
+        translationBuilder.add(Francium.translationString("rrv", "bedrock_mixing"), "Bedrock Mixing");
         translationBuilder.add(Francium.translationString("rrv", "casing_crafting"), "Casing Crafting");
         translationBuilder.add(Francium.translationString("rrv", "forbidden"), "Forbidden");
         translationBuilder.add(Francium.translationString("rrv", "use_in_order"), "Apply the items in-order");

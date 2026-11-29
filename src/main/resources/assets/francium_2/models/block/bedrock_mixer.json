@@ -1,0 +1,7 @@
+{
+	"format_version": "1.21.11",
+	"parent": "francium_2:block/default/mixer",
+	"textures": {
+		"all": "francium_2:block/infused_bedrock"
+	}
+}

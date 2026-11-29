@@ -1,0 +1,133 @@
+package net.quedoom.francium.recipe;
+
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.PrimitiveCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
+import net.minecraft.world.item.crafting.*;
+import net.minecraft.world.level.Level;
+import net.quedoom.francium.block.entity.MixerEntity;
+import net.quedoom.francium.init.ModRecipeTypes;
+import net.quedoom.quet.misc.GetPath;
+
+import java.util.List;
+import java.util.Optional;
+
+public record BedrockMixerRecipe(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem,
+                                 Ingredient fourthItem, int time,
+                                 ItemStackTemplate result) implements Recipe<MixerRecipeInput> {
+    public static final MapCodec<BedrockMixerRecipe> CODEC = RecordCodecBuilder.mapCodec(instance ->
+            instance.group(
+                    Ingredient.CODEC.fieldOf("firstItem").forGetter(BedrockMixerRecipe::firstItem),
+                    Ingredient.CODEC.fieldOf("secondItem").forGetter(BedrockMixerRecipe::secondItem),
+                    Ingredient.CODEC.fieldOf("thirdItem").forGetter(BedrockMixerRecipe::thirdItem),
+                    Ingredient.CODEC.fieldOf("fourthItem").forGetter(BedrockMixerRecipe::fourthItem),
+                    PrimitiveCodec.INT.fieldOf("time").forGetter(BedrockMixerRecipe::time),
+                    ItemStackTemplate.CODEC.fieldOf("result").forGetter(BedrockMixerRecipe::result)
+            ).apply(instance, BedrockMixerRecipe::new)
+    );
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, BedrockMixerRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC,
+            BedrockMixerRecipe::firstItem,
+            Ingredient.CONTENTS_STREAM_CODEC,
+            BedrockMixerRecipe::secondItem,
+            Ingredient.CONTENTS_STREAM_CODEC,
+            BedrockMixerRecipe::thirdItem,
+            Ingredient.CONTENTS_STREAM_CODEC,
+            BedrockMixerRecipe::fourthItem,
+
+            ByteBufCodecs.VAR_INT,
+            BedrockMixerRecipe::time,
+
+            ItemStackTemplate.STREAM_CODEC,
+            BedrockMixerRecipe::result,
+
+            BedrockMixerRecipe::new
+    );
+
+    public static Optional<RecipeHolder<BedrockMixerRecipe>> find(Level level, MixerEntity entity) {
+        if (!(level instanceof ServerLevel server)) return Optional.empty();
+        MixerRecipeInput input = new MixerRecipeInput(entity.getItem(0), entity.getItem(1), entity.getItem(2), entity.getItem(3));
+        return server.recipeAccess().getRecipeFor(ModRecipeTypes.BEDROCK_MIXING, input, level);
+    }
+
+    @Override
+    public boolean matches(MixerRecipeInput input, Level level) {
+        List<Ingredient> ingredients = List.of(firstItem, secondItem, thirdItem, fourthItem);
+        List<ItemStack> stacks = List.of(
+                input.firstItem(), input.secondItem(), input.thirdItem(), input.fourthItem());
+
+        boolean[][] ok = new boolean[4][4];
+        for (int i = 0; i < 4; i++) {
+            for (int j = 0; j < 4; j++) {
+                ok[i][j] = ingredients.get(i).test(stacks.get(j));
+            }
+        }
+        return assign(ok, 0, new boolean[4]);
+    }
+
+    private static boolean assign(boolean[][] ok, int ingredient, boolean[] usedSlots) {
+        if (ingredient == ok.length) return true;
+        for (int slot = 0; slot < ok.length; slot++) {
+            if (!usedSlots[slot] && ok[ingredient][slot]) {
+                usedSlots[slot] = true;
+                if (assign(ok, ingredient + 1, usedSlots)) return true;
+                usedSlots[slot] = false;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public ItemStack assemble(MixerRecipeInput input) {
+        return result.create();
+    }
+
+    public ItemStack assemble() {
+        return result.create();
+    }
+
+    @Override
+    public boolean showNotification() {
+        return false;
+    }
+
+    @Override
+    public String group() {
+        return GetPath.get(result.item().value());
+    }
+
+    @Override
+    public RecipeSerializer<? extends Recipe<MixerRecipeInput>> getSerializer() {
+        return ModRecipeTypes.BEDROCK_MIXING_SERIALIZER;
+    }
+
+    @Override
+    public RecipeType<? extends Recipe<MixerRecipeInput>> getType() {
+        return ModRecipeTypes.BEDROCK_MIXING;
+    }
+
+    @Override
+    public PlacementInfo placementInfo() {
+        return PlacementInfo.NOT_PLACEABLE;
+    }
+
+    @Override
+    public RecipeBookCategory recipeBookCategory() {
+        return null;
+    }
+
+    public static final class Type implements RecipeType<BedrockMixerRecipe> {
+        private Type() {
+        }
+
+        public static final Type INSTANCE = new Type();
+        public static final String ID = "bedrock_mixing";
+    }
+}

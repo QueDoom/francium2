@@ -8,8 +8,14 @@ import net.quedoom.francium.init.ModPlacedFeatures;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.quet.datagen.QTRegistryBuilder;
 import net.quedoom.quet.datagen.QueTDataGeneratorEntrypoint;
+import org.jspecify.annotations.Nullable;
 
 public class FranciumDataGenerator extends QueTDataGeneratorEntrypoint {
+	@Override
+	public @Nullable String getEffectiveModId() {
+		return Francium.MOD_ID;
+	}
+
 	@Override
 	protected void doDatagen(FabricDataGenerator fabricDataGenerator, FabricDataGenerator.Pack pack) {
 		pack.addProvider(ModAdvancements::new);

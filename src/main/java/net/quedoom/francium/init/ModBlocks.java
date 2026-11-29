@@ -33,6 +33,7 @@ public class ModBlocks  {
             .ignitedByLava().mapColor(Blocks.OAK_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS).noOcclusion()
             .strength(2.5F, 3.5F).sound(SoundType.WOOD));
     public static final Block OBSIDIAN_MIXER = Q.register("obsidian_mixer", ObsidianMixerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).noOcclusion().randomTicks());
+    public static final Block BEDROCK_MIXER = Q.register("bedrock_mixer", MixerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).noOcclusion().randomTicks());
     public static final Block WOODEN_MERGER = Q.register("wooden_merger", WoodenMergerBlock::new, BlockBehaviour.Properties.of()
             .ignitedByLava().mapColor(Blocks.OAK_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS)
             .strength(2.5F, 3.5F).sound(SoundType.WOOD));
@@ -44,10 +45,9 @@ public class ModBlocks  {
     public static final Block TRADER_BENCH = Q.register("trader_bench", TraderBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
 
     public static final Block WOODEN_CASING = Q.register("wooden_casing", WoodenCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
-
     public static final Block STONE_CASING = Q.register("stone_casing", StoneCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
-
     public static final Block OBSIDIAN_CASING = Q.register("obsidian_casing", ObsidianCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).noOcclusion());
+    public static final Block BEDROCK_CASING = Q.register("bedrock_casing", BedrockCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).noOcclusion());
 
     public static final Block PILE_OF_LEAVES = Q.register("pile_of_leaves", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_LEAVES), false);
 
@@ -57,12 +57,16 @@ public class ModBlocks  {
             BlockBehaviour.Properties.ofFullCopy(STONE_CASING).noOcclusion().requiresCorrectToolForDrops(), false);
     public static final Block OBSIDIAN_CASING_CONTAINING_BLOCK = Q.register("obsidian_casing_containing_block", p -> new BlockContainingBlock(OBSIDIAN_CASING, p),
             BlockBehaviour.Properties.ofFullCopy(OBSIDIAN_CASING).noOcclusion().requiresCorrectToolForDrops(), false);
+    public static final Block BEDROCK_CASING_CONTAINING_BLOCK = Q.register("bedrock_casing_containing_block", p -> new BlockContainingBlock(BEDROCK_CASING, p),
+            BlockBehaviour.Properties.ofFullCopy(OBSIDIAN_CASING).noOcclusion().requiresCorrectToolForDrops(), false);
 
     public static final Block WOODEN_CASING_CONTAINING_ITEMS = Q.register("wooden_casing_containing_items", p -> new BlockContainingItems(WOODEN_CASING, p),
             BlockBehaviour.Properties.ofFullCopy(WOODEN_CASING).noLootTable().noOcclusion(), false);
     public static final Block STONE_CASING_CONTAINING_ITEMS = Q.register("stone_casing_containing_items", p -> new BlockContainingItems(STONE_CASING, p),
             BlockBehaviour.Properties.ofFullCopy(STONE_CASING).noLootTable().noOcclusion().requiresCorrectToolForDrops(), false);
     public static final Block OBSIDIAN_CASING_CONTAINING_ITEMS = Q.register("obsidian_casing_containing_items", p -> new BlockContainingItems(OBSIDIAN_CASING, p),
+            BlockBehaviour.Properties.ofFullCopy(OBSIDIAN_CASING).noLootTable().noOcclusion().requiresCorrectToolForDrops(), false);
+    public static final Block BEDROCK_CASING_CONTAINING_ITEMS = Q.register("bedrock_casing_containing_items", p -> new BlockContainingItems(BEDROCK_CASING, p),
             BlockBehaviour.Properties.ofFullCopy(OBSIDIAN_CASING).noLootTable().noOcclusion().requiresCorrectToolForDrops(), false);
     public static final Block HEAVY_ANVIL = Q.register("heavy_anvil", HeavyAnvilBlock::new,
             BlockBehaviour.Properties.ofFullCopy(Blocks.ANVIL).noOcclusion());
@@ -120,12 +124,8 @@ public class ModBlocks  {
             .noLootTable()
             .isValidSpawn(Blocks::never));
 
-    public static final Block INFUSED_BEDROCK_CHUNK = Q.register("infused_bedrock_chunk", BlockBehaviour.Properties.of()
-            .mapColor(MapColor.TERRACOTTA_BLACK)
-            .instrument(NoteBlockInstrument.BASEDRUM)
-            .strength(-1.0F, 3600000.0F)
-            .noLootTable()
-            .isValidSpawn(Blocks::never));
+    public static final Block INFUSED_BEDROCK_CHUNK = Q.register("infused_bedrock_chunk", BlockBehaviour.Properties.ofFullCopy(BEDROCK_CHUNK));
+    public static final Block INFUSED_BEDROCK = Q.register("infused_bedrock", BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK));
 
     public static final Block FORBIDDEN_DUST = Q.register("forbidden_dust", DustBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE));
     public static final Block FORBIDDEN_FLAKE = Q.register("forbidden_flake", DustBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.REDSTONE_WIRE));

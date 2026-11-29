@@ -49,6 +49,7 @@ public class ModModels {
     public static final ModelTemplate THICK_STEM_SE = block("thick_apple/se", "_se", TextureSlots.STEM);
     public static final ModelTemplate THICK_STEM_SW = block("thick_apple/sw", "_sw", TextureSlots.STEM);
 
+    // Misc
     public static final ModelTemplate SEWER_ARROW_FORWARD = sewer("arrow_forward","_arrow_forward",  TextureSlots.SEWER_ARROW, TextureSlots.SEWER_ARROW_SMALL);
     public static final ModelTemplate SEWER_ARROW_LEFT = sewer("arrow_left","_arrow_left",  TextureSlots.SEWER_ARROW_LEFT, TextureSlots.SEWER_ARROW_SMALL);
     public static final ModelTemplate SEWER_ARROW_RIGHT = sewer("arrow_right","_arrow_right",  TextureSlots.SEWER_ARROW_RIGHT, TextureSlots.SEWER_ARROW_SMALL);
@@ -114,6 +115,10 @@ public class ModModels {
     }
 
     public static class TextureMappings {
+        public static TextureMapping all(Block baseBlock) {
+            return new TextureMapping()
+                    .put(TextureSlot.ALL, new Material(ModelLocationUtils.getModelLocation(baseBlock)));
+        }
         public static TextureMapping topOctant(Block block) {
             return new TextureMapping()
                     .put(TextureSlots.INNER, new Material(ModelLocationUtils.getModelLocation(block, "_inner")))
