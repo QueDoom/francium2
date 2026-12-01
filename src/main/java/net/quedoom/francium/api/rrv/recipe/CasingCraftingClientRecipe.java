@@ -12,11 +12,12 @@ import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.CasingCraftingClientRecipeType;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
 
-public class CasingCraftingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class CasingCraftingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent startCasing, firstItem, secondItem, thirdItem, fourthItem, resultCasing;
 
     public CasingCraftingClientRecipe(Block startCasing, Item firstItem, @Nullable Item secondItem, @Nullable Item thirdItem, @Nullable Item fourthItem, Block resultCasing) {

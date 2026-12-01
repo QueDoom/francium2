@@ -14,10 +14,11 @@ import net.quedoom.francium.api.rrv.recipe.type.BurningClientRecipeType;
 import net.quedoom.francium.recipe.BlowingRecipe;
 import net.quedoom.francium.recipe.BurningRecipe;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class BlowingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class BlowingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent block, result;
 
     public BlowingClientRecipe(Block block, BlockState result) {

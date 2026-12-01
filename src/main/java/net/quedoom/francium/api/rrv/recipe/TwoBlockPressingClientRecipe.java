@@ -14,12 +14,13 @@ import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.TwoBlockPressingClientRecipeType;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public class TwoBlockPressingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class TwoBlockPressingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent item, upperBlock, bottomBlock, result;
 
     public TwoBlockPressingClientRecipe(Optional<Ingredient> items, int count, Block upperBlock, Block bottomBlock, ItemStackTemplate result) {

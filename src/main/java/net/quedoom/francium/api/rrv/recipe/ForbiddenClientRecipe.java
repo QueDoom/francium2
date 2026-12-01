@@ -10,10 +10,11 @@ import net.quedoom.francium.api.rrv.recipe.type.ForbiddenClientRecipeType;
 import net.quedoom.francium.api.rrv.util.InvisibleSlotRenderer;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class ForbiddenClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class ForbiddenClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent item, result;
 
     public ForbiddenClientRecipe(ItemLike itemLike) {

@@ -16,10 +16,11 @@ import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.BedrockCrushingClientRecipeType;
 import net.quedoom.francium.recipe.BedrockCrushingRecipe;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class BedrockCrushingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class BedrockCrushingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent item, result;
     private final int fallDistance;
 

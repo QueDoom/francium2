@@ -206,15 +206,23 @@ public class ModRecipeTypes {
             new RecipeSerializer<>(BedrockCrushingRecipe.CODEC, BedrockCrushingRecipe.STREAM_CODEC)
     );
 
-    private static <T extends Recipe<?>> RecipeSerializer<T> createSerializer(String name, RecipeSerializer<T> instance) {
-        return Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, Francium.of(name), instance);
-    }
-    private static <T extends Recipe<?>> RecipeType<T> createRecipeType(String name, RecipeType<T> instance) {
-        return Registry.register(BuiltInRegistries.RECIPE_TYPE, Francium.of(name), instance);
-    }
-    private static RecipeBookCategory createRecipeCategory(String name) {
-        return Registry.register(BuiltInRegistries.RECIPE_BOOK_CATEGORY, Francium.of(name), new RecipeBookCategory());
-    }
+    public static final RecipeType<ChiselingRecipe> CHISELING = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            Francium.of(ChiselingRecipe.Type.ID),
+            new RecipeType<ChiselingRecipe>() {
+                @Override
+                public String toString() {
+                    return ChiselingRecipe.Type.ID;
+                }
+            }
+    );
+
+    public static final RecipeSerializer<ChiselingRecipe> CHISELING_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            Francium.of(ChiselingRecipe.Type.ID),
+            new RecipeSerializer<>(ChiselingRecipe.CODEC, ChiselingRecipe.STREAM_CODEC)
+    );
+
 
 
     public static void registerRecipeTypes() {}

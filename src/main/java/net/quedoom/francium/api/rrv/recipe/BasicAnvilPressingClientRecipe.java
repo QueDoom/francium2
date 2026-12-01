@@ -13,10 +13,11 @@ import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.BasicAnvilPressingClientRecipeType;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class BasicAnvilPressingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class BasicAnvilPressingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent item, block, result;
 
     public BasicAnvilPressingClientRecipe(Ingredient ingredient, int count, Block block, ItemStackTemplate result) {

@@ -13,10 +13,11 @@ import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.ObsidianMixingClientRecipeType;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class ObsidianMixingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class ObsidianMixingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent firstItem, secondItem, thirdItem, fourthItem, result;
     private final int time;
 

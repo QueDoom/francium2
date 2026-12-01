@@ -11,11 +11,11 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.BurningClientRecipeType;
 import net.quedoom.francium.recipe.BurningRecipe;
-import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class BurningClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class BurningClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent block, result;
     private final float chance;
 

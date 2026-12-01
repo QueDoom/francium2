@@ -17,10 +17,11 @@ import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.recipe.GlueMixingRecipe;
 import net.quedoom.francium.recipe.WoodenMixerGlueType;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class WoodenMixingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class WoodenMixingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent typeItem, subType, glueBottle, result;
 
     public WoodenMixingClientRecipe(Ingredient typeItem, ItemStackTemplate result, Item... subTypes) {

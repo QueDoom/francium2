@@ -14,10 +14,11 @@ import net.quedoom.francium.api.rrv.recipe.type.BedrockMixingClientRecipeType;
 import net.quedoom.francium.api.rrv.recipe.type.ObsidianMixingClientRecipeType;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
+import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;
 
-public class BedrockMixingClientRecipe extends ReliableClientRecipeWithoutTransfer {
+public class BedrockMixingClientRecipe extends ReliableClientRecipeWithoutTransferOLD {
     private final SlotContent firstItem, secondItem, thirdItem, fourthItem, result;
     private final int time;
 

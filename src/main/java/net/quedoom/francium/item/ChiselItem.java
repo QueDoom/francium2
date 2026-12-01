@@ -39,6 +39,10 @@ public class ChiselItem extends Item {
         this.chiselsEverything = chiselsEverything;
     }
 
+    public boolean chiselsEverything() {
+        return chiselsEverything;
+    }
+
     @Override
     public InteractionResult useOn(UseOnContext context) {
         if (!(context.getLevel() instanceof ServerLevel level)
@@ -59,6 +63,7 @@ public class ChiselItem extends Item {
         ItemStack drop = getDropStack(level, pos, state);
         boolean destroy = true;
         boolean particle = true;
+        boolean hurt = true;
 
         float dropXOffset = 0f;
         float dropYOffset = 0f;
@@ -121,7 +126,8 @@ public class ChiselItem extends Item {
             Block.dropResources(state, level, pos);
         }
 
-        tool.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());
+        if (hurt)
+            tool.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());
         return InteractionResult.SUCCESS_SERVER;
     }
 
