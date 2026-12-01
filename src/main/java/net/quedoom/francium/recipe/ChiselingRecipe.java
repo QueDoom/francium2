@@ -25,31 +25,19 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-public record ChiselingRecipe(Item chisel, Block affectedBlock, ChiselingOptions options, ChiselingResult failureActions, ChiselingResult successActions) implements Recipe<ChiselingRecipeInput> {
-    public static final MapCodec<ChiselingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            BuiltInRegistries.ITEM.byNameCodec().fieldOf("chisel").forGetter(ChiselingRecipe::chisel),
-            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("affectedBlock").forGetter(ChiselingRecipe::affectedBlock),
-            ChiselingOptions.CODEC.fieldOf("options").forGetter(ChiselingRecipe::options),
-            ChiselingResult.CODEC.fieldOf("failureActions").forGetter(ChiselingRecipe::failureActions),
-            ChiselingResult.CODEC.fieldOf("successActions").forGetter(ChiselingRecipe::successActions)
-    ).apply(i, ChiselingRecipe::new));
+public record ChiselingRecipe(Item chisel, Block affectedBlock, ChiselingOptions options,
+                              ChiselingResult failureActions,
+                              ChiselingResult successActions) implements Recipe<ChiselingRecipeInput> {
+    public static final MapCodec<ChiselingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(BuiltInRegistries.ITEM.byNameCodec().fieldOf("chisel").forGetter(ChiselingRecipe::chisel), BuiltInRegistries.BLOCK.byNameCodec().fieldOf("affectedBlock").forGetter(ChiselingRecipe::affectedBlock), ChiselingOptions.CODEC.optionalFieldOf("options", ChiselingOptions.EMPTY).forGetter(ChiselingRecipe::options), ChiselingResult.CODEC.fieldOf("failureActions").forGetter(ChiselingRecipe::failureActions), ChiselingResult.CODEC.fieldOf("successActions").forGetter(ChiselingRecipe::successActions)).apply(i, ChiselingRecipe::new));
 
-    public ChiselingContext getContext(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player, ItemStack stack) {
-        Stream<Block> allBlocks = BuiltInRegistries.BLOCK.stream();
-        Stream<Block> blocksHaveItem = allBlocks.filter(block -> block.asItem() != Items.AIR);
-
-
-        return new ChiselingContext(level, pos, state, player, stack, )
-    }
-
-    public static Optional<RecipeHolder<ChiselingRecipe>> find(ServerLevel level, ChiselingContext context, Block block, Item item) {
-        ChiselingRecipeInput input = new ChiselingRecipeInput(context, block, item);
-        return level.recipeAccess().getRecipeFor(ModRecipeTypes.CHISELING, input, level);
+    public static Optional<RecipeHolder<ChiselingRecipe>> find(ServerLevel level, ChiselingContext ctx) {
+        return level.recipeAccess().getRecipeFor(ModRecipeTypes.CHISELING, new ChiselingRecipeInput(ctx), level);
     }
 
     @Override
     public boolean matches(ChiselingRecipeInput input, Level level) {
-        return input.item().is(chisel) &&
+        ChiselingContext ctx = input.context();
+        return ctx.stack().is(chisel) && ctx.state().is(affectedBlock) && options.test(ctx);
     }
 
     @Override
@@ -64,17 +52,7 @@ public record ChiselingRecipe(Item chisel, Block affectedBlock, ChiselingOptions
 
     @Override
     public String group() {
-        return "" + hashCode() + Math.random();
-    }
-
-    @Override
-    public RecipeSerializer<? extends Recipe<ChiselingRecipeInput>> getSerializer() {
-        return null;
-    }
-
-    @Override
-    public RecipeType<? extends Recipe<ChiselingRecipeInput>> getType() {
-        return null;
+        return "";
     }
 
     @Override
@@ -83,12 +61,23 @@ public record ChiselingRecipe(Item chisel, Block affectedBlock, ChiselingOptions
     }
 
     @Override
+    public RecipeSerializer<? extends Recipe<ChiselingRecipeInput>> getSerializer() {
+        return ModRecipeTypes.CHISELING_SERIALIZER;
+    }
+
+    @Override
+    public RecipeType<? extends Recipe<ChiselingRecipeInput>> getType() {
+        return ModRecipeTypes.CHISELING;
+    }
+
+    @Override
     public RecipeBookCategory recipeBookCategory() {
         return null;
     }
 
     public static final class Type implements RecipeType<ChiselingRecipe> {
-        private Type() {}
+        private Type() {
+        }
 
         public static final ChiselingRecipe.Type INSTANCE = new ChiselingRecipe.Type();
         public static final String ID = "chiseling";

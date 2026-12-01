@@ -3,47 +3,76 @@ package net.quedoom.francium.util.chiseling;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.core.Holder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LevelEvent;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.quedoom.francium.block.BlockContainingBlock;
+import net.quedoom.francium.block.entity.BlockContainingEntity;
+import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
 
 public final class ChiselingActionTypes {
-    public record DropItemAction(Item item, int count) implements ChiselingAction {
+    public record DropItemAction(Item item) implements ChiselingAction {
         public static final MapCodec<DropItemAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(DropItemAction::item),
-                Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(DropItemAction::count)
+                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(DropItemAction::item)
         ).apply(i, DropItemAction::new));
 
         @Override
         public ChiselingActionType type() {
             return ChiselingActionType.DROP_ITEM;
         }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            return ChiselingActionResult.of(new ItemStack(item));
+        }
     }
 
     public record DropItemsAction(Item item, int count) implements ChiselingAction {
-        public static final MapCodec<DropItemAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(DropItemAction::item),
-                Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(DropItemAction::count)
-        ).apply(i, DropItemAction::new));
+        public static final MapCodec<DropItemsAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(DropItemsAction::item),
+                Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(DropItemsAction::count)
+        ).apply(i, DropItemsAction::new));
 
         @Override
         public ChiselingActionType type() {
             return ChiselingActionType.DROP_WITH_COUNT;
         }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            return ChiselingActionResult.of(new ItemStack(item, count));
+        }
     }
 
     public record GiveItemAction(Item item, int count) implements ChiselingAction {
-        public static final MapCodec<DropItemAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(DropItemAction::item),
-                Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(DropItemAction::count)
-        ).apply(i, DropItemAction::new));
+        public static final MapCodec<GiveItemAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(GiveItemAction::item),
+                Codec.intRange(1, 99).optionalFieldOf("count", 1).forGetter(GiveItemAction::count)
+        ).apply(i, GiveItemAction::new));
 
         @Override
         public ChiselingActionType type() {
             return ChiselingActionType.GIVE_ITEM;
+        }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            ctx.player().getInventory().placeItemBackInInventory(new ItemStack(item, count));
+            return ChiselingActionResult.EMPTY;
         }
     }
 
@@ -56,6 +85,12 @@ public final class ChiselingActionTypes {
         public ChiselingActionType type() {
             return ChiselingActionType.PLACE_BLOCK;
         }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            ctx.level().setBlockAndUpdate(ctx.pos(), block.defaultBlockState());
+            return ChiselingActionResult.EMPTY;
+        }
     }
 
     public record SummonEntityAction(EntityType<?> entity) implements ChiselingAction {
@@ -67,16 +102,36 @@ public final class ChiselingActionTypes {
         public ChiselingActionType type() {
             return ChiselingActionType.SUMMON_ENTITY;
         }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            entity.spawn(ctx.level(), ctx.pos(), EntitySpawnReason.TRIGGERED);
+            return ChiselingActionResult.EMPTY;
+        }
     }
 
-    public record DropLootTableAction(Holder<LootTable> lootTable) implements ChiselingAction {
+    public record DropLootTableAction(ResourceKey<LootTable> lootTable) implements ChiselingAction {
         public static final MapCodec<DropLootTableAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                LootTable.CODEC.fieldOf("table").forGetter(DropLootTableAction::lootTable)
+                LootTable.KEY_CODEC.fieldOf("table").forGetter(DropLootTableAction::lootTable)
         ).apply(i, DropLootTableAction::new));
 
         @Override
         public ChiselingActionType type() {
             return ChiselingActionType.DROP_LOOT_TABLE;
+        }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            ServerLevel level = ctx.level();
+
+            LootTable table = level.getServer().reloadableRegistries().getLootTable(lootTable);
+
+            LootParams params = new LootParams.Builder(level)
+                    .withOptionalParameter(LootContextParams.THIS_ENTITY, ctx.player())
+                    .withParameter(LootContextParams.ORIGIN, ctx.pos().getCenter())
+                    .create(LootContextParamSets.CHEST);
+
+            return ChiselingActionResult.of(table.getRandomItems(params).elements());
         }
     }
 
@@ -89,6 +144,50 @@ public final class ChiselingActionTypes {
         public ChiselingActionType type() {
             return ChiselingActionType.SPECIAL;
         }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            ServerLevel level = ctx.level();
+            BlockState state = ctx.state();
+            BlockPos pos = ctx.pos();
+            BlockEntity entity = level.getBlockEntity(pos);
+            return switch (actionType) {
+                case BLOCK_CONTAINING_ITEMS -> {
+
+
+                    yield ChiselingActionResult.EMPTY;
+                }
+                case BLOCK_CONTAINING_BLOCK -> {
+                    ItemStack drop;
+                    if (entity instanceof BlockContainingEntity blockContainingEntity && !blockContainingEntity.isEmpty()) {
+                        drop = blockContainingEntity.getTheItem();
+                        Item item = drop.getItem();
+                        if (item instanceof BlockItem blockItem)
+                            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(blockItem.getBlock().defaultBlockState()));
+                        level.setBlockAndUpdate(pos, ((BlockContainingBlock) state.getBlock()).getCasingBlock().defaultBlockState());
+                        yield ChiselingActionResult.of(drop).particle().destroy();
+                    }
+
+                    yield ChiselingActionResult.EMPTY;
+                }
+                case WOODEN_CASING_WITH_HEAVY_ANVIL -> {
+
+
+                    yield ChiselingActionResult.EMPTY;
+                }
+                case BEDROCK_PLATEAU -> {
+
+
+                    yield ChiselingActionResult.EMPTY;
+                }
+                case EIGHTHS_EATABLE_BLOCK -> {
+                    if (state.getBlock() instanceof EighthsEatableBlock eighthsEatableBlock) {
+                        yield ChiselingActionResult.of(eighthsEatableBlock.getStack(state));
+                    }
+                    yield ChiselingActionResult.EMPTY;
+                }
+            };
+        }
     }
 
     public record RemoveAction(RemoveActionType removeType) implements ChiselingAction {
@@ -99,6 +198,11 @@ public final class ChiselingActionTypes {
         @Override
         public ChiselingActionType type() {
             return ChiselingActionType.SPECIAL;
+        }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+
         }
     }
 }

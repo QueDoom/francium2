@@ -29,7 +29,11 @@ import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModTags;
+import net.quedoom.francium.recipe.ChiselingRecipe;
 import net.quedoom.francium.util.EighthsEatableOctant;
+import net.quedoom.francium.util.chiseling.ChiselingAction;
+import net.quedoom.francium.util.chiseling.ChiselingContext;
+import net.quedoom.francium.util.chiseling.ChiselingResult;
 
 public class ChiselItem extends Item {
     private final boolean chiselsEverything;
@@ -69,47 +73,18 @@ public class ChiselItem extends Item {
         float dropYOffset = 0f;
         float dropZOffset = 0f;
 
-        // Thick crops
-        if (state.getBlock() instanceof EighthsEatableBlock eighthsEatableBlock) {
-            drop = eighthsEatableBlock.getStack(state);
-        }
-        // Casings with items/blocks in
-        if (entity instanceof BlockContainingEntity blockContainingEntity && !blockContainingEntity.isEmpty()) {
-            drop = blockContainingEntity.getTheItem();
-            Item item = drop.getItem();
-            if (item instanceof BlockItem blockItem)
-                level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(blockItem.getBlock().defaultBlockState()));
-            level.setBlockAndUpdate(pos, ((BlockContainingBlock) state.getBlock()).getCasingBlock().defaultBlockState());
-            particle = false;
-            destroy = false;
-        }
-        if (entity instanceof BlockContainingItemsEntity blockContainingItems && !blockContainingItems.isEmpty()) {
-            int slot = blockContainingItems.firstSlotWithItem();
-            drop = blockContainingItems.getItem(slot).copyWithCount(1);
-            if (blockContainingItems.size() == 1) {
-                level.setBlockAndUpdate(pos, ((BlockContainingItems) state.getBlock()).getCasingBlock().defaultBlockState());
-            } else {
-                blockContainingItems.removeItem(slot, 64);
+        ChiselingContext base = ChiselingContext.create(level, pos, state, tool, player);
+
+        ChiselingRecipe.find(level, base).ifPresent(holder -> {
+            ChiselingRecipe recipe = holder.value();
+            ChiselingContext ctx = base.withRecipe(recipe);
+
+            boolean success = /* your success roll */ true;
+            ChiselingResult result = success ? recipe.successActions() : recipe.failureActions();
+            for (ChiselingAction action : result.actions()) {
+                action.execute(ctx);
             }
-            destroy = false;
-        }
-        if (state.is(ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL)) {
-            WoodenCasingWithHeavyAnvilBlock.spawnAnvilAfterBreak(level, pos, state.getValue(WoodenCasingWithHeavyAnvilBlock.FACING));
-        }
-        if (state.is(ModBlocks.BEDROCK_PLATEAU) && state.getValue(BedrockPlateauBlock.FULL)) {
-            drop = ModBlocks.BEDROCK_CRUSHER.asItem().getDefaultInstance();
-            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(ModBlocks.BEDROCK_CRUSHER.defaultBlockState()));
-            level.setBlockAndUpdate(pos, ModBlocks.BEDROCK_PLATEAU.defaultBlockState());
-            dropYOffset = 0.25f;
-            particle = false;
-            destroy = false;
-        }
-        if (state.is(ModBlocks.ANCIENT_BUNS)) {
-            drop = ModItems.ANCIENT_BUN.getDefaultInstance().copyWithCount(AncientBunsBlock.trueProperties(state));
-        }
-        if (state.is(Blocks.PISTON_HEAD)) {
-            drop = ItemStack.EMPTY;
-        }
+        });
 
         ChiselItem.mixinPlace();
 
@@ -158,3 +133,46 @@ public class ChiselItem extends Item {
     private static void mixinPlace() {
     }
 }
+/*
+// Thick crops
+        if (state.getBlock() instanceof EighthsEatableBlock eighthsEatableBlock) {
+            drop = eighthsEatableBlock.getStack(state);
+        }
+        // Casings with items/blocks in
+        if (entity instanceof BlockContainingEntity blockContainingEntity && !blockContainingEntity.isEmpty()) {
+            drop = blockContainingEntity.getTheItem();
+            Item item = drop.getItem();
+            if (item instanceof BlockItem blockItem)
+                level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(blockItem.getBlock().defaultBlockState()));
+            level.setBlockAndUpdate(pos, ((BlockContainingBlock) state.getBlock()).getCasingBlock().defaultBlockState());
+            particle = false;
+            destroy = false;
+        }
+        if (entity instanceof BlockContainingItemsEntity blockContainingItems && !blockContainingItems.isEmpty()) {
+            int slot = blockContainingItems.firstSlotWithItem();
+            drop = blockContainingItems.getItem(slot).copyWithCount(1);
+            if (blockContainingItems.size() == 1) {
+                level.setBlockAndUpdate(pos, ((BlockContainingItems) state.getBlock()).getCasingBlock().defaultBlockState());
+            } else {
+                blockContainingItems.removeItem(slot, 64);
+            }
+            destroy = false;
+        }
+        if (state.is(ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL)) {
+            WoodenCasingWithHeavyAnvilBlock.spawnAnvilAfterBreak(level, pos, state.getValue(WoodenCasingWithHeavyAnvilBlock.FACING));
+        }
+        if (state.is(ModBlocks.BEDROCK_PLATEAU) && state.getValue(BedrockPlateauBlock.FULL)) {
+            drop = ModBlocks.BEDROCK_CRUSHER.asItem().getDefaultInstance();
+            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(ModBlocks.BEDROCK_CRUSHER.defaultBlockState()));
+            level.setBlockAndUpdate(pos, ModBlocks.BEDROCK_PLATEAU.defaultBlockState());
+            dropYOffset = 0.25f;
+            particle = false;
+            destroy = false;
+        }
+        if (state.is(ModBlocks.ANCIENT_BUNS)) {
+            drop = ModItems.ANCIENT_BUN.getDefaultInstance().copyWithCount(AncientBunsBlock.trueProperties(state));
+        }
+        if (state.is(Blocks.PISTON_HEAD)) {
+            drop = ItemStack.EMPTY;
+        }
+* */

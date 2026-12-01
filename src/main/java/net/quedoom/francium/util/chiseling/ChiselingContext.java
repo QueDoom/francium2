@@ -12,4 +12,14 @@ import java.util.Optional;
 public record ChiselingContext(
         ServerLevel level, BlockPos pos, BlockState state, ItemStack stack,
         ServerPlayer player, ChiselingOptions options, Optional<ChiselingRecipe> recipe) {
+    public static ChiselingContext create(ServerLevel level, BlockPos pos, BlockState state,
+                                          ItemStack stack, ServerPlayer player) {
+        return new ChiselingContext(level, pos, state, stack, player,
+                ChiselingOptions.EMPTY, Optional.empty());
+    }
+
+    public ChiselingContext withRecipe(ChiselingRecipe recipe) {
+        return new ChiselingContext(level, pos, state, stack, player,
+                recipe.options(), Optional.of(recipe));
+    }
 }

@@ -11,4 +11,5 @@ public interface ChiselingAction {
 
     ChiselingActionType type();
 
+    ChiselingActionResult execute(ChiselingContext ctx);
 }

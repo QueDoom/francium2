@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.quedoom.francium.util.chiseling.ChiselingContext;
 
-public record ChiselingRecipeInput(ChiselingContext context, BlockState block, ItemStack item) implements RecipeInput {
+public record ChiselingRecipeInput(ChiselingContext context) implements RecipeInput {
     @Override
     public ItemStack getItem(int index) {
         return null;
@@ -16,6 +16,6 @@ public record ChiselingRecipeInput(ChiselingContext context, BlockState block, I
 
     @Override
     public int size() {
-        return 0;
+        return 1;
     }
 }
