@@ -15,13 +15,20 @@ public class ChiselingActionResult {
      * dropcustom(c): should it drop the custom drop?
      */
     private final Map<String, Boolean> basicValues = new HashMap<>();
-    private final List<ItemStack> customDrop;
+    public final List<ItemStack> customDrops;
+    public final Offset offset;
 
     public ChiselingActionResult(ItemStack... customDrop) {
-        this.customDrop = Arrays.asList(customDrop);
+        this.offset = new Offset();
+        this.customDrops = Arrays.asList(customDrop);
     }
     public ChiselingActionResult(List<ItemStack> customDrop) {
-        this.customDrop = customDrop;
+        this.offset = new Offset();
+        this.customDrops = customDrop;
+    }
+    public ChiselingActionResult(Offset offset) {
+        this.offset = offset;
+        this.customDrops = List.of();
     }
 
     public static ChiselingActionResult of(ItemStack... customDrop) {
@@ -54,6 +61,23 @@ public class ChiselingActionResult {
         };
     }
 
+    public String[] values() {
+        return new String[]{"particle", "destroy", "hurt", "drop", "dropcustom"};
+    }
+
+    public ChiselingActionResult apply(ChiselingActionResult actionResult) {
+        for (String name : values()) {
+            if (actionResult.basicValues.containsKey(name))
+                if (!actionResult.basicValues.get(name)) this.basicValues.put(name, false);
+        }
+        float x = this.offset.x;
+        float y = this.offset.y;
+        float z = this.offset.z;
+        this.offset.setX(x + actionResult.offset.x).setY(y + actionResult.offset.y).setZ(z + actionResult.offset.z);
+        this.customDrops.addAll(actionResult.customDrops.stream().filter(stack -> !stack.isEmpty()).toList());
+        return this;
+    }
+
     public ChiselingActionResult add(String name, boolean value) {
         String unshort = unshorten(name);
         if (name.length() == 1 && unshort.length() > 1) {
@@ -64,20 +88,57 @@ public class ChiselingActionResult {
         return this;
     }
 
+    public boolean get(String name) {
+        if (name.length() == 1) {
+            return basicValues.get(unshorten(name));
+        }
+        return basicValues.get(name);
+    }
+
     public ChiselingActionResult particle(boolean value) { return add("particle", value); }
     public ChiselingActionResult particle() { return add("particle", false); }
+    public boolean getParticle() { return get("p"); }
 
     public ChiselingActionResult destroy(boolean value) { return add("destroy", value); }
     public ChiselingActionResult destroy() { return add("destroy", false); }
+    public boolean getDestroy() { return get("d"); }
 
     public ChiselingActionResult hurt(boolean value) { return add("hurt", value); }
     public ChiselingActionResult hurt() { return add("hurt", false); }
+    public boolean getHurt() { return get("h"); }
 
     public ChiselingActionResult drop(boolean value) { return add("drop", value); }
     public ChiselingActionResult drop() { return add("drop", false); }
+    public boolean getDrop() { return get("r"); }
 
     public ChiselingActionResult dropcustom(boolean value) { return add("dropcustom", value); }
     public ChiselingActionResult dropcustom() { return add("dropcustom", false); }
+    public boolean getCustomDrops() { return get("c"); }
 
+    public static final class Offset {
+        public float x = 0, y = 0, z = 0;
+
+        public Offset() {
+        }
+
+        public Offset setX(float x) {
+            this.x = x;
+            return this;
+        }
+
+        public Offset setY(float y) {
+            this.y = y;
+            return this;
+        }
+
+        public Offset setZ(float z) {
+            this.z = z;
+            return this;
+        }
+
+        public ChiselingActionResult toResult() {
+            return new ChiselingActionResult(this);
+        }
+    }
 
 }

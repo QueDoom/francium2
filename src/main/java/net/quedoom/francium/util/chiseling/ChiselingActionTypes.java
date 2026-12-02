@@ -7,6 +7,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.BlockItem;
@@ -21,8 +22,11 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.quedoom.francium.block.BlockContainingBlock;
+import net.quedoom.francium.block.BlockContainingItems;
 import net.quedoom.francium.block.entity.BlockContainingEntity;
+import net.quedoom.francium.block.entity.BlockContainingItemsEntity;
 import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
+import org.joml.Vector3fc;
 
 public final class ChiselingActionTypes {
     public record DropItemAction(Item item) implements ChiselingAction {
@@ -153,7 +157,17 @@ public final class ChiselingActionTypes {
             BlockEntity entity = level.getBlockEntity(pos);
             return switch (actionType) {
                 case BLOCK_CONTAINING_ITEMS -> {
-
+                    ItemStack drop = ItemStack.EMPTY;
+                    if (entity instanceof BlockContainingItemsEntity blockContainingItems && !blockContainingItems.isEmpty()) {
+                        int slot = blockContainingItems.firstSlotWithItem();
+                        drop = blockContainingItems.getItem(slot).copyWithCount(1);
+                        if (blockContainingItems.size() == 1) {
+                            level.setBlockAndUpdate(pos, ((BlockContainingItems) state.getBlock()).getCasingBlock().defaultBlockState());
+                        } else {
+                            blockContainingItems.removeItem(slot, 64);
+                        }
+                        yield ChiselingActionResult.of(drop).destroy();
+                    }
 
                     yield ChiselingActionResult.EMPTY;
                 }
@@ -202,7 +216,30 @@ public final class ChiselingActionTypes {
 
         @Override
         public ChiselingActionResult execute(ChiselingContext ctx) {
+            final ChiselingActionResult actionResult = new ChiselingActionResult();
+            return switch (removeType) {
+                case DROP_ITEM -> actionResult.drop();
+                case DESTROY_BLOCK -> actionResult.destroy();
+                case PARTICLES -> actionResult.particle();
+                case HURT_CHISEL -> actionResult.hurt();
+                case DROP_CUSTOM_ITEMS -> actionResult.dropcustom();
+            };
+        }
+    }
 
+    public record OffsetAction(Vector3fc offset) implements ChiselingAction {
+        public static final MapCodec<OffsetAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                ExtraCodecs.VECTOR3F.fieldOf("vec3f").forGetter(OffsetAction::offset)
+        ).apply(i, OffsetAction::new));
+
+        @Override
+        public ChiselingActionType type() {
+            return ChiselingActionType.OFFSET_DROP;
+        }
+
+        @Override
+        public ChiselingActionResult execute(ChiselingContext ctx) {
+            return new ChiselingActionResult.Offset().setX(offset.x()).setY(offset().y()).setZ(offset().z()).toResult();
         }
     }
 }

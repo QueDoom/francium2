@@ -1,39 +1,29 @@
 package net.quedoom.francium.item;
 
-import com.terraformersmc.modmenu.util.mod.Mod;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import net.quedoom.francium.Francium;
-import net.quedoom.francium.block.*;
-import net.quedoom.francium.block.entity.BlockContainingEntity;
-import net.quedoom.francium.block.entity.BlockContainingItemsEntity;
-import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
-import net.quedoom.francium.init.ModBlocks;
-import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.ChiselingRecipe;
-import net.quedoom.francium.util.EighthsEatableOctant;
 import net.quedoom.francium.util.chiseling.ChiselingAction;
+import net.quedoom.francium.util.chiseling.ChiselingActionResult;
 import net.quedoom.francium.util.chiseling.ChiselingContext;
 import net.quedoom.francium.util.chiseling.ChiselingResult;
+
+import java.util.List;
 
 public class ChiselItem extends Item {
     private final boolean chiselsEverything;
@@ -62,12 +52,11 @@ public class ChiselItem extends Item {
             return InteractionResult.FAIL;
         }
 
+        final ChiselingActionResult actionResult = ChiselingActionResult.EMPTY;
+
         BlockState state = level.getBlockState(pos);
         BlockEntity entity = level.getBlockEntity(pos);
-        ItemStack drop = getDropStack(level, pos, state);
-        boolean destroy = true;
-        boolean particle = true;
-        boolean hurt = true;
+        List<ItemStack> drops = List.of(getDropStack(level, pos, state));
 
         float dropXOffset = 0f;
         float dropYOffset = 0f;
@@ -79,12 +68,19 @@ public class ChiselItem extends Item {
             ChiselingRecipe recipe = holder.value();
             ChiselingContext ctx = base.withRecipe(recipe);
 
-            boolean success = /* your success roll */ true;
+            boolean success = recipe.options().test(ctx);
+
             ChiselingResult result = success ? recipe.successActions() : recipe.failureActions();
             for (ChiselingAction action : result.actions()) {
-                action.execute(ctx);
+                actionResult.apply(action.execute(ctx));
             }
         });
+
+        boolean destroy = actionResult.getDestroy();
+        boolean particle = actionResult.getParticle();
+        boolean hurt = actionResult.getHurt();
+        boolean drop = actionResult.getDrop();
+        boolean customDrop = actionResult.getCustomDrops();
 
         ChiselItem.mixinPlace();
 
@@ -92,14 +88,18 @@ public class ChiselItem extends Item {
             level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
         if (destroy)
             level.removeBlock(pos, false);
-
-
-        if (!drop.isEmpty()) {
-            Vec3 center = pos.getCenter();
-            Containers.dropItemStack(level, center.x + dropXOffset, center.y + dropYOffset, center.z + dropZOffset, drop);
-        } else {
-            Block.dropResources(state, level, pos);
+        if (!(actionResult.customDrops.stream().allMatch(ItemStack::isEmpty) || actionResult.customDrops.isEmpty()) && customDrop) {
+            drops = actionResult.customDrops;
         }
+
+        Vec3 center = pos.getCenter();
+        for (ItemStack stack : drops) {
+            if (!stack.isEmpty())
+                Containers.dropItemStack(level, center.x + dropXOffset, center.y + dropYOffset, center.z + dropZOffset, stack);
+        }
+        if (!drops.isEmpty() && drop)
+            Block.dropResources(state, level, pos);
+
 
         if (hurt)
             tool.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());

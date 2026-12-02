@@ -22,6 +22,7 @@ public class FranciumRRVIntegration implements ReliableRecipeViewerPlugin {
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.OBSIDIAN_MIXING_SERIALIZER, ModRecipeTypes.OBSIDIAN_MIXING);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.BEDROCK_MIXING_SERIALIZER, ModRecipeTypes.BEDROCK_MIXING);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.BEDROCK_CRUSHING_SERIALIZER, ModRecipeTypes.BEDROCK_CRUSHING);
+        ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.CHISELING_SERIALIZER, ModRecipeTypes.CHISELING);
 
 
 

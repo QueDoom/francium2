@@ -5,9 +5,12 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.advancements.criterion.ItemPredicate;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.item.ChiselItem;
+
+import java.awt.*;
 
 public final class ChiselingOptionTypes {
     public record OrOption(ChiselingOption option0, ChiselingOption option1) implements ChiselingOption {
@@ -115,6 +118,27 @@ public final class ChiselingOptionTypes {
         @Override
         public boolean test(ChiselingContext ctx) {
             return ctx.state().is(block);
+        }
+    }
+
+    public record CommentOption(Component component) implements ChiselingOption {
+        public static final MapCodec<CommentOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                ComponentSerialization.CODEC.fieldOf("component").forGetter(CommentOption::component)
+        ).apply(i, CommentOption::new));
+
+        @Override
+        public ChiselingOptionType type() {
+            return ChiselingOptionType.TEST_BLOCK;
+        }
+
+        @Override
+        public boolean test(ChiselingContext ctx) {
+            return true;
+        }
+
+        @Override
+        public Component description() {
+            return null;
         }
     }
 }

@@ -15,6 +15,7 @@ public enum ChiselingOptionType implements StringRepresentable {
     ITEM_PREDICATE("itemstack_matches", () -> ItemPredicateOption.CODEC),
     TEST_INGREDIENT("ingredient_matches", () -> TestIngredientOption.CODEC),
     TEST_BLOCK("block_matches", () -> TestBlockOption.CODEC),
+    COMMENT("comment", () -> TestBlockOption.CODEC)
     ;
 
     public static final Codec<ChiselingOptionType> CODEC =

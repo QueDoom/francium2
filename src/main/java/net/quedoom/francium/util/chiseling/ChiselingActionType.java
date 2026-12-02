@@ -16,7 +16,8 @@ public enum ChiselingActionType implements StringRepresentable {
     SUMMON_ENTITY("summon_entity", () -> SummonEntityAction.CODEC),
     DROP_LOOT_TABLE("drop_loot_table", () -> DropLootTableAction.CODEC),
     SPECIAL("special", () -> SpecialAction.CODEC),
-    REMOVE("remove", () -> RemoveAction.CODEC);
+    REMOVE("remove", () -> RemoveAction.CODEC),
+    OFFSET_DROP("offset", () -> OffsetAction.CODEC);
 
     public static final Codec<ChiselingActionType> CODEC =
             StringRepresentable.fromEnum(ChiselingActionType::values);
