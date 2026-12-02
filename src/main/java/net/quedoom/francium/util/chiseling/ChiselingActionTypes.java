@@ -28,6 +28,8 @@ import net.quedoom.francium.block.entity.BlockContainingItemsEntity;
 import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
 import org.joml.Vector3fc;
 
+import java.awt.*;
+
 public final class ChiselingActionTypes {
     public record DropItemAction(Item item) implements ChiselingAction {
         public static final MapCodec<DropItemAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -42,6 +44,11 @@ public final class ChiselingActionTypes {
         @Override
         public ChiselingActionResult execute(ChiselingContext ctx) {
             return ChiselingActionResult.of(new ItemStack(item));
+        }
+
+        @Override
+        public Component description() {
+            return null;
         }
     }
 
@@ -59,6 +66,11 @@ public final class ChiselingActionTypes {
         @Override
         public ChiselingActionResult execute(ChiselingContext ctx) {
             return ChiselingActionResult.of(new ItemStack(item, count));
+        }
+
+        @Override
+        public Component description() {
+            return null;
         }
     }
 
@@ -78,6 +90,11 @@ public final class ChiselingActionTypes {
             ctx.player().getInventory().placeItemBackInInventory(new ItemStack(item, count));
             return ChiselingActionResult.EMPTY;
         }
+
+        @Override
+        public Component description() {
+            return null;
+        }
     }
 
     public record PlaceBlockAction(Block block) implements ChiselingAction {
@@ -95,6 +112,11 @@ public final class ChiselingActionTypes {
             ctx.level().setBlockAndUpdate(ctx.pos(), block.defaultBlockState());
             return ChiselingActionResult.EMPTY;
         }
+
+        @Override
+        public Component description() {
+            return null;
+        }
     }
 
     public record SummonEntityAction(EntityType<?> entity) implements ChiselingAction {
@@ -111,6 +133,11 @@ public final class ChiselingActionTypes {
         public ChiselingActionResult execute(ChiselingContext ctx) {
             entity.spawn(ctx.level(), ctx.pos(), EntitySpawnReason.TRIGGERED);
             return ChiselingActionResult.EMPTY;
+        }
+
+        @Override
+        public Component description() {
+            return null;
         }
     }
 
@@ -136,6 +163,11 @@ public final class ChiselingActionTypes {
                     .create(LootContextParamSets.CHEST);
 
             return ChiselingActionResult.of(table.getRandomItems(params).elements());
+        }
+
+        @Override
+        public Component description() {
+            return null;
         }
     }
 
@@ -202,6 +234,11 @@ public final class ChiselingActionTypes {
                 }
             };
         }
+
+        @Override
+        public Component description() {
+            return null;
+        }
     }
 
     public record RemoveAction(RemoveActionType removeType) implements ChiselingAction {
@@ -225,6 +262,11 @@ public final class ChiselingActionTypes {
                 case DROP_CUSTOM_ITEMS -> actionResult.dropcustom();
             };
         }
+
+        @Override
+        public Component description() {
+            return null;
+        }
     }
 
     public record OffsetAction(Vector3fc offset) implements ChiselingAction {
@@ -240,6 +282,11 @@ public final class ChiselingActionTypes {
         @Override
         public ChiselingActionResult execute(ChiselingContext ctx) {
             return new ChiselingActionResult.Offset().setX(offset.x()).setY(offset().y()).setZ(offset().z()).toResult();
+        }
+
+        @Override
+        public Component description() {
+            return null;
         }
     }
 }

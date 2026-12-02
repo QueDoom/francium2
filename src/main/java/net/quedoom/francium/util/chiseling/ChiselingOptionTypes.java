@@ -1,22 +1,29 @@
 package net.quedoom.francium.util.chiseling;
 
 import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.PrimitiveCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.dimension.DimensionType;
+import net.quedoom.francium.Francium;
 import net.quedoom.francium.item.ChiselItem;
 
-import java.awt.*;
+import java.util.List;
 
 public final class ChiselingOptionTypes {
-    public record OrOption(ChiselingOption option0, ChiselingOption option1) implements ChiselingOption {
+    public record OrOption(List<ChiselingOption> options) implements ChiselingOption {
         public static final MapCodec<OrOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                ChiselingOption.CODEC.fieldOf("option0").forGetter(OrOption::option0),
-                ChiselingOption.CODEC.fieldOf("option1").forGetter(OrOption::option1)
+                ChiselingOption.CODEC.listOf().fieldOf("options").forGetter(OrOption::options)
         ).apply(i, OrOption::new));
 
         @Override
@@ -26,7 +33,15 @@ public final class ChiselingOptionTypes {
 
         @Override
         public boolean test(ChiselingContext ctx) {
-            return option0.test(ctx) || option1.test(ctx);
+            for (ChiselingOption option : options) {
+                if (option.test(ctx)) return true;
+            }
+            return false;
+        }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "biome"), biome);
         }
     }
 
@@ -42,6 +57,11 @@ public final class ChiselingOptionTypes {
         public boolean test(ChiselingContext ctx) {
             return ctx.state().getDestroySpeed(ctx.level(), ctx.pos()) >= 0;
         }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "can_break"));
+        }
     }
     public record CanChiselEverythingOption() implements ChiselingOption {
         public static final MapCodec<CanChiselEverythingOption> CODEC = MapCodec.unit(CanChiselEverythingOption::new);
@@ -55,6 +75,11 @@ public final class ChiselingOptionTypes {
         public boolean test(ChiselingContext ctx) {
             if (!(ctx.stack().getItem() instanceof ChiselItem chiselItem)) return false;
             return chiselItem.chiselsEverything();
+        }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "chisel_everything"));
         }
     }
 
@@ -72,6 +97,11 @@ public final class ChiselingOptionTypes {
         public boolean test(ChiselingContext ctx) {
             return predicate.matches(ctx.level(), ctx.pos());
         }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "block_predicate"), predicate);
+        }
     }
     public record ItemPredicateOption(ItemPredicate predicate) implements ChiselingOption {
         public static final MapCodec<ItemPredicateOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
@@ -86,6 +116,11 @@ public final class ChiselingOptionTypes {
         @Override
         public boolean test(ChiselingContext ctx) {
             return predicate.test(ctx.stack());
+        }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "item_predicate"), predicate);
         }
     }
 
@@ -103,6 +138,54 @@ public final class ChiselingOptionTypes {
         public boolean test(ChiselingContext ctx) {
             return ingredient.test(ctx.stack());
         }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "test_ingredient"), ingredient);
+        }
+    }
+
+    public record BiomeOption(String biome) implements ChiselingOption {
+        public static final MapCodec<BiomeOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                PrimitiveCodec.STRING.fieldOf("biome_as_string").forGetter(BiomeOption::biome)
+        ).apply(i, BiomeOption::new));
+
+        @Override
+        public ChiselingOptionType type() {
+            return ChiselingOptionType.TEST_BIOME;
+        }
+
+        @Override
+        public boolean test(ChiselingContext ctx) {
+            return ctx.level().getBiome(ctx.pos()).unwrapKey().get().identifier().toString().equals(biome);
+        }
+
+        @Override
+        public Component description() {
+            return Component.translatable(Francium.translationString("chiseling", "option", "biome"), biome);
+        }
+    }
+
+    public record DimensionOption(String dimension) implements ChiselingOption {
+        public static final MapCodec<DimensionOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                PrimitiveCodec.STRING.fieldOf("dimension_as_string").forGetter(DimensionOption::dimension)
+        ).apply(i, DimensionOption::new));
+
+        @Override
+        public ChiselingOptionType type() {
+            return ChiselingOptionType.TEST_DIMENSION;
+        }
+
+        @Override
+        public boolean test(ChiselingContext ctx) {
+            Identifier id = ctx.level().dimension().identifier();
+            return (id.getNamespace() + ":" + id.getPath()).equals(dimension);
+        }
+
+        @Override
+        public Component description() {
+            return null;
+        }
     }
 
     public record TestBlockOption(Block block) implements ChiselingOption {
@@ -119,6 +202,11 @@ public final class ChiselingOptionTypes {
         public boolean test(ChiselingContext ctx) {
             return ctx.state().is(block);
         }
+
+        @Override
+        public Component description() {
+            return null;
+        }
     }
 
     public record CommentOption(Component component) implements ChiselingOption {
@@ -128,7 +216,7 @@ public final class ChiselingOptionTypes {
 
         @Override
         public ChiselingOptionType type() {
-            return ChiselingOptionType.TEST_BLOCK;
+            return ChiselingOptionType.COMMENT;
         }
 
         @Override
@@ -138,7 +226,7 @@ public final class ChiselingOptionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return component;
         }
     }
 }
