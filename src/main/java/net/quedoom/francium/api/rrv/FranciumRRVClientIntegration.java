@@ -4,12 +4,15 @@ import cc.cassian.rrv.api.ReliableRecipeViewerClientPlugin;
 import cc.cassian.rrv.api.recipe.ItemView;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
 import cc.cassian.rrv.common.ReliableRecipeViewer;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,10 +24,7 @@ import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.*;
 import net.quedoom.quet.misc.GetPath;
 
-import java.util.ArrayList;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientPlugin {
     @Override
@@ -95,7 +95,29 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
             recipeList.add(new CasingCraftingClientRecipe(ModBlocks.WOODEN_CASING, ModItems.ANDESITE_COATED_ROCK, ModItems.DIORITE_COATED_ROCK, ModItems.GRANITE_COATED_ROCK, null, ModBlocks.STONE_CASING));
             recipeList.add(new CasingCraftingClientRecipe(ModBlocks.WOODEN_CASING, ModItems.ANDESITE_COATED_ROCK, ModItems.PACKED_DEEPSLATE, ModItems.OBSIDIAN_BOOK, ModItems.OBSIDIAN_BOOK, ModBlocks.OBSIDIAN_CASING));
         });
-        BuiltInRegistries.BLOCK.
+        List<Block> allBlocks = BuiltInRegistries.BLOCK.stream().toList();
+        Collection<RecipeHolder<ChiselingRecipe>> chiselingRecipes = ClientRecipeManager.INSTANCE.getRecipesForType(ModRecipeTypes.CHISELING);
+        Map<Block, ChiselingRecipe> byBlock = new HashMap<>();
+        for (RecipeHolder<ChiselingRecipe> holder : chiselingRecipes) {
+            byBlock.put(holder.value().affectedBlock(), holder.value());
+        }
+
+        for (Block block : allBlocks) {
+            ChiselingRecipe recipe = byBlock.get(block);
+            if (recipe != null) {
+                ItemView.addClientRecipeProvider(recipeList -> {
+                    recipeList.add( );
+                });
+            } else {
+                Item item = block.asItem();
+                ItemStack stack = block.getCloneItemStack(null, new BlockPos(0,0,0), Blocks.AIR.defaultBlockState(), false);
+
+                if (stack.getItem() != Items.AIR)
+                    ItemView.addClientRecipeProvider(recipeList -> recipeList.add(ChiselingClientRecipe.withResult(block, ChiselingClientRecipe.emptyTriList(), item)));
+                else if (item == Items.AIR)
+                    ItemView.addClientRecipeProvider(recipeList -> recipeList.add(ChiselingClientRecipe.withResult(block, ChiselingClientRecipe.emptyTriList(), stack.getItem())));
+            }
+        }
 
         // region waxable
         List<Block> noWax = List.of(

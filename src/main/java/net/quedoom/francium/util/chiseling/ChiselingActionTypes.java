@@ -5,6 +5,8 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.ExtraCodecs;
@@ -21,14 +23,14 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.quedoom.francium.Francium;
 import net.quedoom.francium.block.BlockContainingBlock;
 import net.quedoom.francium.block.BlockContainingItems;
 import net.quedoom.francium.block.entity.BlockContainingEntity;
 import net.quedoom.francium.block.entity.BlockContainingItemsEntity;
 import net.quedoom.francium.block.thicc_farming.EighthsEatableBlock;
+import net.quedoom.quet.misc.GetPath;
 import org.joml.Vector3fc;
-
-import java.awt.*;
 
 public final class ChiselingActionTypes {
     public record DropItemAction(Item item) implements ChiselingAction {
@@ -48,7 +50,7 @@ public final class ChiselingActionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "action", "drop_item"), BuiltInRegistries.ITEM.getKey(item));
         }
     }
 
@@ -70,7 +72,7 @@ public final class ChiselingActionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "action", "drop_items"), count, BuiltInRegistries.ITEM.getKey(item));
         }
     }
 
@@ -93,7 +95,7 @@ public final class ChiselingActionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "action", "give_item"), BuiltInRegistries.ITEM.getKey(item));
         }
     }
 
@@ -115,7 +117,7 @@ public final class ChiselingActionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "action", "place_block"), BuiltInRegistries.BLOCK.getKey(block));
         }
     }
 
@@ -137,7 +139,7 @@ public final class ChiselingActionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "action", "summon_entity"), BuiltInRegistries.ENTITY_TYPE.getKey(entity));
         }
     }
 
@@ -167,7 +169,7 @@ public final class ChiselingActionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "action", "drop_loot_table"), lootTable.identifier());
         }
     }
 

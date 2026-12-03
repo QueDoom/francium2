@@ -62,6 +62,7 @@ dependencies {
 	include(implementation("maven.modrinth:modmenu-badges-lib:${project.modmenu_badges_version}"))
 
 	implementation "maven.modrinth:ohmymeteors:${oh_my_meteors_version}"
+	implementation "maven.modrinth:particleanimationlib:${pa_lib_version}"
 }
 
 processResources {

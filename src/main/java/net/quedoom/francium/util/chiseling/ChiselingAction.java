@@ -1,8 +1,8 @@
 package net.quedoom.francium.util.chiseling;
 
 import com.mojang.serialization.Codec;
+import net.minecraft.network.chat.Component;
 
-import java.awt.*;
 
 public interface ChiselingAction {
     Codec<ChiselingAction> CODEC = ChiselingActionType.CODEC.dispatch(

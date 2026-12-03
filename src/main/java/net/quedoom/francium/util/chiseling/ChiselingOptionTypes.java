@@ -41,7 +41,7 @@ public final class ChiselingOptionTypes {
 
         @Override
         public Component description() {
-            return Component.translatable(Francium.translationString("chiseling", "option", "biome"), biome);
+            return Component.translatable(Francium.translationString("chiseling", "option", "biome"), options);
         }
     }
 
@@ -184,7 +184,7 @@ public final class ChiselingOptionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "option", "dimension"), dimension);
         }
     }
 
@@ -205,7 +205,7 @@ public final class ChiselingOptionTypes {
 
         @Override
         public Component description() {
-            return null;
+            return Component.translatable(Francium.translationString("chiseling", "option", "test_block"), block);
         }
     }
 
