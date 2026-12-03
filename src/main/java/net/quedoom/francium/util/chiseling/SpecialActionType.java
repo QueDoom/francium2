@@ -11,7 +11,8 @@ public enum SpecialActionType implements StringRepresentable {
     BLOCK_CONTAINING_BLOCK("block_containing_block"),
     WOODEN_CASING_WITH_HEAVY_ANVIL("wooden_casing_with_heavy_anvil"),
     BEDROCK_PLATEAU("bedrock_plateau"),
-    EIGHTHS_EATABLE_BLOCK("eighths_eatable_block")
+    EIGHTHS_EATABLE_BLOCK("eighths_eatable_block"),
+    ANCIENT_BUNS("ancient_buns")
     ;
 
     public static final Codec<SpecialActionType> CODEC =
