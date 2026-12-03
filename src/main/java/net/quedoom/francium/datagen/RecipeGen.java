@@ -19,6 +19,8 @@ import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.WoodenMixerGlueType;
 import net.quedoom.francium.util.Glue;
+import net.quedoom.francium.util.chiseling.Chisel;
+import net.quedoom.francium.util.chiseling.SpecialActionType;
 import net.quedoom.quet.datagen.recipe.QueTRecipeProvider;
 import net.quedoom.quet.misc.GetPath;
 import net.quedoom.quet.misc.LocalizedGetPath;
@@ -38,6 +40,7 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
             public void buildRecipes() {
                 FranciumRecipeHelper recipes = new FranciumRecipeHelper(this, output, Francium.MOD_ID);
                 QTRecipeHelper qtRecipe = new QTRecipeHelper(this, output, Francium.MOD_ID);
+                ChiselingRecipes chiseling = new ChiselingRecipes(this, output, Francium.MOD_ID);
                 HolderLookup.RegistryLookup<Item> itemLookup = registries.lookupOrThrow(Registries.ITEM);
 
                 glueMixing(this, output, WoodenMixerGlueType.NORMAL, 0, Glue.NORMAL, 32);
@@ -116,6 +119,8 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 recipes.obsidianMixing(ModItems.GLASS_SHARDS, Items.MAGMA_CREAM, Items.MAGMA_CREAM, Items.MAGMA_BLOCK, 200, Glue.NETHER, 6);
 
                 recipes.bedrockMixing(ModItems.LAPIS_ESSENCE, ModItems.FIRE_ESSENCE, ModItems.ANOTHER_OFF_BLUE_DYE, Glue.SUPER, 120, ModBlocks.MINERAL_MIX_BLOCK);
+
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL, SpecialActionType.WOODEN_CASING_WITH_HEAVY_ANVIL).save();
 
                 registerMetalMixing(recipes, this,
                         Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, Items.RAW_IRON, Items.RAW_IRON_BLOCK,

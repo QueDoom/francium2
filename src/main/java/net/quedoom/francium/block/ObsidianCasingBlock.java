@@ -24,7 +24,7 @@ public class ObsidianCasingBlock extends CasingWithPotentialContainer {
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return ModBlocks.OBSIDIAN_CASING.asItem().getDefaultInstance();
     }
 }

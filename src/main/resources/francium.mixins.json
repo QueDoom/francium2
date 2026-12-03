@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "AnvilPressingMixin",
+    "BlockPosMixin",
     "BurningMixin",
     "CampfiresBeUnlitWhenByDefaultMixin",
     "CheckStillValidCraftingTokenMixin",
@@ -13,7 +14,6 @@
     "DisableAxeStripping",
     "DisableHoeTilling",
     "FallingBlockEntityMixin",
-    "LevelMixin",
     "OpenFurnacesNeedsTokenMixin",
     "OpenSmithingTableNeedsTokenMixin",
     "PlayerDestroyBlockMixin",

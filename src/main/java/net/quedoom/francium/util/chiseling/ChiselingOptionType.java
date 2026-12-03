@@ -14,8 +14,8 @@ public enum ChiselingOptionType implements StringRepresentable {
     BLOCK_PREDICATE("blockstate_matches", () -> BlockPredicateOption.CODEC),
     ITEM_PREDICATE("itemstack_matches", () -> ItemPredicateOption.CODEC),
     TEST_INGREDIENT("ingredient_matches", () -> TestIngredientOption.CODEC),
-    TEST_BIOME("test_biome", () -> TestIngredientOption.CODEC),
-    TEST_DIMENSION("test_dimension", () -> TestIngredientOption.CODEC),
+    TEST_BIOME("test_biome", () -> BiomeOption.CODEC),
+    TEST_DIMENSION("test_dimension", () -> DimensionOption.CODEC),
     TEST_BLOCK("block_matches", () -> TestBlockOption.CODEC),
     COMMENT("comment", () -> CommentOption.CODEC)
     ;

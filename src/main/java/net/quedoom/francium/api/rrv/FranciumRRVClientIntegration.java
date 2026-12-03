@@ -4,15 +4,16 @@ import cc.cassian.rrv.api.ReliableRecipeViewerClientPlugin;
 import cc.cassian.rrv.api.recipe.ItemView;
 import cc.cassian.rrv.client.recipe.ClientRecipeManager;
 import cc.cassian.rrv.common.ReliableRecipeViewer;
+import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
@@ -20,8 +21,10 @@ import net.quedoom.francium.api.rrv.recipe.*;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModRecipeTypes;
-import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.*;
+import net.quedoom.francium.util.chiseling.Chisel;
+import net.quedoom.francium.util.chiseling.ChiselingAction;
+import net.quedoom.francium.util.chiseling.ChiselingOption;
 import net.quedoom.quet.misc.GetPath;
 
 import java.util.*;
@@ -95,29 +98,37 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
             recipeList.add(new CasingCraftingClientRecipe(ModBlocks.WOODEN_CASING, ModItems.ANDESITE_COATED_ROCK, ModItems.DIORITE_COATED_ROCK, ModItems.GRANITE_COATED_ROCK, null, ModBlocks.STONE_CASING));
             recipeList.add(new CasingCraftingClientRecipe(ModBlocks.WOODEN_CASING, ModItems.ANDESITE_COATED_ROCK, ModItems.PACKED_DEEPSLATE, ModItems.OBSIDIAN_BOOK, ModItems.OBSIDIAN_BOOK, ModBlocks.OBSIDIAN_CASING));
         });
-        List<Block> allBlocks = BuiltInRegistries.BLOCK.stream().toList();
-        Collection<RecipeHolder<ChiselingRecipe>> chiselingRecipes = ClientRecipeManager.INSTANCE.getRecipesForType(ModRecipeTypes.CHISELING);
-        Map<Block, ChiselingRecipe> byBlock = new HashMap<>();
-        for (RecipeHolder<ChiselingRecipe> holder : chiselingRecipes) {
-            byBlock.put(holder.value().affectedBlock(), holder.value());
-        }
 
-        for (Block block : allBlocks) {
-            ChiselingRecipe recipe = byBlock.get(block);
-            if (recipe != null) {
-                ItemView.addClientRecipeProvider(recipeList -> {
-                    recipeList.add( );
-                });
-            } else {
-                Item item = block.asItem();
-                ItemStack stack = block.getCloneItemStack(null, new BlockPos(0,0,0), Blocks.AIR.defaultBlockState(), false);
+        ItemView.addClientRecipeProvider(recipeList -> {
+            Level level = Minecraft.getInstance().level;
 
-                if (stack.getItem() != Items.AIR)
-                    ItemView.addClientRecipeProvider(recipeList -> recipeList.add(ChiselingClientRecipe.withResult(block, ChiselingClientRecipe.emptyTriList(), item)));
-                else if (item == Items.AIR)
-                    ItemView.addClientRecipeProvider(recipeList -> recipeList.add(ChiselingClientRecipe.withResult(block, ChiselingClientRecipe.emptyTriList(), stack.getItem())));
+            Map<Block, List<ChiselingRecipe>> byBlock = new HashMap<>();
+            for (RecipeHolder<ChiselingRecipe> holder : ClientRecipeManager.INSTANCE.getRecipesForType(ModRecipeTypes.CHISELING)) {
+                byBlock.computeIfAbsent(holder.value().affectedBlock(), k -> new ArrayList<>()).add(holder.value());
             }
-        }
+
+            for (Block block : BuiltInRegistries.BLOCK) {
+                Item displayItem = block.asItem();
+                if (displayItem == Items.AIR && level != null) {
+                    displayItem = block.defaultBlockState().getCloneItemStack(level, BlockPos.ZERO, false).getItem();
+                }
+                if (displayItem == Items.AIR) continue;
+
+                List<ChiselingRecipe> recipes = byBlock.get(block);
+                if (recipes == null) {
+                    recipeList.add(ChiselingClientRecipe.withResult(displayItem, (block.defaultBlockState().getDestroySpeed(level, new BlockPos(0,0,0)) >= 0 ? Chisel.BOTH : Chisel.OBSIDIAN).get(), displayItem));
+                    continue;
+                }
+                for (ChiselingRecipe recipe : recipes) {
+                    List<Component> options = recipe.options().options().stream().map(ChiselingOption::description).toList();
+                    List<Component> success = recipe.successActions().actions().stream().map(ChiselingAction::description).toList();
+                    List<Component> failure = recipe.failureActions().actions().stream().map(ChiselingAction::description).toList();
+                    recipeList.add(ChiselingClientRecipe.of(
+                            displayItem, recipe.chisel(), List.of(options, success, failure),
+                            recipe.successActions().itemsOf(), recipe.failureActions().itemsOf()));
+                }
+            }
+        });
 
         // region waxable
         List<Block> noWax = List.of(

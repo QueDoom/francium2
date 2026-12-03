@@ -17,7 +17,7 @@ public class ModRecipePropertySet {
 
 //    public static final ResourceKey<RecipePropertySet> ANY_ITEM = RecipePropertySet.register(
 //            new ResourceLocation("francium_2", "wooden_merger_first"),
-//            (stack) -> true // Accept any item
+//            (stack) -> true // Accept any chisel
 //    );
 
 

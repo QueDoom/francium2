@@ -5,8 +5,6 @@ import net.minecraft.world.item.ItemStack;
 import java.util.*;
 
 public class ChiselingActionResult {
-    public static final ChiselingActionResult EMPTY = new ChiselingActionResult();
-
     /**
      * particle(p): should the chisel spawn block break particles?
      * destroy(d): should the block be destroyed by the chisel? (basically you would destroy it in the class)
@@ -89,10 +87,20 @@ public class ChiselingActionResult {
     }
 
     public boolean get(String name) {
-        if (name.length() == 1) {
-            return basicValues.get(unshorten(name));
-        }
-        return basicValues.get(name);
+        String key = name.length() == 1 ? unshorten(name) : name;
+        return basicValues.getOrDefault(key, true);
+    }
+
+    public ChiselingActionResult setXOffset(float x) {
+        return offset.setX(this, x);
+    }
+
+    public ChiselingActionResult setYOffset(float y) {
+        return offset.setY(this, y);
+    }
+
+    public ChiselingActionResult setZOffset(float z) {
+        return offset.setZ(this, z);
     }
 
     public ChiselingActionResult particle(boolean value) { return add("particle", value); }
@@ -134,6 +142,21 @@ public class ChiselingActionResult {
         public Offset setZ(float z) {
             this.z = z;
             return this;
+        }
+
+        private ChiselingActionResult setX(ChiselingActionResult result, float x) {
+            this.x = x;
+            return result;
+        }
+
+        private ChiselingActionResult setY(ChiselingActionResult result, float y) {
+            this.y = y;
+            return result;
+        }
+
+        private ChiselingActionResult setZ(ChiselingActionResult result, float z) {
+            this.z = z;
+            return result;
         }
 
         public ChiselingActionResult toResult() {

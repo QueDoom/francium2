@@ -52,15 +52,8 @@ public class ChiselItem extends Item {
             return InteractionResult.FAIL;
         }
 
-        final ChiselingActionResult actionResult = ChiselingActionResult.EMPTY;
-
         BlockState state = level.getBlockState(pos);
-        BlockEntity entity = level.getBlockEntity(pos);
-        List<ItemStack> drops = List.of(getDropStack(level, pos, state));
-
-        float dropXOffset = 0f;
-        float dropYOffset = 0f;
-        float dropZOffset = 0f;
+        ChiselingActionResult actionResult = new ChiselingActionResult();   // never EMPTY
 
         ChiselingContext base = ChiselingContext.create(level, pos, state, tool, player);
 
@@ -68,40 +61,38 @@ public class ChiselItem extends Item {
             ChiselingRecipe recipe = holder.value();
             ChiselingContext ctx = base.withRecipe(recipe);
 
-            boolean success = recipe.options().test(ctx);
-
-            ChiselingResult result = success ? recipe.successActions() : recipe.failureActions();
+            ChiselingResult result = recipe.options().test(ctx)
+                    ? recipe.successActions()
+                    : recipe.failureActions();
             for (ChiselingAction action : result.actions()) {
                 actionResult.apply(action.execute(ctx));
             }
         });
 
-        boolean destroy = actionResult.getDestroy();
-        boolean particle = actionResult.getParticle();
-        boolean hurt = actionResult.getHurt();
-        boolean drop = actionResult.getDrop();
-        boolean customDrop = actionResult.getCustomDrops();
-
         ChiselItem.mixinPlace();
 
-        if (particle)
-            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
-        if (destroy)
-            level.removeBlock(pos, false);
-        if (!(actionResult.customDrops.stream().allMatch(ItemStack::isEmpty) || actionResult.customDrops.isEmpty()) && customDrop) {
+// Default drop: the block's own chisel. Custom drops replace it.
+        List<ItemStack> drops = List.of(getDropStack(level, pos, state));
+        if (actionResult.getCustomDrops()
+                && actionResult.customDrops.stream().anyMatch(s -> !s.isEmpty())) {
             drops = actionResult.customDrops;
         }
 
-        Vec3 center = pos.getCenter();
-        for (ItemStack stack : drops) {
-            if (!stack.isEmpty())
-                Containers.dropItemStack(level, center.x + dropXOffset, center.y + dropYOffset, center.z + dropZOffset, stack);
+        if (actionResult.getParticle())
+            level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(state));
+        if (actionResult.getDestroy())
+            level.removeBlock(pos, false);
+
+        if (actionResult.getDrop()) {
+            Vec3 c = pos.getCenter();
+            ChiselingActionResult.Offset o = actionResult.offset;
+            for (ItemStack stack : drops) {
+                if (!stack.isEmpty())
+                    Containers.dropItemStack(level, c.x + o.x, c.y + o.y, c.z + o.z, stack);
+            }
         }
-        if (!drops.isEmpty() && drop)
-            Block.dropResources(state, level, pos);
 
-
-        if (hurt)
+        if (actionResult.getHurt())
             tool.hurtAndBreak(1, player, context.getHand().asEquipmentSlot());
         return InteractionResult.SUCCESS_SERVER;
     }
@@ -141,8 +132,8 @@ public class ChiselItem extends Item {
         // Casings with items/blocks in
         if (entity instanceof BlockContainingEntity blockContainingEntity && !blockContainingEntity.isEmpty()) {
             drop = blockContainingEntity.getTheItem();
-            Item item = drop.getItem();
-            if (item instanceof BlockItem blockItem)
+            Item chisel = drop.getItem();
+            if (chisel instanceof BlockItem blockItem)
                 level.levelEvent(LevelEvent.PARTICLES_DESTROY_BLOCK, pos, Block.getId(blockItem.getBlock().defaultBlockState()));
             level.setBlockAndUpdate(pos, ((BlockContainingBlock) state.getBlock()).getCasingBlock().defaultBlockState());
             particle = false;

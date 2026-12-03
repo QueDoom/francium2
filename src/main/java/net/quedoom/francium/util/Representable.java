@@ -4,5 +4,5 @@ import org.jetbrains.annotations.NotNull;
 
 @FunctionalInterface
 public interface Representable<T> {
-    @NotNull T getItem();
+    @NotNull T get();
 }

@@ -49,7 +49,7 @@ public class BlockContainingItems extends BaseEntityBlock {
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return this.casingBlock.asItem().getDefaultInstance();
     }
 }

@@ -25,8 +25,9 @@ public class ChiselingClientRecipeType extends ReliableClientRecipeTypeHelper {
 
     @Override
     public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 4 ,32);
-        slotDefinition.addItemSlot(1, 60, 32);
+        slotDefinition.addItemSlot(0, 4, 32);
+        slotDefinition.addItemSlot(1, 61, 32);
         slotDefinition.addItemSlot(2, 28, 60);
+        slotDefinition.addItemSlot(3, 28, 4);
     }
 }

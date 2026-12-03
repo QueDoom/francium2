@@ -19,7 +19,7 @@ public record BasicAnvilPressingRecipe(Ingredient ingredient, int countReq, Bloc
     public static final MapCodec<BasicAnvilPressingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
             Ingredient.CODEC.fieldOf("ingredient").forGetter(BasicAnvilPressingRecipe::ingredient),
             PrimitiveCodec.INT.optionalFieldOf("chance", 1).forGetter(BasicAnvilPressingRecipe::countReq),
-            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("item").forGetter(BasicAnvilPressingRecipe::block),
+            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("chisel").forGetter(BasicAnvilPressingRecipe::block),
             ItemStackTemplate.CODEC.fieldOf("result").forGetter(BasicAnvilPressingRecipe::result)
     ).apply(i, BasicAnvilPressingRecipe::new));
 

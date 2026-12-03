@@ -133,15 +133,15 @@ public class RegisterBlockMixin {
 
     @Unique
     private static String string(String string) {
-        return "ResourceKey[minecraft:item / minecraft:" + string + "]";
+        return "ResourceKey[minecraft:chisel / minecraft:" + string + "]";
     }
     @Unique
     private static String string(String namespace, String string) {
-        return "ResourceKey[minecraft:item / " + namespace + ":" + string + "]";
+        return "ResourceKey[minecraft:chisel / " + namespace + ":" + string + "]";
     }
     @Unique
     private static String string(Identifier identifier) {
-        return "ResourceKey[minecraft:item / " + identifier.getNamespace() + ":" +  identifier.getPath() + "]";
+        return "ResourceKey[minecraft:chisel / " + identifier.getNamespace() + ":" +  identifier.getPath() + "]";
     }
 
     @Unique

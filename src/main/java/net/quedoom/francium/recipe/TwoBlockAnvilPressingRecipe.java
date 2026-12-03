@@ -21,7 +21,7 @@ import java.util.Optional;
 
 public record TwoBlockAnvilPressingRecipe(Optional<Ingredient> ingredient, int count, Block topBlock, Block bottomBlock, ItemStackTemplate result) implements Recipe<TwoBlockAnvilPressingRecipeInput> {
     public static final MapCodec<TwoBlockAnvilPressingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-            Ingredient.CODEC.optionalFieldOf("item").forGetter(TwoBlockAnvilPressingRecipe::ingredient),
+            Ingredient.CODEC.optionalFieldOf("chisel").forGetter(TwoBlockAnvilPressingRecipe::ingredient),
             Codec.INT.optionalFieldOf("count", 1).forGetter(TwoBlockAnvilPressingRecipe::count),
             BuiltInRegistries.BLOCK.byNameCodec().fieldOf("top_block").forGetter(TwoBlockAnvilPressingRecipe::topBlock),
             BuiltInRegistries.BLOCK.byNameCodec().fieldOf("bottom_block").forGetter(TwoBlockAnvilPressingRecipe::bottomBlock),

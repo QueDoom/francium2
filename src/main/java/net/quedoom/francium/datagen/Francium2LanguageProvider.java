@@ -76,6 +76,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         qtTranslationBuilder.auto(ModBlocks.RUBBER_BLOCK);
 
         pileTranslate(qtTranslationBuilder, ModItems.BEDROCK_PILE, "Bedrock");
+        qtTranslationBuilder.auto(ModBlocks.INTERACTIONAL_SHIFTER);
 
         translationBuilder.add(ModBlocks.PILE_OF_LEAVES, "Leaf");
 
@@ -189,7 +190,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
 
         qtTranslationBuilder.autoTranslateAllAdvancements();
 
-        translationBuilder.add(ModItems.UNUSED_ITEM_BECAUSE_I_CANT_FIGURE_OUT_HOW_TO_MAKE_OPTIONAL_ITEMS_BECAUSE_IM_STUPID, "No item");
+        translationBuilder.add(ModItems.UNUSED_ITEM_BECAUSE_I_CANT_FIGURE_OUT_HOW_TO_MAKE_OPTIONAL_ITEMS_BECAUSE_IM_STUPID, "No chisel");
 
         qtTranslationBuilder.auto(ModBlocks.ALLOWED_COPPER_BLOCK);
         qtTranslationBuilder.auto(ModBlocks.ALLOWED_EXPOSED_COPPER);

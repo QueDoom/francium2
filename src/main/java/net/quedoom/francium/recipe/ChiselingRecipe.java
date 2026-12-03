@@ -4,6 +4,10 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -25,10 +29,33 @@ import java.util.List;
 import java.util.Optional;
 import java.util.stream.Stream;
 
-public record ChiselingRecipe(Item chisel, Block affectedBlock, ChiselingOptions options,
+public record ChiselingRecipe(Ingredient chisel, Block affectedBlock, ChiselingOptions options,
                               ChiselingResult failureActions,
                               ChiselingResult successActions) implements Recipe<ChiselingRecipeInput> {
-    public static final MapCodec<ChiselingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(BuiltInRegistries.ITEM.byNameCodec().fieldOf("chisel").forGetter(ChiselingRecipe::chisel), BuiltInRegistries.BLOCK.byNameCodec().fieldOf("affectedBlock").forGetter(ChiselingRecipe::affectedBlock), ChiselingOptions.CODEC.optionalFieldOf("options", ChiselingOptions.EMPTY).forGetter(ChiselingRecipe::options), ChiselingResult.CODEC.fieldOf("failureActions").forGetter(ChiselingRecipe::failureActions), ChiselingResult.CODEC.fieldOf("successActions").forGetter(ChiselingRecipe::successActions)).apply(i, ChiselingRecipe::new));
+    public static final MapCodec<ChiselingRecipe> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+            Ingredient.CODEC.fieldOf("chisel").forGetter(ChiselingRecipe::chisel),
+            BuiltInRegistries.BLOCK.byNameCodec().fieldOf("affectedBlock").forGetter(ChiselingRecipe::affectedBlock),
+            ChiselingOptions.CODEC.optionalFieldOf("options", ChiselingOptions.EMPTY).forGetter(ChiselingRecipe::options),
+            ChiselingResult.CODEC.fieldOf("failureActions").forGetter(ChiselingRecipe::failureActions),
+            ChiselingResult.CODEC.fieldOf("successActions").forGetter(ChiselingRecipe::successActions)
+    ).apply(i, ChiselingRecipe::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, ChiselingRecipe> STREAM_CODEC = StreamCodec.composite(
+            Ingredient.CONTENTS_STREAM_CODEC,
+            ChiselingRecipe::chisel,
+            ByteBufCodecs.registry(Registries.BLOCK),
+            ChiselingRecipe::affectedBlock,
+
+            ChiselingOptions.STREAM_CODEC,
+            ChiselingRecipe::options,
+
+            ChiselingResult.STREAM_CODEC,
+            ChiselingRecipe::failureActions,
+            ChiselingResult.STREAM_CODEC,
+            ChiselingRecipe::successActions,
+
+            ChiselingRecipe::new
+    );
 
     public static Optional<RecipeHolder<ChiselingRecipe>> find(ServerLevel level, ChiselingContext ctx) {
         return level.recipeAccess().getRecipeFor(ModRecipeTypes.CHISELING, new ChiselingRecipeInput(ctx), level);
@@ -37,7 +64,7 @@ public record ChiselingRecipe(Item chisel, Block affectedBlock, ChiselingOptions
     @Override
     public boolean matches(ChiselingRecipeInput input, Level level) {
         ChiselingContext ctx = input.context();
-        return ctx.stack().is(chisel) && ctx.state().is(affectedBlock) && options.test(ctx);
+        return chisel.test(ctx.stack()) && ctx.state().is(affectedBlock);
     }
 
     @Override

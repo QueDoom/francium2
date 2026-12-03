@@ -10,6 +10,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.Francium;
+import net.quedoom.francium.datagen.model.FranciumBlockModelGenerators;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.util.ThiccModelGenerators;
@@ -33,6 +34,7 @@ public class Models extends QueTModelProvider {
     @Override
     public void generateBlockStateModels(BlockModelGenerators blockModelGenerators, QTBlockModelGenerators qtBlockModelGenerators) {
         ThiccModelGenerators thiccF = new ThiccModelGenerators(blockModelGenerators, qtBlockModelGenerators);
+        FranciumBlockModelGenerators franciumGen = new FranciumBlockModelGenerators(blockModelGenerators, qtBlockModelGenerators);
 
         blockModelGenerators.family(ModBlocks.STONE_CASING);
         blockModelGenerators.family(ModBlocks.OBSIDIAN_CASING);
@@ -40,6 +42,8 @@ public class Models extends QueTModelProvider {
         blockModelGenerators.family(ModBlocks.RUBBER_BLOCK);
         blockModelGenerators.family(ModBlocks.STEEL_BLOCK);
         blockModelGenerators.family(ModBlocks.INFUSED_BEDROCK);
+
+        franciumGen.createObserverLikeWithoutPower(ModBlocks.INTERACTIONAL_SHIFTER);
 
         blockModelGenerators.family(ModBlocks.COBBLED_TUFF);
         blockModelGenerators.family(ModBlocks.COAL_TUFF_ORE);
@@ -311,7 +315,7 @@ public class Models extends QueTModelProvider {
     public static final ModelTemplate FLAKE_FLAT_ITEM = createItem("flake_generated", TextureSlot.LAYER0);
 
     private static ModelTemplate createItem(final String id, final TextureSlot... slots) {
-        return new ModelTemplate(Optional.of(Francium.of("item/" + id)), Optional.empty(), slots);
+        return new ModelTemplate(Optional.of(Francium.of("chisel/" + id)), Optional.empty(), slots);
     }
     
     

@@ -59,7 +59,7 @@ public class ThickFoliageBlock extends VegetationBlock {
     }
 
     @Override
-    protected ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return pickItem
                 .map(Item::getDefaultInstance)
                 .orElseGet(() -> super.getCloneItemStack(level, pos, state, includeData));
