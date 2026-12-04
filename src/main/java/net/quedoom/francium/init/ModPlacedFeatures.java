@@ -50,6 +50,7 @@ public class ModPlacedFeatures {
                         SurfaceWaterDepthFilter.forMaxDepth(1),
                         BiomeFilter.biome()
                 ));
+
     }
 
     public static ResourceKey<PlacedFeature> create(String name) {
