@@ -32,6 +32,9 @@
 		],
 		"modmenu": [
 			"net.quedoom.francium.api.modmenu.FranciumModMenuApi"
+		],
+		"jade": [
+			"net.quedoom.francium.api.jade.FranciumJadePlugin"
 		]
 
 	},
