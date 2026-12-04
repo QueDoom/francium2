@@ -1,4 +1,4 @@
-package net.quedoom.francium.util;
+package net.quedoom.francium.datagen.model;
 
 import com.mojang.math.Quadrant;
 import net.minecraft.client.data.models.BlockModelGenerators;

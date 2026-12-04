@@ -1,10 +1,8 @@
 package net.quedoom.francium.datagen;
 
-import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.MultiVariant;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -13,11 +11,10 @@ import net.quedoom.francium.Francium;
 import net.quedoom.francium.datagen.model.FranciumBlockModelGenerators;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
-import net.quedoom.francium.util.ThiccModelGenerators;
+import net.quedoom.francium.datagen.model.ThiccModelGenerators;
 import net.quedoom.quet.datagen.models.QTBlockModelGenerators;
 import net.quedoom.quet.datagen.models.QTItemModelGenerators;
 import net.quedoom.quet.datagen.models.QueTModelProvider;
-import net.quedoom.quet.misc.QueTObjectStorage;
 
 import java.util.Optional;
 
