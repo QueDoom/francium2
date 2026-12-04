@@ -1,6 +1,7 @@
 package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.resources.Identifier;
@@ -91,11 +92,13 @@ public class WoodenMixingClientRecipe extends ReliableClientRecipeWithoutTransfe
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, typeItem);
-        slotFillContext.bindOptionalSlot(1, subType, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.bindSlot(2, glueBottle);
-        slotFillContext.bindSlot(3, result);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(this.typeItem, 5, 18);
+        var subTypeSlot = builder.addItemSlot(this.subType, 26, 18);
+        builder.addItemSlot(this.glueBottle, 59, 18);
+        builder.addItemSlot(this.result, 99, 18);
+
+        subTypeSlot.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
     }
 
     @Override

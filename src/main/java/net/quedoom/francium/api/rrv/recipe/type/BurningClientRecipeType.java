@@ -24,15 +24,4 @@ public class BurningClientRecipeType extends ReliableClientRecipeTypeHelper {
     protected String namespace() {
         return Francium.MOD_ID;
     }
-
-    @Override
-    public int getSlotCount() {
-        return 2;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 4, 21);
-        slotDefinition.addItemSlot(1, 43, 21);
-    }
 }

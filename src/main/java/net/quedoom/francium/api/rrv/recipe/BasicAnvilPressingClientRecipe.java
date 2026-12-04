@@ -39,9 +39,9 @@ public class BasicAnvilPressingClientRecipe extends ReliableClientRecipeWithoutT
 
     @Override
     public void addSlots(SlotPlacementDefinition builder) {
-        var itemSlot = builder.addItemSlot(this.item, 4, 45);
-        var blockSlot = builder.addItemSlot(this.item, 4, 68);
-        var resultSlot = builder.addItemSlot(this.item, 44, 68);
+        builder.addItemSlot(this.item, 4, 45);
+        builder.addItemSlot(this.item, 4, 68);
+        builder.addItemSlot(this.item, 44, 68);
     }
 
     @Override

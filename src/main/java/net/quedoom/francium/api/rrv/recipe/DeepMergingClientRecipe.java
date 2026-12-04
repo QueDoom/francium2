@@ -1,6 +1,7 @@
 package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -18,6 +19,7 @@ import java.util.List;
 
 public class DeepMergingClientRecipe extends ReliableClientRecipeWithTransfer {
     private final SlotContent firstSlot, secondSlot, thirdSlot, glueSlot, wildcardSlot, resultSlot;
+    private final int leftAlign = 4;
 
     public DeepMergingClientRecipe(Ingredient firstItem, Ingredient secondItem, Ingredient thirdItem, Ingredient glueItem, Ingredient wildcardItem, ItemStackTemplate resultItem) {
         super(List.of(DeepMergerScreen.class));
@@ -54,13 +56,13 @@ public class DeepMergingClientRecipe extends ReliableClientRecipeWithTransfer {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.firstSlot);
-        slotFillContext.bindSlot(1, this.secondSlot);
-        slotFillContext.bindSlot(2, this.thirdSlot);
-        slotFillContext.bindSlot(3, this.glueSlot);
-        slotFillContext.bindSlot(4, this.wildcardSlot);
-        slotFillContext.bindSlot(5, this.resultSlot);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(this.firstSlot, leftAlign, 4);
+        builder.addItemSlot(this.secondSlot, leftAlign, 24);
+        builder.addItemSlot(this.thirdSlot, leftAlign, 44);
+        builder.addItemSlot(this.glueSlot, 45, 14);
+        builder.addItemSlot(this.wildcardSlot, 45, 36);
+        builder.addItemSlot(this.resultSlot, 98, 24);
     }
 
     @Override

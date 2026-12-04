@@ -1,6 +1,7 @@
 package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.core.Holder;
@@ -49,11 +50,11 @@ public class TwoBlockPressingClientRecipe extends ReliableClientRecipeWithoutTra
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindOptionalSlot(0, this.item, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.bindSlot(1, this.upperBlock);
-        slotFillContext.bindSlot(2, this.bottomBlock);
-        slotFillContext.bindSlot(3, this.result);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(this.item, 4, 49);
+        builder.addItemSlot(this.upperBlock, 24, 49);
+        builder.addItemSlot(this.bottomBlock, 14, 69);
+        builder.addItemSlot(this.result, 58, 68);
     }
 
     @Override

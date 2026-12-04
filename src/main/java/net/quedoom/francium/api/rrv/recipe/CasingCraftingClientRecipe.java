@@ -2,6 +2,7 @@ package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.Minecraft;
@@ -40,13 +41,17 @@ public class CasingCraftingClientRecipe extends ReliableClientRecipeWithoutTrans
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.startCasing);
-        slotFillContext.bindSlot(1, this.firstItem);
-        slotFillContext.bindOptionalSlot(2, this.secondItem, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.bindOptionalSlot(3, this.thirdItem, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.bindOptionalSlot(4, this.fourthItem, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.bindSlot(5, this.resultCasing);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(this.startCasing, 4, 14);
+        builder.addItemSlot(this.firstItem, 37, 14);
+        var secondSlot = builder.addItemSlot(this.secondItem, 55, 14);
+        var thirdSlot = builder.addItemSlot(this.thirdItem, 73, 14);
+        var fourthSlot = builder.addItemSlot(this.fourthItem, 91, 14);
+        builder.addItemSlot(this.resultCasing, 130, 14);
+
+        secondSlot.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
+        thirdSlot.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
+        fourthSlot.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
     }
 
     @Override

@@ -23,19 +23,6 @@ public class WoodenMixingClientRecipeType extends ReliableClientRecipeTypeHelper
     }
 
     @Override
-    public int getSlotCount() {
-        return 4;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 5, 18);
-        slotDefinition.addItemSlot(1, 26, 18);
-        slotDefinition.addItemSlot(2, 59, 18);
-        slotDefinition.addItemSlot(3, 99, 18);
-    }
-
-    @Override
     protected String namespace() {
         return Francium.MOD_ID;
     }

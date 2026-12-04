@@ -2,6 +2,7 @@ package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.Minecraft;
@@ -41,9 +42,9 @@ public class BedrockCrushingClientRecipe extends ReliableClientRecipeWithoutTran
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.item);
-        slotFillContext.bindSlot(1, this.result);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(this.item, 4, 56);
+        builder.addItemSlot(this.result, 43, 56);
     }
 
     @Override

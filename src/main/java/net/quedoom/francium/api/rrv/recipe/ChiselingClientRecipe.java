@@ -2,6 +2,7 @@ package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.Minecraft;
@@ -68,16 +69,16 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.block);
-        slotFillContext.bindOptionalSlot(1, this.result, new OptionalRecipeSlotRenderer());
-        slotFillContext.bindOptionalSlot(2, this.failure, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
-        slotFillContext.bindOptionalSlot(3, this.chisel, RecipeViewMenu.OptionalSlotRenderer.DEFAULT);
+    public void addSlots(SlotPlacementDefinition builder) {
+        builder.addItemSlot(this.block, 4, 32);
+        var result = builder.addItemSlot(this.result, 61, 32);
+        var failure = builder.addItemSlot(this.failure, 28, 60);
+        builder.addItemSlot(this.chisel, 28, 4);
 
-        if (!this.result.isEmpty() && !components.get(1).isEmpty())
-            slotFillContext.addAdditionalStackModifier(1, (stack, tooltip) -> tooltip.addAll(components.get(1)));
-        if (!this.failure.isEmpty() && !components.get(2).isEmpty())
-            slotFillContext.addAdditionalStackModifier(2, (stack, tooltip) -> tooltip.addAll(components.get(2)));
+        result.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT)
+                .addAdditionalStackModifier((stack, tooltip) -> tooltip.addAll(components.get(1)));
+        failure.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT)
+                .addAdditionalStackModifier((stack, tooltip) -> tooltip.addAll(components.get(2)));
     }
 
     @Override

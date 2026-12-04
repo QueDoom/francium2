@@ -22,18 +22,6 @@ public class BasicAnvilPressingClientRecipeType extends ReliableClientRecipeType
     }
 
     @Override
-    public int getSlotCount() {
-        return 3;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 4, 45);
-        slotDefinition.addItemSlot(1, 4, 68);
-        slotDefinition.addItemSlot(2, 44, 68);
-    }
-
-    @Override
     protected String namespace() {
         return Francium.MOD_ID;
     }

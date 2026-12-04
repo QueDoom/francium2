@@ -25,10 +25,4 @@ public class ForbiddenClientRecipeType extends ReliableClientRecipeTypeHelper {
     protected String namespace() {
         return Francium.MOD_ID;
     }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 5, 5, InvisibleSlot::new);
-        slotDefinition.addItemSlot(1, 58, 24, InvisibleSlot::new);
-    }
 }

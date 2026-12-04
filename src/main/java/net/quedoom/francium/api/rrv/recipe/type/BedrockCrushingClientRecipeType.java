@@ -26,10 +26,4 @@ public class BedrockCrushingClientRecipeType extends ReliableClientRecipeTypeHel
     protected String namespace() {
         return Francium.MOD_ID;
     }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 4, 56);
-        slotDefinition.addItemSlot(1, 43, 56);
-    }
 }

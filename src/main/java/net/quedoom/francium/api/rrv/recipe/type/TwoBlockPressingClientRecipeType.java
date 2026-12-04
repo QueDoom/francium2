@@ -22,19 +22,6 @@ public class TwoBlockPressingClientRecipeType extends ReliableClientRecipeTypeHe
     }
 
     @Override
-    public int getSlotCount() {
-        return 4;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 4, 49);
-        slotDefinition.addItemSlot(1, 24, 49);
-        slotDefinition.addItemSlot(2, 14, 69);
-        slotDefinition.addItemSlot(3, 58, 68);
-    }
-
-    @Override
     protected String namespace() {
         return Francium.MOD_ID;
     }

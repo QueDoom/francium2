@@ -24,19 +24,4 @@ public class CasingCraftingClientRecipeType extends ReliableClientRecipeTypeHelp
     protected String namespace() {
         return Francium.MOD_ID;
     }
-
-    @Override
-    public int getSlotCount() {
-        return 6;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 4, 14);
-        slotDefinition.addItemSlot(1, 37, 14);
-        slotDefinition.addItemSlot(2, 55, 14);
-        slotDefinition.addItemSlot(3, 73, 14);
-        slotDefinition.addItemSlot(4, 91, 14);
-        slotDefinition.addItemSlot(5, 130, 14);
-    }
 }

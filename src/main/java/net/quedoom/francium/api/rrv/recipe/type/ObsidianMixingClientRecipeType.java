@@ -23,18 +23,4 @@ public class ObsidianMixingClientRecipeType extends ReliableClientRecipeTypeHelp
     protected String namespace() {
         return Francium.MOD_ID;
     }
-
-    @Override
-    public int getSlotCount() {
-        return 5;
-    }
-
-    @Override
-    public void placeSlots(RecipeViewMenu.SlotDefinition slotDefinition) {
-        slotDefinition.addItemSlot(0, 10, 29);
-        slotDefinition.addItemSlot(1, 28, 29);
-        slotDefinition.addItemSlot(2, 10, 47);
-        slotDefinition.addItemSlot(3, 28, 47);
-        slotDefinition.addItemSlot(4, 60, 38);
-    }
 }
