@@ -129,6 +129,9 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
                 }
             }
         });
+        ItemView.addClientRecipeProvider(recipeList -> {
+            recipeList.add(new MovingSlotsRecipe(Ingredient.of(ModItems.PURPUR_PILE)));
+        });
 
         // region waxable
         List<Block> noWax = List.of(

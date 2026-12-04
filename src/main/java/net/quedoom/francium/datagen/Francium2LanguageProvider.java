@@ -188,6 +188,9 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add("menu.francium_2.trader_bench", "Trading");
         translationBuilder.add("menu.francium_2.bundle_table", "Bundle Table");
 
+        translationBuilder.add(Francium.translationString("chiseling", "option", "or"), "%s");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "can_break"), "The chisel needs to be strong. (Bedrock Chisel)");
+
         qtTranslationBuilder.autoTranslateAllAdvancements();
 
         translationBuilder.add(ModItems.UNUSED_ITEM_BECAUSE_I_CANT_FIGURE_OUT_HOW_TO_MAKE_OPTIONAL_ITEMS_BECAUSE_IM_STUPID, "No chisel");

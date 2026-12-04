@@ -128,6 +128,10 @@ public class  ModCreativeModeTabs {
       output.accept(ModBlocks.THICK_BEETROOT);
       output.accept(ModBlocks.THICK_APPLE);
 
+      output.accept(ModBlocks.BEDROCK_PLATEAU_ITEM);
+      output.accept(ModBlocks.BEDROCK_CRUSHER);
+      output.accept(ModBlocks.INTERACTIONAL_SHIFTER);
+
       output.accept(ModItems.PACKED_CALCITE);
       output.accept(ModItems.PACKED_BASALT);
       output.accept(ModItems.PACKED_DEEPSLATE);
@@ -215,8 +219,6 @@ public class  ModCreativeModeTabs {
       output.accept(ModBlocks.FORBIDDEN_FLAKE);
       output.accept(ModItems.CORRUPTED_MODEL);
 
-      output.accept(ModBlocks.BEDROCK_PLATEAU_ITEM);
-      output.accept(ModBlocks.BEDROCK_CRUSHER);
       output.accept(ModBlocks.BEDROCK_CHUNK);
       output.accept(ModBlocks.INFUSED_BEDROCK_CHUNK);
       output.accept(Blocks.BEDROCK);

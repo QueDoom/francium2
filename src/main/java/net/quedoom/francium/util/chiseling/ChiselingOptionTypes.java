@@ -46,7 +46,7 @@ public final class ChiselingOptionTypes {
         public Component description() {
             MutableComponent joined = Component.empty();
             for (int n = 0; n < options.size(); n++) {
-                if (n > 0) joined.append(" | ");
+                if (n > 0) joined.append(" or ");
                 joined.append(options.get(n).description());
             }
             return Component.translatable(Francium.translationString("chiseling", "option", "or"), joined);

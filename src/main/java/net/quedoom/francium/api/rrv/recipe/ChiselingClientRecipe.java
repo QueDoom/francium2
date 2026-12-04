@@ -6,6 +6,7 @@ import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.MouseHandler;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.inventory.Slot;
@@ -75,7 +76,7 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
         var failure = builder.addItemSlot(this.failure, 28, 60);
         builder.addItemSlot(this.chisel, 28, 4);
 
-        result.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT)
+        result.bindOptionalSlot(new OptionalRecipeSlotRenderer())
                 .addAdditionalStackModifier((stack, tooltip) -> tooltip.addAll(components.get(1)));
         failure.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT)
                 .addAdditionalStackModifier((stack, tooltip) -> tooltip.addAll(components.get(2)));
@@ -94,7 +95,7 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
 
     private void renderTooltip(RecipeScreenContext context, List<Component> lines) {
         context.guiGraphics().setTooltipForNextFrame(
-                Minecraft.getInstance().font, lines, Optional.empty(), context.mouseX(), context.mouseY());
+                Minecraft.getInstance().font, lines, Optional.empty(), context.absoluteMouseX(), context.absoluteMouseY());
     }
 
     private boolean isTouching(RecipeScreenContext context, int x, int y) {

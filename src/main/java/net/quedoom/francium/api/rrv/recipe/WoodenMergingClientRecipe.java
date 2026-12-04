@@ -41,14 +41,6 @@ public class WoodenMergingClientRecipe extends ReliableClientRecipeWithTransfer 
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, firstItem);
-        slotFillContext.bindSlot(1, secondItem);
-        slotFillContext.bindSlot(2, glueItem);
-        slotFillContext.bindSlot(3, resultItem);
-    }
-
-    @Override
     public void addSlots(SlotPlacementDefinition builder) {
         builder.addItemSlot(this.firstItem, 4, 4);
         builder.addItemSlot(this.secondItem, 4, 30);

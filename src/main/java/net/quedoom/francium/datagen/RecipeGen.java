@@ -121,6 +121,19 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 recipes.bedrockMixing(ModItems.LAPIS_ESSENCE, ModItems.FIRE_ESSENCE, ModItems.ANOTHER_OFF_BLUE_DYE, Glue.SUPER, 120, ModBlocks.MINERAL_MIX_BLOCK);
 
                 chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL, SpecialActionType.WOODEN_CASING_WITH_HEAVY_ANVIL).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_APPLE, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_BEETROOT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_CARROT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_POTATO, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.STONE_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.STONE_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.BOTH.get(), ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
 
                 registerMetalMixing(recipes, this,
                         Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
