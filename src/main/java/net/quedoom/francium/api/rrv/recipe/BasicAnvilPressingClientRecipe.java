@@ -2,6 +2,7 @@ package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
+import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
@@ -37,10 +38,10 @@ public class BasicAnvilPressingClientRecipe extends ReliableClientRecipeWithoutT
     }
 
     @Override
-    public void bindSlots(RecipeViewMenu.SlotFillContext slotFillContext) {
-        slotFillContext.bindSlot(0, this.item);
-        slotFillContext.bindSlot(1, this.block);
-        slotFillContext.bindSlot(2, this.result);
+    public void addSlots(SlotPlacementDefinition builder) {
+        var itemSlot = builder.addItemSlot(this.item, 4, 45);
+        var blockSlot = builder.addItemSlot(this.item, 4, 68);
+        var resultSlot = builder.addItemSlot(this.item, 44, 68);
     }
 
     @Override

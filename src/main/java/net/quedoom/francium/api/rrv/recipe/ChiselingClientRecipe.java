@@ -104,11 +104,11 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
 
     @Override
     public List<SlotContent> getIngredients() {
-        return List.of(this.block, this.chisel, this.failure);
+        return List.of(this.block, this.chisel);
     }
 
     @Override
     public List<SlotContent> getResults() {
-        return List.of(this.result);
+        return List.of(this.result, this.failure);
     }
 }
