@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "francium_2:block/interactional_shifter",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "francium_2:block/interactional_shifter",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "francium_2:block/interactional_shifter"
+    },
+    "facing=south": {
+      "model": "francium_2:block/interactional_shifter",
+      "y": 180
+    },
+    "facing=up": {
+      "model": "francium_2:block/interactional_shifter",
+      "x": 270
+    },
+    "facing=west": {
+      "model": "francium_2:block/interactional_shifter",
+      "y": 270
+    }
+  }
+}
