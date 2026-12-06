@@ -117,7 +117,7 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
                     boolean canBreak = block.defaultBlockState().getDestroySpeed(level, new BlockPos(0,0,0)) >= 0;
                     recipeList.add(
                         ChiselingClientRecipe.withResultAndResultComponents(
-                            displayItem, (canBreak ? Chisel.ALL : Chisel.BEDROCK).get(), displayItem,
+                            displayItem, (canBreak ? Chisel.ALL : Chisel.CAN_BREAK_ALL).get(), displayItem,
                                 List.of(
                                     canBreak ? List.of() : List.of(ChiselingOptionTypes.CanChiselEverythingOption.desc()), List.of(), List.of(ChiselingActionTypes.FailAction.desc())
                                 )

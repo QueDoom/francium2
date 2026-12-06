@@ -13,7 +13,7 @@ public class ChiselingClientRecipeType extends ReliableClientRecipeTypeHelper {
     public ChiselingClientRecipeType() {
         super(
                 ChiselingRecipe.Type.ID,
-                List.of(ModItems.OBSIDIAN_CHISEL.getDefaultInstance(), ModItems.BEDROCK_CHISEL.getDefaultInstance()),
+                List.of(ModItems.OBSIDIAN_CHISEL.getDefaultInstance(), ModItems.BEDROCK_CHISEL.getDefaultInstance(), ModItems.VOIDSTONE_CHISEL.getDefaultInstance()),
                 85, 80
         );
     }
