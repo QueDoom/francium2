@@ -1,26 +1,19 @@
 package net.quedoom.francium.api.rrv.recipe;
 
 import cc.cassian.rrv.api.client.RecipeScreenContext;
-import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
 import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.MouseHandler;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.ItemLike;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.ChiselingClientRecipeType;
 import net.quedoom.francium.api.rrv.util.OptionalRecipeSlotRenderer;
 import net.quedoom.francium.recipe.ChiselingRecipe;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
 
-import javax.swing.text.html.Option;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -56,13 +49,13 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
                 components);
     }
 
-    public static ChiselingClientRecipe withResult(Item blockItem, Ingredient chisel, Item resultItem) {
+    public static ChiselingClientRecipe withResultAndResultComponents(Item blockItem, Ingredient chisel, Item resultItem, List<List<Component>> components) {
         return new ChiselingClientRecipe(
                 SlotContent.of(blockItem),
-                SlotContent.of(),
+                SlotContent.of(chisel),
                 SlotContent.of(resultItem),
                 SlotContent.of(),
-                emptyTriList());
+                List.of(components.get(0), components.get(1), components.get(2)));
     }
 
     public static List<List<Component>> emptyTriList() {
@@ -74,8 +67,9 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
         builder.addItemSlot(this.block, 4, 32);
         var result = builder.addItemSlot(this.result, 61, 32);
         var failure = builder.addItemSlot(this.failure, 28, 60);
-        builder.addItemSlot(this.chisel, 28, 4);
+        var options = builder.addItemSlot(this.chisel, 28, 4);
 
+        options.addAdditionalStackModifier((stack, tooltip) -> tooltip.addAll(components.getFirst()));
         result.bindOptionalSlot(new OptionalRecipeSlotRenderer())
                 .addAdditionalStackModifier((stack, tooltip) -> tooltip.addAll(components.get(1)));
         failure.bindOptionalSlot(RecipeViewMenu.OptionalSlotRenderer.DEFAULT)
@@ -85,11 +79,9 @@ public class ChiselingClientRecipe extends ReliableClientRecipeWithoutTransfer {
     @Override
     public void renderRecipe(RecipeScreenContext context) {
         super.renderRecipe(context);
-        if (!components.get(0).isEmpty() && isTouching(context, 30, 6))
-            renderTooltip(context, components.get(0));
-        if (this.result.isEmpty() && !components.get(1).isEmpty() && isTouching(context, 30, 59))
+        if (this.result.isEmpty() && !components.get(1).isEmpty() && isTouching(context, 56, 32))
             renderTooltip(context, components.get(1));
-        if (this.failure.isEmpty() && !components.get(2).isEmpty() && isTouching(context, 56, 32))
+        if (this.failure.isEmpty() && !components.get(2).isEmpty() && isTouching(context, 30, 59))
             renderTooltip(context, components.get(2));
     }
 

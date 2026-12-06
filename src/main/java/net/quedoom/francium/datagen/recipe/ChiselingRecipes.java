@@ -1,13 +1,16 @@
 package net.quedoom.francium.datagen.recipe;
 
+import net.fabricmc.loader.impl.lib.sat4j.core.Vec;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.advancements.criterion.ItemPredicate;
+import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.RecipeProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -17,17 +20,15 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.quedoom.francium.item.ChiselItem;
-import net.quedoom.francium.util.Representable;
 import net.quedoom.francium.util.chiseling.*;
 import net.quedoom.francium.util.chiseling.ChiselingActionTypes.*;
 import net.quedoom.francium.util.chiseling.ChiselingOptionTypes.*;
 import net.quedoom.quet.misc.GetPath;
+import org.joml.Vector3d;
 import org.joml.Vector3f;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, String namespace) {
 
@@ -57,6 +58,10 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
 
     public static final class Do {
         private Do() {
+        }
+
+        public static ChiselingAction fail() {
+            return new FailAction();
         }
 
         public static ChiselingAction drop(Item item) {
@@ -93,6 +98,24 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
 
         public static ChiselingAction offset(float x, float y, float z) {
             return new OffsetAction(new Vector3f(x, y, z));
+        }
+
+        public static ChiselingAction playCustomSound(SoundEvent sound, float volume, float pitch) {
+            return new PlaySoundAction(sound, volume, pitch);
+        }
+
+        public static ChiselingAction playCustomSound(SoundEvent sound) {
+            return new PlaySoundAction(sound, 1, 1);
+        }
+
+        public static ChiselingAction summonParticle(SimpleParticleType type) {
+            return new SummonParticleAction(type, new Vector3d(), new Vector3d(), 1, 0.02);
+        }
+        public static ChiselingAction summonParticle(SimpleParticleType type, Vector3d spawnOffset, Vector3d randomSpread, int count, double speed) {
+            return new SummonParticleAction(type, spawnOffset, randomSpread, count, speed);
+        }
+        public static ChiselingAction summonParticle(SimpleParticleType type, double spawnOffsetX, double spawnOffsetY, double spawnOffsetZ, double randomSpreadX, double randomSpreadY, double randomSpreadZ, int count, double speed) {
+            return new SummonParticleAction(type, new Vector3d(spawnOffsetX, spawnOffsetY, spawnOffsetZ), new Vector3d(randomSpreadX, randomSpreadY, randomSpreadZ), count, speed);
         }
 
         public static ChiselingAction special(SpecialActionType specialType) {
@@ -137,6 +160,10 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
 
         public static ChiselingAction noParticles() {
             return remove(RemoveActionType.PARTICLES);
+        }
+
+        public static ChiselingAction noSound() {
+            return remove(RemoveActionType.SOUND);
         }
 
         public static ChiselingAction noHurt() {
@@ -205,7 +232,7 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
         }
 
         public static ChiselingOption any(ChiselingOption... options) {
-            return new OrOption(List.of(options));
+            return options.length == 1 ? options[0] : new OrOption(List.of(options));
         }
 
         public static ChiselingOption comment(Component comment) {
@@ -225,24 +252,28 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
         private final List<ChiselingOption> options = new ArrayList<>();
         private final List<ChiselingAction> successActions = new ArrayList<>();
         private final List<ChiselingAction> failureActions = new ArrayList<>();
-        private Target target = Target.BOTH;
+        private Target target = Target.SUCCESS;
 
         private Draft(Ingredient chisel, Block block) {
             this.chisel = chisel;
             this.block = block;
         }
 
-        public Draft success() {
+        public Draft fail() {
+            return add(Do.fail());
+        }
+
+        public Draft onSuccess() {
             target = Target.SUCCESS;
             return this;
         }
 
-        public Draft failure() {
+        public Draft onFailure() {
             target = Target.FAILURE;
             return this;
         }
 
-        public Draft both() {
+        public Draft onBoth() {
             target = Target.BOTH;
             return this;
         }
@@ -347,6 +378,10 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
             return add(Do.noParticles());
         }
 
+        public Draft noSound() {
+            return add(Do.noSound());
+        }
+
         public Draft noHurt() {
             return add(Do.noHurt());
         }
@@ -424,11 +459,23 @@ public record ChiselingRecipes(RecipeProvider provider, RecipeOutput output, Str
             return when(If.comment(text));
         }
 
+        private static List<ChiselingOption> flatten(List<ChiselingOption> in) {
+            List<ChiselingOption> out = new ArrayList<>();
+            for (ChiselingOption option : in) {
+                if (option instanceof OrOption(List<ChiselingOption> options1) && options1.size() == 1) {
+                    out.addAll(flatten(options1));
+                } else {
+                    out.add(option);
+                }
+            }
+            return out;
+        }
+
         private ChiselingRecipeBuilder build() {
             return new ChiselingRecipeBuilder(chisel, block,
-                    new ChiselingOptions(List.copyOf(options)),
-                    new ChiselingResult(chisel, List.copyOf(failureActions)),
-                    new ChiselingResult(chisel, List.copyOf(successActions)), namespace);
+                    new ChiselingOptions(List.copyOf(flatten(options))),
+                    new ChiselingResult(List.copyOf(failureActions)),
+                    new ChiselingResult(List.copyOf(successActions)), namespace);
         }
 
         public void save() {

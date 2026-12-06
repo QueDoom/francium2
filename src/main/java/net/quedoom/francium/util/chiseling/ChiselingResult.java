@@ -12,9 +12,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-public record ChiselingResult(Ingredient chisel, List<ChiselingAction> actions) {
+public record ChiselingResult(List<ChiselingAction> actions) {
     public static final Codec<ChiselingResult> CODEC = RecordCodecBuilder.create(i -> i.group(
-            Ingredient.CODEC.fieldOf("chisel").forGetter(ChiselingResult::chisel),
             ChiselingAction.CODEC.listOf().fieldOf("actions").forGetter(ChiselingResult::actions)
     ).apply(i, ChiselingResult::new));
 

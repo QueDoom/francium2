@@ -15,6 +15,9 @@ public enum ChiselingActionType implements StringRepresentable {
     PLACE_BLOCK("place_block", () -> PlaceBlockAction.CODEC),
     SUMMON_ENTITY("summon_entity", () -> SummonEntityAction.CODEC),
     DROP_LOOT_TABLE("drop_loot_table", () -> DropLootTableAction.CODEC),
+    SOUND("play_sound", () -> PlaySoundAction.CODEC),
+    PARTICLE("summon_particle", () -> SummonParticleAction.CODEC),
+    FAIL("fail", () -> FailAction.CODEC),
     SPECIAL("special", () -> SpecialAction.CODEC),
     REMOVE("remove", () -> RemoveAction.CODEC),
     OFFSET_DROP("offset", () -> OffsetAction.CODEC);

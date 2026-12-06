@@ -67,6 +67,11 @@ public record ChiselingRecipe(Ingredient chisel, Block affectedBlock, ChiselingO
         return chisel.test(ctx.stack()) && ctx.state().is(affectedBlock);
     }
 
+    public static boolean existsForBlock(ServerLevel level, BlockState state) {
+        return level.recipeAccess().getAllOfType(ModRecipeTypes.CHISELING).stream()
+                .anyMatch(holder -> state.is(holder.value().affectedBlock()));
+    }
+
     @Override
     public ItemStack assemble(ChiselingRecipeInput input) {
         throw new IllegalCallerException("Do not call this!");

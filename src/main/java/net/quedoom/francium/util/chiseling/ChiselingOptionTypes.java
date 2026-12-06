@@ -6,22 +6,19 @@ import com.mojang.serialization.codecs.PrimitiveCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.advancements.criterion.ItemPredicate;
-import net.minecraft.core.Holder;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.dimension.DimensionType;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.item.ChiselItem;
 
 import java.util.List;
-import java.util.Optional;
 
 public final class ChiselingOptionTypes {
     public record OrOption(List<ChiselingOption> options) implements ChiselingOption {
@@ -68,6 +65,10 @@ public final class ChiselingOptionTypes {
 
         @Override
         public Component description() {
+            return desc();
+        }
+
+        public static Component desc() {
             return Component.translatable(Francium.translationString("chiseling", "option", "can_break"));
         }
     }
@@ -87,6 +88,10 @@ public final class ChiselingOptionTypes {
 
         @Override
         public Component description() {
+            return desc();
+        }
+
+        public static Component desc() {
             return Component.translatable(Francium.translationString("chiseling", "option", "chisel_everything"));
         }
     }
@@ -217,6 +222,34 @@ public final class ChiselingOptionTypes {
         @Override
         public Component description() {
             return Component.translatable(Francium.translationString("chiseling", "option", "test_block"), block);
+        }
+    }
+
+    public record IsBlocksInCollumEmptyOption(Direction direction) implements ChiselingOption {
+        public static final MapCodec<IsBlocksInCollumEmptyOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
+                Direction.VERTICAL_CODEC.fieldOf("direction").forGetter(IsBlocksInCollumEmptyOption::direction)
+        ).apply(i, IsBlocksInCollumEmptyOption::new));
+
+        @Override
+        public ChiselingOptionType type() {
+            return ChiselingOptionType.TEST_BLOCK;
+        }
+
+        @Override
+        public boolean test(ChiselingContext ctx) {
+            if (direction == Direction.UP) return ctx.level().canSeeSky(ctx.pos());
+            int max = ctx.level().dimensionType().minY();
+            for (int i = ctx.pos().getY(); i != max; i--) {
+                if (!ctx.level().getBlockState(ctx.pos().relative(direction)).is(BlockTags.AIR)) return false;
+            }
+            return true;
+        }
+
+        @Override
+        public Component description() {
+            return direction == Direction.UP
+                    ? Francium.translatable("chiseling", "option", "test_collum_for_air", "above")
+                    : Francium.translatable("chiseling", "option", "test_collum_for_air", "below");
         }
     }
 

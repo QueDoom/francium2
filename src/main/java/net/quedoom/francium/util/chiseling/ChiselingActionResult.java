@@ -15,20 +15,24 @@ public class ChiselingActionResult {
     private final Map<RemoveActionType, Boolean> basicValues = new HashMap<>();
     public final List<ItemStack> customDrops;
     public final Offset offset;
+    private boolean fail;
 
     public ChiselingActionResult(ItemStack... customDrop) {
         this.offset = new Offset();
         this.customDrops = new ArrayList<>(Arrays.asList(customDrop));
+        this.fail = false;
     }
 
     public ChiselingActionResult(List<ItemStack> customDrop) {
         this.offset = new Offset();
         this.customDrops = new ArrayList<>(customDrop);
+        this.fail = false;
     }
 
     public ChiselingActionResult(Offset offset) {
         this.offset = offset;
         this.customDrops = new ArrayList<>();
+        this.fail = false;
     }
 
     public static ChiselingActionResult of(ItemStack... customDrop) {
@@ -55,6 +59,19 @@ public class ChiselingActionResult {
     public ChiselingActionResult add(RemoveActionType type, boolean value) {
         this.basicValues.put(type, value);
         return this;
+    }
+
+    public boolean shouldFail() {
+        return this.fail;
+    }
+
+    public ChiselingActionResult fail(boolean value) {
+        this.fail = value;
+        return this;
+    }
+
+    public ChiselingActionResult fail() {
+        return fail(false);
     }
 
     public boolean get(RemoveActionType type) {

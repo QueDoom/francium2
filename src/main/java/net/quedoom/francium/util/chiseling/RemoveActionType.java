@@ -5,8 +5,9 @@ import net.minecraft.util.StringRepresentable;
 
 public enum RemoveActionType implements StringRepresentable {
     PARTICLES("particle"),
+    SOUND("sound"),
     DESTROY_BLOCK("destroy"),
-    DROP_ITEM("chisel"),
+    DROP_ITEM("item"),
     DROP_CUSTOM_ITEMS("drop_custom"),
     HURT_CHISEL("hurt");
 

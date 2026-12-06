@@ -17,6 +17,7 @@ public enum ChiselingOptionType implements StringRepresentable {
     TEST_BIOME("test_biome", () -> BiomeOption.CODEC),
     TEST_DIMENSION("test_dimension", () -> DimensionOption.CODEC),
     TEST_BLOCK("block_matches", () -> TestBlockOption.CODEC),
+    TEST_COLLUM_FOR_AIR("test_collum_for_air", () -> IsBlocksInCollumEmptyOption.CODEC),
     COMMENT("comment", () -> CommentOption.CODEC)
     ;
 
