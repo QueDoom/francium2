@@ -2,20 +2,25 @@ package net.quedoom.francium.datagen;
 
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.ParticleType;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.datagen.recipe.*;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
+import net.quedoom.francium.init.ModParticles;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.WoodenMixerGlueType;
 import net.quedoom.francium.util.Glue;
@@ -120,20 +125,33 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
 
                 recipes.bedrockMixing(ModItems.LAPIS_ESSENCE, ModItems.FIRE_ESSENCE, ModItems.ANOTHER_OFF_BLUE_DYE, Glue.SUPER, 120, ModBlocks.MINERAL_MIX_BLOCK);
 
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL, SpecialActionType.WOODEN_CASING_WITH_HEAVY_ANVIL).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_APPLE, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_BEETROOT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_CARROT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.THICK_POTATO, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL, SpecialActionType.WOODEN_CASING_WITH_HEAVY_ANVIL).save();
+                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_APPLE, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_BEETROOT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_CARROT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_POTATO, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
 
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.WOODEN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.STONE_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.STONE_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
-                chiseling.special(Chisel.BOTH.get(), ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.WOODEN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.STONE_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.STONE_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+
+                chiseling.chisel(Chisel.CAN_BREAK_ALL.get(), Blocks.AIR)
+                        .when(ChiselingRecipes.If.biome(Biomes.THE_END))
+                        .onSuccess(ChiselingRecipes.Do.drop(ModBlocks.VOIDSTONE.asItem()), ChiselingRecipes.Do.place(ModBlocks.SMALL_RIP_IN_REALITY), ChiselingRecipes.Do.playCustomSound(SoundEvents.GENERIC_EXPLODE.value()),
+                                ChiselingRecipes.Do.summonParticle(ModParticles.OPEN_RIFT_PARTICLE), ChiselingRecipes.Do.summonParticle(ParticleTypes.EXPLOSION, 0,0,0, 0.5d, 0.5d, 0.5d, 10, 0)).noSound()
+                        .when(ChiselingRecipes.If.canChiselEverything())
+                        .save();
+
+                chiseling.chisel(Chisel.VOIDSTONE.get(), ModBlocks.SMALL_RIP_IN_REALITY)
+                        .onSuccess(ChiselingRecipes.Do.place(ModBlocks.STEEL_BLOCK)).noDrop()
+                        .onFailure().fail()
+                        .when(ChiselingRecipes.If.canChiselEverything())
+                        .save();
 
                 registerMetalMixing(recipes, this,
                         Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, Items.RAW_IRON, Items.RAW_IRON_BLOCK,

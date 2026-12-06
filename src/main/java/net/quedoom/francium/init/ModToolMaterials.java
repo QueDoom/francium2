@@ -15,4 +15,5 @@ public class ModToolMaterials extends QueTToolMaterial {
     public static final ToolMaterial SHARP_BEDROCK_ROCK = register(BlockTags.INCORRECT_FOR_NETHERITE_TOOL, 1023, 4F, 5F, 21, ModTags.Items.BEDROCK_ROCK_MATERIALS);
     public static final ToolMaterial STEEL = register(BlockTags.INCORRECT_FOR_IRON_TOOL, 401, 7F, 4F, 16, ModTags.Items.BEDROCK_ROCK_MATERIALS);
     public static final ToolMaterial BEDROCK = register(ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOLS, 1023, 4F, 5F, 21, ModTags.Items.BEDROCK_ROCK_MATERIALS);
+    public static final ToolMaterial VOIDSTONE = register(ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOLS, 5076, 9F, 6F, 24, ModTags.Items.VOIDSTONE_TOOL_MATERIALS);
 }

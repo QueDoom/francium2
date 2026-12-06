@@ -23,10 +23,7 @@ import net.quedoom.francium.block.menu.BundleTableScreen;
 import net.quedoom.francium.block.menu.DeepMergerScreen;
 import net.quedoom.francium.block.menu.WoodenMergerScreen;
 import net.quedoom.francium.datagen.recipe.FranciumSyncedRecipes;
-import net.quedoom.francium.init.ModBlockEntities;
-import net.quedoom.francium.init.ModEntityTypes;
-import net.quedoom.francium.init.ModMenuTypes;
-import net.quedoom.francium.init.ModTags;
+import net.quedoom.francium.init.*;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -50,6 +47,8 @@ public class FranciumClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.WOODEN_MERGER, WoodenMergerScreen::new);
         MenuScreens.register(ModMenuTypes.DEEP_MERGER, DeepMergerScreen::new);
         MenuScreens.register(ModMenuTypes.BUNDLE_TABLE, BundleTableScreen::new);
+
+        ModParticles.client();
 
         CommonLifecycleEvents.TAGS_LOADED.register(((registries, client) -> {
             ItemView.addClientRecipeProvider(recipeList -> {

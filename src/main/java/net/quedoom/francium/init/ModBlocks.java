@@ -17,7 +17,6 @@ import net.quedoom.francium.block.*;
 import net.quedoom.francium.block.thicc_farming.EighthsEatableBlockWithStem;
 import net.quedoom.francium.block.thicc_farming.FallingEighthsEatableBlock;
 import net.quedoom.francium.block.thicc_farming.ThickFoliageBlock;
-import net.quedoom.francium.util.InteractionalShift;
 import net.quedoom.quet.init.QueTBlock;
 import net.quedoom.quet.init.QueTItem;
 import net.quedoom.quet.item.QTTooltip;
@@ -84,6 +83,8 @@ public class ModBlocks  {
     }, new Item.Properties());
     public static final Block BEDROCK_CRUSHER = Q.register("bedrock_crusher", BedrockCrusherBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK));
     public static final Block INTERACTIONAL_SHIFTER = Q.register("interactional_shifter", InteractionalShifterBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK));
+    public static final Block VOIDSTONE = Q.register("voidstone", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK));
+    public static final Block SMALL_RIP_IN_REALITY = Q.register("small_rip_in_reality", Block::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).noOcclusion().noCollision());
 
     // region slabs
     public static final Block COARSE_DIRT_SLAB = registerFallableSlab("coarse_dirt_slab", "minecraft:coarse_dirt", BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT));

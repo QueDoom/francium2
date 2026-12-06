@@ -70,6 +70,7 @@ public class Francium implements ModInitializer {
 
 		ModStats.registerStats();
 		ModLootTables.registerLootTables();
+		ModParticles.server();
 
 		FlammableBlockRegistry.getDefaultInstance().add(Blocks.CACTUS, 5, 5);
 

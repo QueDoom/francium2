@@ -20,6 +20,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.quedoom.francium.block.BlockContainingItems;
 import net.quedoom.francium.init.ModBlockEntities;
 import org.jspecify.annotations.Nullable;
 
@@ -48,7 +49,10 @@ public class BlockContainingItemsEntity extends BlockEntity implements Container
         int slot = firstSlotWithItem();
 
         if (slot == -1) {
-            Block.dropResources(state, server, pos, this);
+            if (state.getBlock() instanceof BlockContainingItems bci) {
+                Containers.dropItemStack(server, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
+                        new ItemStack(bci.getCasingBlock()));
+            }
             return;
         }
 

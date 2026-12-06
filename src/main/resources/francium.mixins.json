@@ -4,7 +4,6 @@
   "compatibilityLevel": "JAVA_25",
   "mixins": [
     "AnvilPressingMixin",
-    "BlockPosMixin",
     "BurningMixin",
     "CampfiresBeUnlitWhenByDefaultMixin",
     "CheckStillValidCraftingTokenMixin",
@@ -19,16 +18,23 @@
     "PlayerDestroyBlockMixin",
     "RegisterBlockMixin",
     "RegisterItemMixin",
+    "ShiftBlockBreakInteractionMixin",
+    "ShiftBlockPlaceInteractionMixin",
+    "ShiftUseInteractionMixin",
     "SlimeBallDropsFromDEATHMixin",
     "YouCantEvenStartToBreakWithoutAToolLilBro"
+  ],
+  "client": [
+    "AddModRangeSelectItemModelPropertiesMixin",
+    "ShiftBlockBreakInteractionClientMixin",
+    "ShiftUseInteractionClientMixin"
+  ],
+  "server": [
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-  },
-  "client": [
-    "AddModRangeSelectItemModelPropertiesMixin"
-  ]
+  }
 }

@@ -98,15 +98,19 @@ public class ModItems {
 
     public static Item STRENGTHENED_SHAFT = Q.register(Q.create("strengthened_shaft"));
 
-    public static Item OBSIDIAN_CHISEL = Q.register(Q.create("obsidian_chisel"), p -> new ChiselItem(false, p), new Item.Properties().durability(413));
-    public static Item BEDROCK_CHISEL = Q.register(Q.create("bedrock_chisel"), p -> new ChiselItem(true, p), new Item.Properties().durability(2325));
+    public static Item OBSIDIAN_CHISEL = Q.register(Q.create("obsidian_chisel"), p -> new ChiselItem(false, p), new Item.Properties().tool(ModToolMaterials.STEEL, ModTags.Blocks.CHISEL_MINES_EFFICIENTLY, -1, -0.5f, 0));
+    public static Item BEDROCK_CHISEL = Q.register(Q.create("bedrock_chisel"), p -> new ChiselItem(true, p), new Item.Properties().tool(ModToolMaterials.BEDROCK, ModTags.Blocks.CHISEL_MINES_EFFICIENTLY, -1, -0.5f, 0));
+    public static Item VOIDSTONE_CHISEL = Q.register(Q.create("voidstone_chisel"), p -> new ChiselItem(true, p), new Item.Properties().tool(ModToolMaterials.VOIDSTONE, ModTags.Blocks.CHISEL_MINES_EFFICIENTLY, -1, -0.5f, 0));
 
-    public static Item STEEL_CLEAVER = Q.register(Q.create("steel_cleaver"), p -> new CleaverItem(ModToolMaterials.STEEL, 0.0F, -0.5F, p), new Item.Properties().durability(2325));
-    public static Item BEDROCK_CLEAVER = Q.register(Q.create("bedrock_cleaver"), p -> new CleaverItem(ModToolMaterials.BEDROCK, 5.0F, 6.0F, p), new Item.Properties().durability(2325));
+    public static Item STEEL_CLEAVER = Q.register(Q.create("steel_cleaver"), p -> new CleaverItem(ModToolMaterials.STEEL, 1.0F, 3.0F, p), new Item.Properties().durability(401));
+    public static Item BEDROCK_CLEAVER = Q.register(Q.create("bedrock_cleaver"), p -> new CleaverItem(ModToolMaterials.BEDROCK, 1.0F, 3.0F, p), new Item.Properties().durability(1023));
 
     public static Item BEDROCK_PILE = Q.register("bedrock_pile", false);
     public static Item BEDROCK_PEBBLES = Q.register("bedrock_pebbles");
     public static Item BEDROCK_FLAKE = Q.register("bedrock_flake");
+
+    public static Item RRV_AIR = Q.register("rrv_air", false);
+    public static Item VOIDSTONE_GEM = Q.register("voidgem");
 
     public static Item BARK = Q.register("bark");
     public static Item LEAF = Q.register(Q.create("leaf"), LeafItem::new, new Item.Properties());

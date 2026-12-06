@@ -22,9 +22,7 @@ import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModRecipeTypes;
 import net.quedoom.francium.recipe.*;
-import net.quedoom.francium.util.chiseling.Chisel;
-import net.quedoom.francium.util.chiseling.ChiselingAction;
-import net.quedoom.francium.util.chiseling.ChiselingOption;
+import net.quedoom.francium.util.chiseling.*;
 import net.quedoom.quet.misc.GetPath;
 
 import java.util.*;
@@ -112,11 +110,19 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
                 if (displayItem == Items.AIR && level != null) {
                     displayItem = block.defaultBlockState().getCloneItemStack(level, BlockPos.ZERO, false).getItem();
                 }
-                if (displayItem == Items.AIR) continue;
 
                 List<ChiselingRecipe> recipes = byBlock.get(block);
                 if (recipes == null) {
-                    recipeList.add(ChiselingClientRecipe.withResult(displayItem, (block.defaultBlockState().getDestroySpeed(level, new BlockPos(0,0,0)) >= 0 ? Chisel.BOTH : Chisel.OBSIDIAN).get(), displayItem));
+                    if (displayItem == Items.AIR) continue;
+                    boolean canBreak = block.defaultBlockState().getDestroySpeed(level, new BlockPos(0,0,0)) >= 0;
+                    recipeList.add(
+                        ChiselingClientRecipe.withResultAndResultComponents(
+                            displayItem, (canBreak ? Chisel.ALL : Chisel.BEDROCK).get(), displayItem,
+                                List.of(
+                                    canBreak ? List.of() : List.of(ChiselingOptionTypes.CanChiselEverythingOption.desc()), List.of(), List.of(ChiselingActionTypes.FailAction.desc())
+                                )
+                        )
+                    );
                     continue;
                 }
                 for (ChiselingRecipe recipe : recipes) {
@@ -124,7 +130,7 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
                     List<Component> success = recipe.successActions().actions().stream().map(ChiselingAction::description).toList();
                     List<Component> failure = recipe.failureActions().actions().stream().map(ChiselingAction::description).toList();
                     recipeList.add(ChiselingClientRecipe.of(
-                            displayItem, recipe.chisel(), List.of(options, success, failure),
+                            displayItem == Items.AIR ? ModItems.RRV_AIR : displayItem, recipe.chisel(), List.of(options, success, failure),
                             recipe.successActions().itemsOf(), recipe.failureActions().itemsOf()));
                 }
             }

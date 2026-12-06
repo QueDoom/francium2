@@ -112,6 +112,8 @@ public class  ModCreativeModeTabs {
 
       output.accept(ModItems.OBSIDIAN_CHISEL);
       output.accept(ModItems.BEDROCK_CHISEL);
+      output.accept(ModItems.VOIDSTONE_CHISEL);
+      output.accept(ModBlocks.SMALL_RIP_IN_REALITY);
 
       output.accept(Blocks.SUGAR_CANE);
       output.accept(ModBlocks.STRIPPED_SUGAR_CANE);
@@ -131,6 +133,8 @@ public class  ModCreativeModeTabs {
       output.accept(ModBlocks.BEDROCK_PLATEAU_ITEM);
       output.accept(ModBlocks.BEDROCK_CRUSHER);
       output.accept(ModBlocks.INTERACTIONAL_SHIFTER);
+      output.accept(ModBlocks.VOIDSTONE);
+      output.accept(ModItems.VOIDSTONE_GEM);
 
       output.accept(ModItems.PACKED_CALCITE);
       output.accept(ModItems.PACKED_BASALT);

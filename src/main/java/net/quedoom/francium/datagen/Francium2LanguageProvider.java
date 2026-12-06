@@ -77,6 +77,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
 
         pileTranslate(qtTranslationBuilder, ModItems.BEDROCK_PILE, "Bedrock");
         qtTranslationBuilder.auto(ModBlocks.INTERACTIONAL_SHIFTER);
+        qtTranslationBuilder.auto(ModBlocks.SMALL_RIP_IN_REALITY);
 
         translationBuilder.add(ModBlocks.PILE_OF_LEAVES, "Leaf");
 
@@ -91,8 +92,15 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         qtTranslationBuilder.auto(ModBlocks.HEAVY_SCULK);
         qtTranslationBuilder.auto(ModBlocks.SMOOTH_CACTUS);
         qtTranslationBuilder.auto(ModBlocks.BEDROCK_CHUNK);
+        qtTranslationBuilder.auto(ModBlocks.INFUSED_BEDROCK);
+        qtTranslationBuilder.auto(ModBlocks.INFUSED_BEDROCK_CHUNK);
         qtTranslationBuilder.auto(ModBlocks.OBSIDIAN_MIXER);
         qtTranslationBuilder.auto(ModBlocks.BEDROCK_MIXER);
+        qtTranslationBuilder.addTooltip(ModBlocks.BEDROCK_PLATEAU_ITEM, "To hard to be broken with Obsidian.");
+        qtTranslationBuilder.auto(ModBlocks.BEDROCK_PLATEAU);
+        qtTranslationBuilder.auto(ModBlocks.BEDROCK_CRUSHER);
+        translationBuilder.add(ModItems.RRV_AIR, "Air");
+        qtTranslationBuilder.auto(ModBlocks.VOIDSTONE);
 
         qtTranslationBuilder.auto(ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL);
 
@@ -188,8 +196,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add("menu.francium_2.trader_bench", "Trading");
         translationBuilder.add("menu.francium_2.bundle_table", "Bundle Table");
 
-        translationBuilder.add(Francium.translationString("chiseling", "option", "or"), "%s");
-        translationBuilder.add(Francium.translationString("chiseling", "option", "can_break"), "The chisel needs to be strong. (Bedrock Chisel)");
+        addChiselingTranslations(qtTranslationBuilder.builder());
 
         qtTranslationBuilder.autoTranslateAllAdvancements();
 
@@ -244,11 +251,44 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         // API
         qtTranslationBuilder.builder().add(Francium.MOD_ID + ".options", "Options");
         translateOptions(qtTranslationBuilder);
-        qtTranslationBuilder.addTooltip(ModBlocks.BEDROCK_PLATEAU_ITEM, "To hard to be broken with Obsidian.");
         //qtTranslationBuilder.autoTranslatePrickleConfigs("francium", FranciumConfigs.class);
+    }
+    // sections
+    private static void addChiselingTranslations(TranslationBuilder translationBuilder) {
+        // actions
+        translationBuilder.add(Francium.translationString("chiseling", "action", "drop_item"), "Drops %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "drop_items"), "Drops %1$s× %2$s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "give_item"), "Gives %s to the player");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "place_block"), "Places %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "summon_entity"), "Summons %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "drop_loot_table"), "Drops loot from %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "play_sound"), "Plays %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "summon_particle"), "Summons %1$s particle(s) of type: %2$s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "fail"), "Fails");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "special"), "Special behavior: %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "remove"), "Disables: %s");
+        translationBuilder.add(Francium.translationString("chiseling", "action", "offset"), "Offsets the drop by %s, %s, %s");
+
+        // options
+        translationBuilder.add(Francium.translationString("chiseling", "option", "or"), "Any of: %s");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "can_break"), "Block must be breakable");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "chisel_everything"), "Chisel must be able to chisel everything");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "test_ingredient"), "Chisel must be %s");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "biome"), "Must be in biome %s");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "dimension"), "Must be in dimension %s");
+        translationBuilder.add(Francium.translationString("chiseling", "option", "test_block"), "Block must be %s");
     }
 
 
+
+
+
+
+
+
+
+
+    // helpers
     private void advancementTranslate(TranslationBuilder translationBuilder, String advancementName, String type, String name) {
         translationBuilder.add(Francium.MOD_ID + "." + type + "." + advancementName, name);
     }

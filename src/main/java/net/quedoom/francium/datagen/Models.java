@@ -38,9 +38,10 @@ public class Models extends QueTModelProvider {
         blockModelGenerators.family(ModBlocks.ECHO_BLOCK);
         blockModelGenerators.family(ModBlocks.RUBBER_BLOCK);
         blockModelGenerators.family(ModBlocks.STEEL_BLOCK);
-        blockModelGenerators.family(ModBlocks.INFUSED_BEDROCK);
 
-        franciumGen.createObserverLikeWithoutPower(ModBlocks.INTERACTIONAL_SHIFTER);
+        blockModelGenerators.family(ModBlocks.INFUSED_BEDROCK);
+        blockModelGenerators.family(ModBlocks.VOIDSTONE);
+        blockModelGenerators.family(ModBlocks.SMALL_RIP_IN_REALITY);
 
         blockModelGenerators.family(ModBlocks.COBBLED_TUFF);
         blockModelGenerators.family(ModBlocks.COAL_TUFF_ORE);
@@ -214,12 +215,15 @@ public class Models extends QueTModelProvider {
 
         qtItemModelGenerators.generate(ModItems.OBSIDIAN_CHISEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         qtItemModelGenerators.generate(ModItems.BEDROCK_CHISEL, ModelTemplates.FLAT_HANDHELD_ITEM);
+        qtItemModelGenerators.generate(ModItems.VOIDSTONE_CHISEL, ModelTemplates.FLAT_HANDHELD_ITEM);
         qtItemModelGenerators.generate(ModItems.STEEL_CLEAVER, ModelTemplates.FLAT_HANDHELD_ITEM);
         qtItemModelGenerators.generate(ModItems.BEDROCK_CLEAVER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.BEDROCK_PILE, PILE_FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BEDROCK_PEBBLES, PILE_FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.BEDROCK_FLAKE, FLAKE_FLAT_ITEM);
+
+        itemModelGenerators.generateFlatItem(ModItems.VOIDSTONE_GEM, FLAKE_FLAT_ITEM);
 
         itemModelGenerators.generateFlatItem(ModItems.BARK, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.LEAF, ModelTemplates.FLAT_ITEM);

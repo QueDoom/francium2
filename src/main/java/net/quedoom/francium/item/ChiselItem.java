@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.UseOnContext;
+import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LevelEvent;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -18,12 +19,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.ChiselingRecipe;
-import net.quedoom.francium.util.chiseling.ChiselingAction;
-import net.quedoom.francium.util.chiseling.ChiselingActionResult;
-import net.quedoom.francium.util.chiseling.ChiselingContext;
-import net.quedoom.francium.util.chiseling.ChiselingResult;
+import net.quedoom.francium.util.chiseling.*;
 
 import java.util.List;
+import java.util.Optional;
 
 public class ChiselItem extends Item {
     private final boolean chiselsEverything;
@@ -46,32 +45,46 @@ public class ChiselItem extends Item {
 
         BlockPos pos = context.getClickedPos();
         ItemStack tool = context.getItemInHand();
-
-        if (!canBreak(player, level, pos)) {
-            level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 0.5f, 0.25f);
-            return InteractionResult.FAIL;
-        }
-
         BlockState state = level.getBlockState(pos);
-        ChiselingActionResult actionResult = new ChiselingActionResult();   // never EMPTY
 
+        ChiselingActionResult actionResult = new ChiselingActionResult();
         ChiselingContext base = ChiselingContext.create(level, pos, state, tool, player);
+        Optional<RecipeHolder<ChiselingRecipe>> found = ChiselingRecipe.find(level, base);
 
-        ChiselingRecipe.find(level, base).ifPresent(holder -> {
-            ChiselingRecipe recipe = holder.value();
+        if (found.isEmpty()) {
+            if (ChiselingRecipe.existsForBlock(level, state)) {
+                return fail(level, pos);
+            }
+            if (!canBreak(player, level, pos)) {
+                return fail(level, pos);
+            }
+        } else {
+            if (!canInteract(player, level, pos)) {
+                return fail(level, pos);
+            }
+
+            ChiselingRecipe recipe = found.get().value();
             ChiselingContext ctx = base.withRecipe(recipe);
 
-            ChiselingResult result = recipe.options().test(ctx)
-                    ? recipe.successActions()
-                    : recipe.failureActions();
+            boolean passed = recipe.options().test(ctx);
+            ChiselingResult result = passed ? recipe.successActions() : recipe.failureActions();
+            if (result.actions().stream().anyMatch(chiselingAction -> chiselingAction instanceof ChiselingActionTypes.FailAction)) {
+                level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 0.5f, 0.25f);
+                return InteractionResult.FAIL;
+            }
+
+            if (!passed && result.actions().isEmpty()) {
+                level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 0.5f, 0.25f);
+                return InteractionResult.FAIL;
+            }
+
             for (ChiselingAction action : result.actions()) {
                 actionResult.apply(action.execute(ctx));
             }
-        });
+        }
 
         ChiselItem.mixinPlace();
 
-// Default drop: the block's own chisel. Custom drops replace it.
         List<ItemStack> drops = List.of(getDropStack(level, pos, state));
         if (actionResult.getCustomDrops()
                 && actionResult.customDrops.stream().anyMatch(s -> !s.isEmpty())) {
@@ -97,6 +110,11 @@ public class ChiselItem extends Item {
         return InteractionResult.SUCCESS_SERVER;
     }
 
+    private static InteractionResult fail(ServerLevel level, BlockPos pos) {
+        level.playSound(null, pos, SoundEvents.FLINTANDSTEEL_USE, SoundSource.BLOCKS, 0.5f, 0.25f);
+        return InteractionResult.FAIL;
+    }
+
     private static ItemStack getDropStack(ServerLevel level, BlockPos pos, BlockState state) {
         Item item = state.getBlock().asItem();
         return item == Items.AIR
@@ -115,12 +133,15 @@ public class ChiselItem extends Item {
         }
 
         if (state.isAir()) return false;
-        if (!player.mayInteract(level, pos)) return false;
-        if (player.blockActionRestricted(level, pos, player.gameMode.getGameModeForPlayer())) return false;
-        return true;
+        return canInteract(player, level, pos);
     }
 
-    // Don't mixin into this. Mixin into useOn but you can use this as an anchor with INJECT.
+    private boolean canInteract(ServerPlayer player, ServerLevel level, BlockPos pos) {
+        if (!player.mayInteract(level, pos)) return false;
+        return !player.blockActionRestricted(level, pos, player.gameMode.getGameModeForPlayer());
+    }
+
+    // Don't mixin into this. Just make a recipe!
     private static void mixinPlace() {
     }
 }

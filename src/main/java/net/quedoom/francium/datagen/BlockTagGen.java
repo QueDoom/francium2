@@ -29,6 +29,8 @@ public class BlockTagGen extends QueTBlockTagProvider {
 
         // endregion conventional
 
+        valueLookupBuilder(ModTags.Blocks.CHISEL_MINES_EFFICIENTLY);
+
         valueLookupBuilder(ModTags.Blocks.OBSIDIAN_CHISEL_CAN_ALSO_BREAK)
                 .add(
                         ModBlocks.BEDROCK_CHUNK,
@@ -36,6 +38,7 @@ public class BlockTagGen extends QueTBlockTagProvider {
                         ModBlocks.BEDROCK_CRUSHER
                 );
         valueLookupBuilder(ModTags.Blocks.INCORRECT_FOR_BEDROCK_TOOLS);
+        valueLookupBuilder(ModTags.Blocks.INCORRECT_FOR_VOIDSTONE_TOOLS);
         valueLookupBuilder(ModTags.Blocks.THICK_CROP_FOLIAGE)
                 .add(
                         ModBlocks.THICK_BEETROOT_FOLIAGE,

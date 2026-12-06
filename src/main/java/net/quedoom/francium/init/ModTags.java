@@ -47,6 +47,9 @@ public class ModTags {
         public static final TagKey<Block> CRUSHED_BY_HEAVY_ANVIL = Q.create("crushed_by_heavy_anvil");
 
         public static final TagKey<Block> INCORRECT_FOR_BEDROCK_TOOLS = Q.create("incorrect_for_bedrock_tools");
+        public static final TagKey<Block> INCORRECT_FOR_VOIDSTONE_TOOLS = Q.create("incorrect_for_voidstone_tools");
+
+        public static final TagKey<Block> CHISEL_MINES_EFFICIENTLY = Q.create("chisel_mines_efficiently");
 
         public static final TagKey<Block> THICKABLE_CROPS = Q.create("thickable_crops");
         public static final TagKey<Block> THICK_CROPS = Q.create("thick_crops");
@@ -70,7 +73,8 @@ public class ModTags {
 
         public static final TagKey<Item> AMETHYST_ROCK_MATERIALS = Q.create("amethyst_rock_materials");
         public static final TagKey<Item> OBSIDIAN_ROCK_MATERIALS = Q.create("obsidian_rock_materials");
-        public static final TagKey<Item> BEDROCK_ROCK_MATERIALS = Q.create("deepslate_rock_materials");
+        public static final TagKey<Item> BEDROCK_ROCK_MATERIALS = Q.create("bedrock_rock_materials");
+        public static final TagKey<Item> VOIDSTONE_TOOL_MATERIALS = Q.create("voidstone_tool_materials");
 
         public static final TagKey<Item> PACKED_BLOCKS = Q.create("packed_blocks");
 
