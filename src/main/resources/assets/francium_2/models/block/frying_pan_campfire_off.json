@@ -185,16 +185,6 @@
 				"up": {"uv": [0, 0, 16, 4], "rotation": 180, "texture": "#log"},
 				"down": {"uv": [0, 0, 16, 4], "texture": "#log"}
 			}
-		},
-		{
-			"from": [5, 0, 0],
-			"to": [11, 1, 16],
-			"faces": {
-				"north": {"uv": [0, 15, 6, 16], "texture": "#log", "cullface": "north"},
-				"south": {"uv": [10, 15, 16, 16], "texture": "#log", "cullface": "south"},
-				"up": {"uv": [0, 8, 16, 14], "rotation": 90, "texture": "#log"},
-				"down": {"uv": [0, 8, 16, 14], "rotation": 90, "texture": "#log", "cullface": "down"}
-			}
 		}
 	],
 	"display": {
@@ -213,7 +203,6 @@
 		10,
 		11,
 		12,
-		13,
-		14
+		13
 	]
 }
