@@ -40,16 +40,16 @@ public class ModPlacedFeatures {
         register(context, TUFF_COPPER_ORES, configuredFeatures.getOrThrow(ModConfiguredFeatures.TUFF_COPPER_ORE),
                 OrePlacements.commonOrePlacement(4, HeightRangePlacement.triangle(VerticalAnchor.BOTTOM, VerticalAnchor.aboveBottom(64))));
 
-        register(context, ROCK, configuredFeatures.getOrThrow(ModConfiguredFeatures.ROCK_SELECTOR),
-                List.of(
-                        NoiseBasedCountPlacement.of(1, 64.0D, 0.0D),
-                        CountPlacement.of(3),
-                        RarityFilter.onAverageOnceEvery(12),
-                        InSquarePlacement.spread(),
-                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
-                        SurfaceWaterDepthFilter.forMaxDepth(1),
-                        BiomeFilter.biome()
-                ));
+//        register(context, ROCK, configuredFeatures.getOrThrow(ModConfiguredFeatures.ROCK_SELECTOR),
+//                List.of(
+//                        NoiseBasedCountPlacement.of(1, 64.0D, 0.0D),
+//                        CountPlacement.of(3),
+//                        RarityFilter.onAverageOnceEvery(12),
+//                        InSquarePlacement.spread(),
+//                        HeightmapPlacement.onHeightmap(Heightmap.Types.OCEAN_FLOOR),
+//                        SurfaceWaterDepthFilter.forMaxDepth(1),
+//                        BiomeFilter.biome()
+//                ));
 
     }
 

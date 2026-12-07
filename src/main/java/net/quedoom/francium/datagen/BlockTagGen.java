@@ -28,6 +28,11 @@ public class BlockTagGen extends QueTBlockTagProvider {
                 .addOptionalTag(FranciumConventionalTags.Blocks.TUFF_COBBLESTONES);
 
         // endregion conventional
+        valueLookupBuilder(BlockTags.CAMPFIRES)
+                .add(
+                        ModBlocks.FRYING_PAN_CAMPFIRE,
+                        ModBlocks.POT_CAMPFIRE
+                );
 
         valueLookupBuilder(ModTags.Blocks.CHISEL_MINES_EFFICIENTLY);
 

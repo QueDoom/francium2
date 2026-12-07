@@ -1,0 +1,17 @@
+{
+  "structures": [
+    { "structure": "francium_2:tuff_rock_0", "weight": 1 },
+    { "structure": "francium_2:tuff_rock_1", "weight": 1 },
+    { "structure": "francium_2:tuff_rock_2", "weight": 1 },
+    { "structure": "francium_2:tuff_rock_3", "weight": 1 },
+    { "structure": "francium_2:tuff_rock_4", "weight": 1 }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 987613456,
+    "frequency_reduction_method": "default",
+    "spacing": 8,
+    "separation": 1,
+    "spread_type": "linear"
+  }
+}

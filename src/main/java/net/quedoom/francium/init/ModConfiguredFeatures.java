@@ -51,27 +51,27 @@ public class ModConfiguredFeatures {
                 List.of(OreConfiguration.target(new BlockMatchTest(Blocks.TUFF), ModBlocks.COPPER_TUFF_ORE.defaultBlockState())),
                 3));
 
-        BlockPredicate rockGround = BlockPredicate.matchesTag(BlockTags.FOREST_ROCK_CAN_PLACE_ON);
-
-        register(context, TUFF, Feature.BLOCK_BLOB,
-                new BlockBlobConfiguration(Blocks.TUFF.defaultBlockState(), rockGround));
-        register(context, TUFF_COAL_ORE_ROCK, Feature.BLOCK_BLOB,
-                new BlockBlobConfiguration(ModBlocks.COAL_TUFF_ORE.defaultBlockState(), rockGround));
-        register(context, TUFF_COPPER_ORE_ROCK, Feature.BLOCK_BLOB,
-                new BlockBlobConfiguration(ModBlocks.COPPER_TUFF_ORE.defaultBlockState(), rockGround));
-
-        Holder<PlacedFeature> tuffCoalOre = PlacementUtils.inlinePlaced(features.getOrThrow(TUFF_COAL_ORE_ROCK));
-        Holder<PlacedFeature> tuffCopperOre = PlacementUtils.inlinePlaced(features.getOrThrow(TUFF_COPPER_ORE_ROCK));
-        Holder<PlacedFeature> tuff = PlacementUtils.inlinePlaced(features.getOrThrow(TUFF));
-
-        register(context, ROCK_SELECTOR, Feature.RANDOM_SELECTOR,
-                new RandomFeatureConfiguration(
-                        List.of(
-                                new WeightedPlacedFeature(tuffCoalOre, 0.25F),
-                                new WeightedPlacedFeature(tuffCopperOre, 0.3333333F)
-                        ),
-                        tuff
-                ));
+//        BlockPredicate rockGround = BlockPredicate.matchesTag(BlockTags.FOREST_ROCK_CAN_PLACE_ON);
+//
+//        register(context, TUFF, Feature.BLOCK_BLOB,
+//                new BlockBlobConfiguration(Blocks.TUFF.defaultBlockState(), rockGround));
+//        register(context, TUFF_COAL_ORE_ROCK, Feature.BLOCK_BLOB,
+//                new BlockBlobConfiguration(ModBlocks.COAL_TUFF_ORE.defaultBlockState(), rockGround));
+//        register(context, TUFF_COPPER_ORE_ROCK, Feature.BLOCK_BLOB,
+//                new BlockBlobConfiguration(ModBlocks.COPPER_TUFF_ORE.defaultBlockState(), rockGround));
+//
+//        Holder<PlacedFeature> tuffCoalOre = PlacementUtils.inlinePlaced(features.getOrThrow(TUFF_COAL_ORE_ROCK));
+//        Holder<PlacedFeature> tuffCopperOre = PlacementUtils.inlinePlaced(features.getOrThrow(TUFF_COPPER_ORE_ROCK));
+//        Holder<PlacedFeature> tuff = PlacementUtils.inlinePlaced(features.getOrThrow(TUFF));
+//
+//        register(context, ROCK_SELECTOR, Feature.RANDOM_SELECTOR,
+//                new RandomFeatureConfiguration(
+//                        List.of(
+//                                new WeightedPlacedFeature(tuffCoalOre, 0.25F),
+//                                new WeightedPlacedFeature(tuffCopperOre, 0.3333333F)
+//                        ),
+//                        tuff
+//                ));
     }
 
     public static ResourceKey<ConfiguredFeature<?, ?>> create(String name) {
