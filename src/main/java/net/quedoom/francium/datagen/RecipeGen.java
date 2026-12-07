@@ -144,7 +144,6 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 chiseling.special(Chisel.ALL.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
                 chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
                 chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
-                // endregion chiseling
 
                 chiseling.chisel(Chisel.CAN_BREAK_ALL.get(), Blocks.AIR)
                         .when(ChiselingRecipes.If.biome(Biomes.THE_END))
@@ -158,6 +157,7 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                         .onFailure().fail()
                         .when(ChiselingRecipes.If.canChiselEverything())
                         .save();
+                // endregion chiseling
 
                 registerMetalMixing(recipes, this,
                         Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
