@@ -1,5 +1,8 @@
 package net.quedoom.francium.block;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.ItemTags;
@@ -10,9 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -23,18 +28,16 @@ import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.util.SetBlocker;
 import org.jspecify.annotations.Nullable;
 
-public class PotCampfireBlock extends Block implements SetBlocker {
-    public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+public class PotCampfireBlock extends CampfireLikeBlock {
+    public static final MapCodec<PotCampfireBlock> CODEC = RecordCodecBuilder.mapCodec ((i) -> i.group(Codec.BOOL.fieldOf("spawn_particles").forGetter(b -> b.spawnParticles), Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter((b) -> b.fireDamage), propertiesCodec()).apply(i, PotCampfireBlock::new));
 
-    public PotCampfireBlock(Properties properties) {
-        super(properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(LIT, false).setValue(FACING, Direction.NORTH));
+    public PotCampfireBlock(final boolean spawnParticles, final int fireDamage, Properties properties) {
+        super(spawnParticles, fireDamage, properties);
     }
 
     @Override
-    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        return this.defaultBlockState().setValue(LIT, false).setValue(FACING, context.getHorizontalDirection().getOpposite());
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
     }
 
     @Override
@@ -43,21 +46,7 @@ public class PotCampfireBlock extends Block implements SetBlocker {
     }
 
     @Override
-    public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
-        ((Level) level).setBlockAndUpdate(pos, Blocks.CAMPFIRE.defaultBlockState().setValue(BlockStateProperties.LIT, state.getValue(BlockStateProperties.LIT)).setValue(HorizontalDirectionalBlock.FACING, state.getValue(HorizontalDirectionalBlock.FACING)));
-    }
-
-    @Override
-    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT, FACING);
-    }
-
-    @Override
-    protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (itemStack.is(ItemTags.SHOVELS)) {
-            level.setBlockAndUpdate(pos, state.setValue(BlockStateProperties.LIT, false));
-            return InteractionResult.SUCCESS;
-        }
-        return InteractionResult.PASS;
+    public @Nullable BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
+        return null;
     }
 }

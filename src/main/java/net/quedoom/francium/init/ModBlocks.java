@@ -142,8 +142,8 @@ public class ModBlocks  {
     public static final Block STRIPPED_BAMBOO = Q.register("stripped_bamboo", BambooStalkBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BAMBOO), false);
     public static final Item STRIPPED_BAMBOO_ITEM = registerItem(createItem("stripped_bamboo"), Item::new, new Item.Properties());
 
-    public static final Block FRYING_PAN_CAMPFIRE = Q.register("frying_pan_campfire", FryingPanCampfireBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE).sound(SoundType.IRON), false);
-    public static final Block POT_CAMPFIRE = Q.register("pot_campfire", PotCampfireBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE).sound(SoundType.IRON), false);
+    public static final Block FRYING_PAN_CAMPFIRE = Q.register("frying_pan_campfire", p -> new FryingPanCampfireBlock(true, 1, p), BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE).sound(SoundType.IRON), false);
+    public static final Block POT_CAMPFIRE = Q.register("pot_campfire", p -> new PotCampfireBlock(true, 1, p), BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE).sound(SoundType.IRON), false);
 
     public static final Block SAWED_BLOCK = Q.register("sawed_block", SawedBlock::new, BlockBehaviour.Properties.of().noLootTable().strength(-1).noOcclusion(), false);
 
