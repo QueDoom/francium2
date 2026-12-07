@@ -6,9 +6,8 @@
     "G": "francium_2:glue_bottle"
   },
   "pattern": [
-    " # ",
-    "#G#",
-    " # "
+    "##",
+    "#G"
   ],
   "result": {
     "count": 1,
