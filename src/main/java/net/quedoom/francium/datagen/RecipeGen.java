@@ -125,11 +125,16 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
 
                 recipes.bedrockMixing(ModItems.LAPIS_ESSENCE, ModItems.FIRE_ESSENCE, ModItems.ANOTHER_OFF_BLUE_DYE, Glue.SUPER, 120, ModBlocks.MINERAL_MIX_BLOCK);
 
-                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL, SpecialActionType.WOODEN_CASING_WITH_HEAVY_ANVIL).save();
-                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_APPLE, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_BEETROOT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_CARROT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.BEDROCK.get(), ModBlocks.THICK_POTATO, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                // region chiseling
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL, SpecialActionType.WOODEN_CASING_WITH_HEAVY_ANVIL).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.THICK_APPLE, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.THICK_BEETROOT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.THICK_CARROT, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.THICK_POTATO, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), Blocks.PUMPKIN, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), Blocks.MELON, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.BEDROCK_PLATEAU, SpecialActionType.BEDROCK_PLATEAU).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.ANCIENT_BUNS, SpecialActionType.ANCIENT_BUNS).save();
 
                 chiseling.special(Chisel.ALL.get(), ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
                 chiseling.special(Chisel.ALL.get(), ModBlocks.WOODEN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
@@ -137,8 +142,9 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 chiseling.special(Chisel.ALL.get(), ModBlocks.STONE_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
                 chiseling.special(Chisel.ALL.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
                 chiseling.special(Chisel.ALL.get(), ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
-                chiseling.special(Chisel.ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
-                chiseling.special(Chisel.ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
+                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.BEDROCK_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
+                // endregion chiseling
 
                 chiseling.chisel(Chisel.CAN_BREAK_ALL.get(), Blocks.AIR)
                         .when(ChiselingRecipes.If.biome(Biomes.THE_END))
