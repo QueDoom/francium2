@@ -161,21 +161,20 @@ public class EighthsEatableBlock extends Block {
 
     protected InteractionResult extract(final Level level, final BlockPos pos, final BlockState state, final Player player, final BlockHitResult hitResult) {
         int bites = getBites(state);
-        if (bites < 7) {
-            Vec3 hitPos = hitResult.getLocation();
-            BlockPos blockPos = hitResult.getBlockPos();
-            Direction side = hitResult.getDirection();
+        Vec3 hitPos = hitResult.getLocation();
+        BlockPos blockPos = hitResult.getBlockPos();
+        Direction side = hitResult.getDirection();
 
-            EighthsEatableOctant octant = this.getOctant(hitPos, blockPos, state, side, (state.getBlock() instanceof RotateableEighthsEatableBlock ? state.getValue(RotateableEighthsEatableBlock.FACING) : null));
+        EighthsEatableOctant octant = this.getOctant(hitPos, blockPos, state, side, (state.getBlock() instanceof RotateableEighthsEatableBlock ? state.getValue(RotateableEighthsEatableBlock.FACING) : null));
 
-            Vec3 worldRelative = octant.worldRelative(pos);
-            Containers.dropItemStack(level, worldRelative.x, worldRelative.y, worldRelative.z, getItem().getDefaultInstance());
+        Vec3 worldRelative = octant.worldRelative(pos);
+        Containers.dropItemStack(level, worldRelative.x, worldRelative.y, worldRelative.z, getItem().getDefaultInstance());
 
-            set(level, pos, state, octant);
-
-        } else {
+        if (bites >= 7) {
             level.removeBlock(pos, false);
             level.gameEvent(player, GameEvent.BLOCK_DESTROY, pos);
+        } else {
+            set(level, pos, state, octant);
         }
 
         return InteractionResult.SUCCESS;
