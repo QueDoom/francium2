@@ -77,7 +77,7 @@ public class PlayerDestroyBlockMixin {
             return;
         }
 
-        if (state.is(ModTags.Blocks.TILLS)) {
+        if (state.is(ModTags.Blocks.TILLS) && !destroyedWith.is(ModTags.Items.DOESNT_PATH)) {
             boolean blocks = state.is(Blocks.GRASS_BLOCK) || state.is(Blocks.ROOTED_DIRT) || state.is(Blocks.COARSE_DIRT) || state.is(Blocks.PODZOL) || state.is(Blocks.MYCELIUM);
             if (destroyedWith.is(ItemTags.HOES)) {
                 level.setBlockAndUpdate(pos, Blocks.FARMLAND.defaultBlockState());
