@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "francium_2:block/brick_oven"
+    },
+    "facing=east": {
+      "model": "francium_2:block/brick_oven",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "francium_2:block/brick_oven",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "francium_2:block/brick_oven",
+      "y": 270
+    }
+  }
+}
