@@ -89,12 +89,12 @@ public class ModModels {
     }
     // helper method for creating Models
     private static ModelTemplate item(String parent, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("chisel/" + parent)), Optional.empty(), requiredTextureKeys);
+        return new ModelTemplate(Optional.of(Francium.of("item/" + parent)), Optional.empty(), requiredTextureKeys);
     }
 
     // helper method for creating Models with variants
     private static ModelTemplate item(String parent, String variant, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("chisel/" + parent)), Optional.of(variant), requiredTextureKeys);
+        return new ModelTemplate(Optional.of(Francium.of("item/" + parent)), Optional.of(variant), requiredTextureKeys);
     }
 
     public static class TextureSlots {

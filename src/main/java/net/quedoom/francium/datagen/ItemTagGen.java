@@ -81,6 +81,16 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
                         ModItems.SHARP_BEDROCK_ROCK
                 );
 
+        valueLookupBuilder(ModTags.Items.DOESNT_PATH)
+                .add(
+                        ModItems.SHARP_STICK,
+                        ModItems.SHARP_ROCK,
+                        ModItems.SHARP_AMETHYST_ROCK,
+                        ModItems.SHARP_DEEPSLATE_ROCK,
+                        ModItems.SHARP_OBSIDIAN_ROCK,
+                        ModItems.SHARP_BEDROCK_ROCK
+                );
+
         valueLookupBuilder(ItemTags.PICKAXES)
                 .add(
                         ModItems.SHARP_STICK,

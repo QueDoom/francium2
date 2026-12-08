@@ -76,6 +76,8 @@ public class ModTags {
         public static final TagKey<Item> BEDROCK_ROCK_MATERIALS = Q.create("bedrock_rock_materials");
         public static final TagKey<Item> VOIDSTONE_TOOL_MATERIALS = Q.create("voidstone_tool_materials");
 
+        public static final TagKey<Item> DOESNT_PATH = Q.create("doesnt_path");
+
         public static final TagKey<Item> PACKED_BLOCKS = Q.create("packed_blocks");
 
         public static final TagKey<Item> MAKES_PAPER = Q.create("makes_paper");

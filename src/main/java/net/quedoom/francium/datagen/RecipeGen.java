@@ -229,6 +229,11 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                                 .define('C', ModItems.RAW_COPPER_CLUMP)
                                 .save(output);
 
+                qtRecipe.shaped(Items.TORCH, ModItems.COAL_LUMP, "C", "S")
+                        .define('S', ModItems.BROKEN_STICK)
+                        .define('C', ModItems.COAL_LUMP)
+                        .save(output, Francium.of("torch_from_coal_lump").toString());
+
                 qtRecipe.shaped(ModItems.STEEL_INGOT, ModItems.STEEL_CLEAVER, "SSS", "SH ", " H ")
                         .define('S', ModItems.STEEL_INGOT)
                         .define('H', ModItems.STRENGTHENED_SHAFT)
