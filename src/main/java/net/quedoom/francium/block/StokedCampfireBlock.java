@@ -5,21 +5,29 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.PrimitiveCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.item.crafting.*;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.quedoom.francium.block.entity.CampfireLikeBlockEntity;
 import net.quedoom.francium.block.entity.StokedCampfireBlockEntity;
@@ -27,6 +35,8 @@ import net.quedoom.francium.init.ModBlockEntities;
 import org.jspecify.annotations.Nullable;
 
 public class StokedCampfireBlock extends CampfireLikeBlock {
+    public static final BooleanProperty SHORT = BooleanProperty.create("short");
+
     public static final MapCodec<StokedCampfireBlock> CODEC = RecordCodecBuilder.mapCodec(
             i -> i.group(
                             Codec.BOOL.fieldOf("spawn_particles").forGetter(b -> b.spawnParticles),
@@ -38,6 +48,21 @@ public class StokedCampfireBlock extends CampfireLikeBlock {
 
     public StokedCampfireBlock(boolean spawnParticles, int fireDamage, Properties properties) {
         super(true, spawnParticles, fireDamage, properties);
+        this.registerDefaultState(super.defaultBlockState().setValue(SHORT, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(SHORT);
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction directionToNeighbour, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        if (directionToNeighbour == Direction.UP) {
+            return state.setValue(SHORT, !level.getBlockState(pos.above()).isAir());
+        }
+        return super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
     }
 
     @Override

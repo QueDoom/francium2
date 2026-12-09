@@ -8,6 +8,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.quedoom.francium.block.StokedCampfireBlock;
 import net.quedoom.francium.block.entity.StokedCampfireBlockEntity;
 import net.quedoom.francium.init.ModBlocks;
 
@@ -24,7 +25,7 @@ public class FanningBoardItem extends Item {
         if (state.getBlock() instanceof CampfireBlock && state.getValue(CampfireBlock.LIT)) {
             if (level.getRandom().nextFloat() < 0.05f) {
                 Direction facing = state.getValue(CampfireBlock.FACING);
-                level.setBlockAndUpdate(pos, ModBlocks.STOKED_CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true).setValue(CampfireBlock.FACING, facing));
+                level.setBlockAndUpdate(pos, ModBlocks.STOKED_CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true).setValue(CampfireBlock.FACING, facing).setValue(StokedCampfireBlock.SHORT, !level.getBlockState(pos.above()).isAir()));
             }
             return InteractionResult.SUCCESS;
         }

@@ -28,7 +28,10 @@ public class BlowableCampfireMixin implements Blowable {
         if (entity instanceof CampfireBlockEntity campfireBlockEntity && state.getValue(CampfireBlock.LIT)) {
             Direction facing = state.getValue(CampfireBlock.FACING);
             level.removeBlockEntity(pos);
-            level.setBlockAndUpdate(pos, ModBlocks.STOKED_CAMPFIRE.defaultBlockState().setValue(CampfireBlock.FACING, facing).setValue(StokedCampfireBlock.LIT, true));
+            level.setBlockAndUpdate(pos, ModBlocks.STOKED_CAMPFIRE.defaultBlockState()
+                    .setValue(CampfireBlock.FACING, facing)
+                    .setValue(StokedCampfireBlock.LIT, true)
+                    .setValue(StokedCampfireBlock.SHORT, !level.getBlockState(pos.above()).isAir()));
             if (level.getBlockEntity(pos) instanceof CampfireLikeBlockEntity campfireLikeBlockEntity) {
                 campfireLikeBlockEntity.load(campfireBlockEntity);
                 campfireBlockEntity.setChanged();
