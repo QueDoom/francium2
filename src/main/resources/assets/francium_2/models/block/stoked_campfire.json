@@ -1,12 +1,11 @@
 {
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
-	"parent": "minecraft:block/template_campfire",
 	"textures": {
-		"2": "/home/potat/Projects/francium2_asst/stoked_campfire_fire",
-		"lit_log": "textures/block/campfire_log_lit",
-		"particle": "textures/block/campfire_log",
-		"log": "textures/block/campfire_log"
+		"2": "francium_2:block/stoked_campfire_fire",
+		"lit_log": "minecraft:block/campfire_log_lit",
+		"particle": "minecraft:block/campfire_log",
+		"log": "minecraft:block/campfire_log"
 	},
 	"elements": [
 		{
@@ -72,6 +71,7 @@
 			"to": [20, 32, 8],
 			"shade_direction_override": "up",
 			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8], "rescale": true},
+			"shade": false,
 			"faces": {
 				"north": {"uv": [0, 0, 16, 16], "texture": "#2"},
 				"east": {"uv": [0, 0, 0, 0], "texture": "#2"},
@@ -86,6 +86,7 @@
 			"to": [8, 32, 20],
 			"shade_direction_override": "up",
 			"rotation": {"angle": 45, "axis": "y", "origin": [8, 8, 8], "rescale": true},
+			"shade": false,
 			"faces": {
 				"north": {"uv": [0, 0, 0, 0], "texture": "#2"},
 				"east": {"uv": [0, 0, 16, 16], "texture": "#2"},

@@ -27,7 +27,7 @@ public class StokedFireEntity extends BlockEntity implements Blowable {
     }
 
     @Override
-    public void blow(Level level, BlockPos pos) {
+    public void francium2$blow(Level level, BlockPos pos) {
         int reset = FranciumConfigManager.CONFIG.stoked_fire_blow_adding;
         if (reset < 0 || this.tick - reset < 0 ) {
             this.tick = 0;

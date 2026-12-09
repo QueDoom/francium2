@@ -71,7 +71,9 @@ public class BlockTagGen extends QueTBlockTagProvider {
         valueLookupBuilder(ModTags.Blocks.FAN_BLOWS_THROUGH)
                 .add(
                         ModBlocks.STOKED_FIRE,
-                        Blocks.FIRE
+                        Blocks.FIRE,
+                        ModBlocks.STOKED_CAMPFIRE,
+                        Blocks.CAMPFIRE
                 )
                         .addOptionalTag(BlockTags.AIR);
 

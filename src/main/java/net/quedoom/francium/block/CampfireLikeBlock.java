@@ -51,17 +51,20 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
+    public static final BooleanProperty SIGNAL_FIRE = BlockStateProperties.SIGNAL_FIRE;
     public static final VoxelShape SHAPE = Block.column(16.0F, 0.0F, 7.0F);
-    public static final VoxelShape SHAPE_VIRTUAL_POST = Block.column((double)4.0F, (double)0.0F, (double)16.0F);
+    public static final VoxelShape SHAPE_VIRTUAL_POST = Block.column((double) 4.0F, (double) 0.0F, (double) 16.0F);
 
     protected final boolean spawnParticles;
     protected final int fireDamage;
+    protected final boolean hasSignalFire;
 
-    public CampfireLikeBlock(final boolean spawnParticles, final int fireDamage, Properties properties) {
+    public CampfireLikeBlock(final boolean hasSignalFire, final boolean spawnParticles, final int fireDamage, Properties properties) {
         super(properties);
         this.spawnParticles = spawnParticles;
         this.fireDamage = fireDamage;
-        this.registerDefaultState(this.getStateDefinition().any().setValue(LIT, false).setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false));
+        this.hasSignalFire = hasSignalFire;
+        this.registerDefaultState(this.getStateDefinition().any().setValue(LIT, false).setValue(FACING, Direction.NORTH).setValue(WATERLOGGED, false).setValue(SIGNAL_FIRE, false));
     }
 
     @Override
@@ -71,7 +74,7 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(LIT, FACING, WATERLOGGED);
+        builder.add(LIT, FACING, WATERLOGGED, SIGNAL_FIRE);
     }
 
     @Override
@@ -93,30 +96,48 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
     }
 
     public static boolean canLight(final BlockState state) {
-        return state.is(BlockTags.CAMPFIRES, (s) -> s.hasProperty(WATERLOGGED) && s.hasProperty(LIT)) && !(Boolean)state.getValue(WATERLOGGED) && !(Boolean)state.getValue(LIT);
+        return state.is(BlockTags.CAMPFIRES, (s) -> s.hasProperty(WATERLOGGED) && s.hasProperty(LIT)) && !(Boolean) state.getValue(WATERLOGGED) && !(Boolean) state.getValue(LIT);
     }
 
     protected void entityInside(final BlockState state, final Level level, final BlockPos pos, final Entity entity, final InsideBlockEffectApplier effectApplier, final boolean isPrecise) {
-        if ((Boolean)state.getValue(LIT) && entity instanceof LivingEntity) {
+        if ((Boolean) state.getValue(LIT) && entity instanceof LivingEntity) {
             entity.hurt(level.damageSources().campfire(), this.fireDamage);
         }
 
         super.entityInside(state, level, pos, entity, effectApplier, isPrecise);
     }
 
+    @Override
     public @Nullable BlockState getStateForPlacement(final BlockPlaceContext context) {
         LevelAccessor level = context.getLevel();
         BlockPos pos = context.getClickedPos();
         boolean replacedWater = level.getFluidState(pos).is(Fluids.WATER);
-        return (BlockState)((BlockState)((BlockState)((BlockState)this.defaultBlockState().setValue(WATERLOGGED, replacedWater))).setValue(LIT, !replacedWater)).setValue(FACING, context.getHorizontalDirection());
+        return this.defaultBlockState()
+                .setValue(WATERLOGGED, replacedWater)
+                .setValue(SIGNAL_FIRE, hasSignalFire && this.isSmokeSource(level.getBlockState(pos.below())))
+                .setValue(LIT, !replacedWater)
+                .setValue(FACING, context.getHorizontalDirection());
     }
 
-    protected BlockState updateShape(final BlockState state, final LevelReader level, final ScheduledTickAccess ticks, final BlockPos pos, final Direction directionToNeighbour, final BlockPos neighbourPos, final BlockState neighbourState, final RandomSource random) {
-        if ((Boolean)state.getValue(WATERLOGGED)) {
+    @Override
+    protected BlockState updateShape(
+            final BlockState state,
+            final LevelReader level,
+            final ScheduledTickAccess ticks,
+            final BlockPos pos,
+            final Direction directionToNeighbour,
+            final BlockPos neighbourPos,
+            final BlockState neighbourState,
+            final RandomSource random
+    ) {
+        if (state.getValue(WATERLOGGED)) {
             ticks.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
 
-        return directionToNeighbour == Direction.DOWN ? state : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
+        return hasSignalFire ? directionToNeighbour == Direction.DOWN
+                ? state.setValue(SIGNAL_FIRE, this.isSmokeSource(neighbourState))
+                : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random)
+                : super.updateShape(state, level, ticks, pos, directionToNeighbour, neighbourPos, neighbourState, random);
     }
 
     private boolean isSmokeSource(final BlockState blockState) {
@@ -128,14 +149,14 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
     }
 
     public void animateTick(final BlockState state, final Level level, final BlockPos pos, final RandomSource random) {
-        if ((Boolean)state.getValue(LIT)) {
+        if ((Boolean) state.getValue(LIT)) {
             if (random.nextInt(10) == 0) {
-                level.playLocalSound((double)pos.getX() + (double)0.5F, (double)pos.getY() + (double)0.5F, (double)pos.getZ() + (double)0.5F, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + random.nextFloat(), random.nextFloat() * 0.7F + 0.6F, false);
+                level.playLocalSound((double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, SoundEvents.CAMPFIRE_CRACKLE, SoundSource.BLOCKS, 0.5F + random.nextFloat(), random.nextFloat() * 0.7F + 0.6F, false);
             }
 
             if (this.spawnParticles && random.nextInt(5) == 0) {
-                for(int i = 0; i < random.nextInt(1) + 1; ++i) {
-                    level.addParticle(ParticleTypes.LAVA, (double)pos.getX() + (double)0.5F, (double)pos.getY() + (double)0.5F, (double)pos.getZ() + (double)0.5F, (double)(random.nextFloat() / 2.0F), 5.0E-5, (double)(random.nextFloat() / 2.0F));
+                for (int i = 0; i < random.nextInt(1) + 1; ++i) {
+                    level.addParticle(ParticleTypes.LAVA, (double) pos.getX() + (double) 0.5F, (double) pos.getY() + (double) 0.5F, (double) pos.getZ() + (double) 0.5F, (double) (random.nextFloat() / 2.0F), 5.0E-5, (double) (random.nextFloat() / 2.0F));
                 }
             }
 
@@ -144,8 +165,8 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
 
     public static void dowse(final @Nullable Entity source, final LevelAccessor level, final BlockPos pos, final BlockState state) {
         if (level.isClientSide()) {
-            for(int j = 0; j < 20; ++j) {
-                makeParticles((Level)level, pos, false, true);
+            for (int j = 0; j < 20; j++) {
+                makeParticles((Level)level, pos, ((CampfireLikeBlock) state.getBlock()).hasSignalFire && state.getValue(SIGNAL_FIRE), true);
             }
         }
 
@@ -153,17 +174,17 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
     }
 
     public boolean placeLiquid(final LevelAccessor level, final BlockPos pos, final BlockState state, final FluidState fluidState) {
-        if (!(Boolean)state.getValue(BlockStateProperties.WATERLOGGED) && fluidState.is(Fluids.WATER)) {
-            boolean isLit = (Boolean)state.getValue(LIT);
+        if (!(Boolean) state.getValue(BlockStateProperties.WATERLOGGED) && fluidState.is(Fluids.WATER)) {
+            boolean isLit = (Boolean) state.getValue(LIT);
             if (isLit) {
                 if (!level.isClientSide()) {
-                    level.playSound((Entity)null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
+                    level.playSound((Entity) null, pos, SoundEvents.GENERIC_EXTINGUISH_FIRE, SoundSource.BLOCKS, 1.0F, 1.0F);
                 }
 
-                dowse((Entity)null, level, pos, state);
+                dowse((Entity) null, level, pos, state);
             }
 
-            level.setBlock(pos, (BlockState)((BlockState)state.setValue(WATERLOGGED, true)).setValue(LIT, false), 3);
+            level.setBlock(pos, (BlockState) ((BlockState) state.setValue(WATERLOGGED, true)).setValue(LIT, false), 3);
             level.scheduleTick(pos, fluidState.getType(), fluidState.getType().getTickDelay(level));
             return true;
         } else {
@@ -174,25 +195,42 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
     protected void onProjectileHit(final Level level, final BlockState state, final BlockHitResult blockHit, final Projectile projectile) {
         BlockPos pos = blockHit.getBlockPos();
         if (level instanceof ServerLevel serverLevel) {
-            if (projectile.isOnFire() && projectile.mayInteract(serverLevel, pos) && !(Boolean)state.getValue(LIT) && !(Boolean)state.getValue(WATERLOGGED)) {
-                level.setBlock(pos, (BlockState)state.setValue(BlockStateProperties.LIT, true), 11);
+            if (projectile.isOnFire() && projectile.mayInteract(serverLevel, pos) && !(Boolean) state.getValue(LIT) && !(Boolean) state.getValue(WATERLOGGED)) {
+                level.setBlock(pos, (BlockState) state.setValue(BlockStateProperties.LIT, true), 11);
             }
         }
 
     }
 
-    public static void makeParticles(final Level level, final BlockPos pos, final boolean isSignalFire, final boolean smoking) {
+    public static void makeParticles(final Level level, final BlockPos pos, final boolean couldBeSignalFire, final boolean smoking) {
+        boolean isSignalFire = ((CampfireLikeBlock) level.getBlockState(pos).getBlock()).hasSignalFire && couldBeSignalFire;
         RandomSource random = level.getRandom();
         SimpleParticleType smokeParticle = isSignalFire ? ParticleTypes.CAMPFIRE_SIGNAL_SMOKE : ParticleTypes.CAMPFIRE_COSY_SMOKE;
-        level.addAlwaysVisibleParticle(smokeParticle, true, (double)pos.getX() + (double)0.5F + random.nextDouble() / (double)3.0F * (double)(random.nextBoolean() ? 1 : -1), (double)pos.getY() + random.nextDouble() + random.nextDouble(), (double)pos.getZ() + (double)0.5F + random.nextDouble() / (double)3.0F * (double)(random.nextBoolean() ? 1 : -1), (double)0.0F, 0.07, (double)0.0F);
+        level.addAlwaysVisibleParticle(
+                smokeParticle,
+                true,
+                pos.getX() + 0.5 + random.nextDouble() / 3.0 * (random.nextBoolean() ? 1 : -1),
+                pos.getY() + random.nextDouble() + random.nextDouble(),
+                pos.getZ() + 0.5 + random.nextDouble() / 3.0 * (random.nextBoolean() ? 1 : -1),
+                0.0,
+                0.07,
+                0.0
+        );
         if (smoking) {
-            level.addParticle(ParticleTypes.SMOKE, (double)pos.getX() + (double)0.5F + random.nextDouble() / (double)4.0F * (double)(random.nextBoolean() ? 1 : -1), (double)pos.getY() + 0.4, (double)pos.getZ() + (double)0.5F + random.nextDouble() / (double)4.0F * (double)(random.nextBoolean() ? 1 : -1), (double)0.0F, 0.005, (double)0.0F);
+            level.addParticle(
+                    ParticleTypes.SMOKE,
+                    pos.getX() + 0.5 + random.nextDouble() / 4.0 * (random.nextBoolean() ? 1 : -1),
+                    pos.getY() + 0.4,
+                    pos.getZ() + 0.5 + random.nextDouble() / 4.0 * (random.nextBoolean() ? 1 : -1),
+                    0.0,
+                    0.005,
+                    0.0
+            );
         }
-
     }
 
     public static boolean isSmokeyPos(final Level level, final BlockPos pos) {
-        for(int i = 1; i <= 5; ++i) {
+        for (int i = 1; i <= 5; ++i) {
             BlockPos posToCheck = pos.below(i);
             BlockState blockState = level.getBlockState(posToCheck);
             if (isLitCampfire(blockState)) {
@@ -210,14 +248,14 @@ public abstract class CampfireLikeBlock extends BaseEntityBlock implements SetBl
     }
 
     public static boolean isLitCampfire(final BlockState blockState) {
-        return blockState.hasProperty(LIT) && blockState.is(BlockTags.CAMPFIRES) && (Boolean)blockState.getValue(LIT);
+        return blockState.hasProperty(LIT) && blockState.is(BlockTags.CAMPFIRES) && (Boolean) blockState.getValue(LIT);
     }
 
     protected FluidState getFluidState(final BlockState state) {
-        return (Boolean)state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        return (Boolean) state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
     }
 
     protected BlockState rotate(final BlockState state, final Rotation rotation) {
-        return (BlockState)state.setValue(FACING, rotation.rotate((Direction)state.getValue(FACING)));
+        return (BlockState) state.setValue(FACING, rotation.rotate((Direction) state.getValue(FACING)));
     }
 }

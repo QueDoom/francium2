@@ -23,6 +23,7 @@ import net.quedoom.francium.block.StokedFireBlock;
 import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModTags;
+import net.quedoom.francium.util.Blowable;
 import org.jspecify.annotations.Nullable;
 
 public class FanBlockEntity extends BlockEntity {
@@ -71,14 +72,14 @@ public class FanBlockEntity extends BlockEntity {
                         boolean up = targetState.getValue(FireBlock.UP);
 
                         if (!north && !east && !south && !west && !up) {
-                            if (level.getRandom().nextFloat() <= FranciumConfigManager.CONFIG.stoke_fire_chance)
+                            if (level.getRandom().nextFloat() <= FranciumConfigManager.CONFIG.stoked_fire_chance)
                                 level.setBlockAndUpdate(targetPos, ModBlocks.STOKED_FIRE.defaultBlockState()
                                         .setValue(StokedFireBlock.SHORT, level.getBlockState(targetPos.above()).is(ModBlocks.OBSIDIAN_MIXER)));
                         }
                     }
 
-                    if (targetState.is(ModBlocks.STOKED_FIRE)) {
-                        ((StokedFireEntity) level.getBlockEntity(pos.relative(facing, i))).blow();
+                    if (level.getBlockEntity(targetPos) instanceof Blowable blowable) {
+                        blowable.francium2$blow(level, targetPos);
                     }
             } else break;
         }
