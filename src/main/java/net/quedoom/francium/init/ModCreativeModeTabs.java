@@ -20,6 +20,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.SHARP_STICK);
       output.accept(ModItems.WOODEN_SHEARS);
       output.accept(ModItems.FIRE_STARTER);
+      output.accept(ModItems.FANNING_BOARD);
       output.accept(ModItems.BARK);
       output.accept(ModItems.LEAF);
       output.accept(ModItems.GRASS);

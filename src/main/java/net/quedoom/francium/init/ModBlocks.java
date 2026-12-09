@@ -144,6 +144,7 @@ public class ModBlocks  {
 
     public static final Block FRYING_PAN_CAMPFIRE = Q.register("frying_pan_campfire", p -> new FryingPanCampfireBlock(true, 1, p), BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE).sound(SoundType.IRON), false);
     public static final Block POT_CAMPFIRE = Q.register("pot_campfire", p -> new PotCampfireBlock(true, 1, p), BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE).sound(SoundType.IRON), false);
+    public static final Block STOKED_CAMPFIRE = Q.register("stoked_campfire", p -> new StokedCampfireBlock(true, 2, p), BlockBehaviour.Properties.ofFullCopy(Blocks.CAMPFIRE), false);
 
     public static final Block SAWED_BLOCK = Q.register("sawed_block", SawedBlock::new, BlockBehaviour.Properties.of().noLootTable().strength(-1).noOcclusion(), false);
 

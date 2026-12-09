@@ -36,6 +36,8 @@ public class ModBlockEntities {
 
     public static final BlockEntityType<StokedFireEntity> STOKED_FIRE =
             Q.register("stoked_fire", StokedFireEntity::new, ModBlocks.STOKED_FIRE);
+    public static final BlockEntityType<StokedCampfireBlockEntity> STOKED_CAMPFIRE =
+            Q.register("stoked_campfire", StokedCampfireBlockEntity::new, ModBlocks.STOKED_CAMPFIRE);
 
     public static final BlockEntityType<FanBlockEntity> FAN =
             Q.register("fan", FanBlockEntity::new, ModBlocks.FAN);

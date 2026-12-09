@@ -31,7 +31,7 @@ public class FranciumConfigs {
 
     @Value(name = "stoke_fire_chance", comment = "Should probably be 1 or maybe close to that.")
     @RangedFloat(min = 0F, max = 1F)
-    public float stoke_fire_chance = 1f;
+    public float stoked_fire_chance = 1f;
 
     @Value(name = "stoked_fire_time", comment = "How long Stoked Fire burns (give or take)")
     public int stoked_fire_time = 120;

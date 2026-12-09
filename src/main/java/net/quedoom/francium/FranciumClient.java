@@ -41,6 +41,7 @@ public class FranciumClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.BLOCK_CONTAINING_ITEMS, BlockContainingItemsRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.FAN, FanBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BEDROCK_PLATEAU, BedrockPlateauEntityRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.STOKED_CAMPFIRE, StokedCampfireBlockEntityRenderer::new);
 
         EntityRenderers.register(ModEntityTypes.STEEL_IN_A_BOTTLE, ThrownItemRenderer::new);
 

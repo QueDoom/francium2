@@ -152,6 +152,7 @@ public class ModItems {
     public static Item SHARP_STICK = Q.register("sharp_stick", new Item.Properties().tool(ModToolMaterials.SHARP_STICK, ModTags.Blocks.SHARP_STICK_MINES_FAST, 0.5F, 3F, 0F));
     public static Item WOODEN_SHEARS = Q.register(Q.create("wooden_shears"), ShearsItem::new, new Item.Properties().durability(283).component(DataComponents.TOOL, ShearsItem.createToolProperties()));
     public static Item FIRE_STARTER = Q.register(Q.create("fire_starter"), FireStarterItem::new, new Item.Properties().durability(127));
+    public static Item FANNING_BOARD = Q.register("fanning_board", FanningBoardItem::new);
     public static Item GLASS_SHARDS = Q.register("glass_shards");
 
     public static Item FLATTENED_ENDER_PEARL = Q.register("flattened_ender_pearl");
