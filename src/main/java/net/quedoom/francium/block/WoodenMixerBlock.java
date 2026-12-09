@@ -197,7 +197,12 @@ public class WoodenMixerBlock extends BaseEntityBlock {
 
     @Override
     protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
-        return (state.getValue(STATE) != WoodenMixerState.EMPTY ? 1 : 0) + state.getValue(STEEL) / 2 + state.getValue(VEGETATION) + state.getValue(ECHO);
+        int statee = switch (state.getValue(STATE)) {
+            case EMPTY -> 0;
+            case SLIME -> 1;
+            case HONEY -> 2;
+        };
+        return statee + state.getValue(STEEL) / 2 + state.getValue(VEGETATION) + state.getValue(ECHO);
     }
 
     @Override
