@@ -75,6 +75,7 @@ public class SingleItemBlockEntity extends BlockEntity implements ContainerSingl
         super.setChanged();
         if (level != null &&!level.isClientSide()) {
             level.sendBlockUpdated(worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+            level.blockEntityChanged(this.worldPosition);
         }
     }
 
