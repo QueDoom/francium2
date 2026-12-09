@@ -45,6 +45,9 @@ public class ModBlockEntities {
     public static final BlockEntityType<BedrockPlateauEntity> BEDROCK_PLATEAU =
             Q.register("bedrock_plateau", BedrockPlateauEntity::new, ModBlocks.BEDROCK_PLATEAU);
 
+    public static final BlockEntityType<BrickOvenBlockEntity> BRICK_OVEN =
+            Q.register("brick_oven", BrickOvenBlockEntity::new, ModBlocks.BRICK_OVEN);
+
     
     public static void registerBlockEntities() {}
 

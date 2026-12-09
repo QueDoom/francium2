@@ -44,6 +44,8 @@ public class ModBlocks  {
     public static final Block BUNDLE_TABLE = Q.register("bundle_table", BundleTableBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
     public static final Block TRADER_BENCH = Q.register("trader_bench", TraderBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
 
+    public static final Block BRICK_OVEN = Q.register("brick_oven", BrickOvenBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion());
+
     public static final Block WOODEN_CASING = Q.register("wooden_casing", WoodenCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
     public static final Block STONE_CASING = Q.register("stone_casing", StoneCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.STONE).noOcclusion());
     public static final Block OBSIDIAN_CASING = Q.register("obsidian_casing", ObsidianCasingBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).noOcclusion());

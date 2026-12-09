@@ -41,6 +41,9 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.BEDROCK_ROCK);
       output.accept(ModItems.SHARP_BEDROCK_ROCK);
 
+      output.accept(Blocks.CAMPFIRE);
+      output.accept(ModBlocks.BRICK_OVEN);
+
       output.accept(ModBlocks.OBSIDIAN_MIXER);
       output.accept(ModBlocks.BEDROCK_MIXER);
       output.accept(ModBlocks.GLUE_MIXER);
