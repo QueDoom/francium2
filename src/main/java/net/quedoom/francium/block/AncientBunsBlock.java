@@ -1,6 +1,7 @@
 package net.quedoom.francium.block;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.nbt.ListTag;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -105,5 +106,15 @@ public class AncientBunsBlock extends Block {
 
     public static int trueProperties(BlockState state) {
         return getShownBuns(state).size();
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        return trueProperties(state);
     }
 }

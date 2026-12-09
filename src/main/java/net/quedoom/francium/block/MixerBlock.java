@@ -2,6 +2,7 @@ package net.quedoom.francium.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -65,5 +66,16 @@ public class MixerBlock extends BaseEntityBlock {
         if (blockEntity instanceof MixerEntity entity && entity.getAvailableSlots() > 0) {
             dropResources(state, level, pos, blockEntity, player, destroyedWith);
         }
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof MixerEntity mixer) return mixer.getComparatorPower();
+        return 0;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
     }
 }

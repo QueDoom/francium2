@@ -2,6 +2,7 @@ package net.quedoom.francium.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.Level;
@@ -78,5 +79,16 @@ public class StokedFireBlock extends BaseFireBlock implements EntityBlock {
             final BlockEntityType<A> actual, final BlockEntityType<E> expected, final BlockEntityTicker<? super E> ticker
     ) {
         return expected == actual ? (BlockEntityTicker<A>) ticker : null;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof StokedFireEntity stokedFire) return stokedFire.getComparatorPower();
+        return 1;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
     }
 }

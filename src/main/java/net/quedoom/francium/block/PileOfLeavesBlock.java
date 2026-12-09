@@ -61,4 +61,14 @@ public class PileOfLeavesBlock extends Block {
         }
         return InteractionResult.PASS;
     }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        return state.getValue(AMOUNT);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
 }

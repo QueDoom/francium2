@@ -2,6 +2,7 @@ package net.quedoom.francium.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
@@ -78,5 +79,19 @@ public class BedrockPlateauBlock extends BaseEntityBlock {
         level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.5f, 1.0f);
 
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (state.getValue(FULL)) return 2;
+        if (level.getBlockEntity(pos) instanceof BedrockPlateauEntity bedrockPlateau) {
+            return bedrockPlateau.isEmpty() ? 0 : 1;
+        }
+        return super.getAnalogOutputSignal(state, level, pos, direction);
     }
 }

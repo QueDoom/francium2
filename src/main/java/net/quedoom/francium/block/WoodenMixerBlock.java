@@ -2,6 +2,7 @@ package net.quedoom.francium.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
@@ -23,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.quedoom.francium.block.entity.GlueMixerEntity;
 import net.quedoom.francium.init.*;
@@ -147,48 +149,60 @@ public class WoodenMixerBlock extends BaseEntityBlock {
         int steel = onState.getValue(STEEL);
         if (entity instanceof ItemEntity itemEntity) {
             if (itemEntity.getItem().is(Items.SLIME_BLOCK) && glueState == WoodenMixerState.EMPTY) {
-                level.setBlockAndUpdate(pos, onState.setValue(STATE, WoodenMixerState.SLIME));
-                itemEntity.getItem().shrink(1);
+                updateBlock(level, pos, onState, itemEntity, onState.setValue(STATE, WoodenMixerState.SLIME));
             } else if (itemEntity.getItem().is(Items.HONEY_BLOCK) && glueState == WoodenMixerState.SLIME &&
                     veg == 0 && steel == 0) {
-                level.setBlockAndUpdate(pos, onState.setValue(STATE, WoodenMixerState.HONEY));
-                itemEntity.getItem().shrink(1);
+                updateBlock(level, pos, onState, itemEntity, onState.setValue(STATE, WoodenMixerState.HONEY));
             } else if (itemEntity.getItem().is(ModTags.Items.SMALL_VEGETATION) && glueState == WoodenMixerState.SLIME &&
                     veg < 4 && echo == 0 && steel == 0) {
-                level.setBlockAndUpdate(pos, onState.setValue(VEGETATION, onState.getValue(VEGETATION) + 1));
-                itemEntity.getItem().shrink(1);
+                updateBlock(level, pos, onState, itemEntity, onState.setValue(VEGETATION, onState.getValue(VEGETATION) + 1));
             } else if (itemEntity.getItem().is(ModTags.Items.BIG_VEGETATION) && glueState == WoodenMixerState.SLIME &&
                     veg == 0 && echo == 0 && steel == 0) {
-                level.setBlockAndUpdate(pos, onState.setValue(VEGETATION, 4));
-                itemEntity.getItem().shrink(1);
+                updateBlock(level, pos, onState, itemEntity, onState.setValue(VEGETATION, 4));
             } else if (itemEntity.getItem().is(ModTags.Items.SMALL_ECHO) && glueState == WoodenMixerState.SLIME &&
                     echo < 4 && veg == 0 && steel == 0) {
-                level.setBlockAndUpdate(pos, onState.setValue(ECHO, onState.getValue(ECHO) + 1));
-                itemEntity.getItem().shrink(1);
+                updateBlock(level, pos, onState, itemEntity, onState.setValue(ECHO, onState.getValue(ECHO) + 1));
             } else if (itemEntity.getItem().is(ModTags.Items.BIG_ECHO) && glueState == WoodenMixerState.SLIME &&
                     echo == 0 && veg == 0 && steel == 0) {
-                level.setBlockAndUpdate(pos, onState.setValue(ECHO, 4));
-                itemEntity.getItem().shrink(1);
+                updateBlock(level, pos, onState, itemEntity, onState.setValue(ECHO, 4));
             } else if (itemEntity.getItem().is(ModItems.IRON_DUST) && glueState == WoodenMixerState.SLIME  &&
                     echo == 0 && veg == 2) {
                 if (steel == 0) {
-                    level.setBlockAndUpdate(pos, onState.setValue(STEEL, 1));
-                    itemEntity.getItem().shrink(1);
+                    updateBlock(level, pos, onState, itemEntity, onState.setValue(STEEL, 1));
                 } else if (steel == 1) {
-                    level.setBlockAndUpdate(pos, onState.setValue(STEEL, 2));
-                    itemEntity.getItem().shrink(1);
+                    updateBlock(level, pos, onState, itemEntity, onState.setValue(STEEL, 2));
                 }
             } else if (itemEntity.getItem().is(ModItems.COAL_DUST) && glueState == WoodenMixerState.SLIME  &&
                     echo == 0 && veg == 2) {
                 if (steel == 2) {
-                    level.setBlockAndUpdate(pos, onState.setValue(STEEL, 3));
-                    itemEntity.getItem().shrink(1);
+                    updateBlock(level, pos, onState, itemEntity, onState.setValue(STEEL, 3));
                 } else if (steel == 3) {
-                    level.setBlockAndUpdate(pos, onState.setValue(STEEL, 5));
-                    itemEntity.getItem().shrink(1);
+                    updateBlock(level, pos, onState, itemEntity, onState.setValue(STEEL, 5));
                 }
             }
         }
+    }
+
+    public static void updateBlock(Level level, BlockPos pos, BlockState onState, ItemEntity itemEntity, BlockState to) {
+        level.setBlockAndUpdate(pos, to);
+        setChanged(level, pos, onState);
+        itemEntity.getItem().shrink(1);
+    }
+
+    public static void setChanged(Level level, BlockPos pos, BlockState state) {
+        level.sendBlockUpdated(pos, state, state, 3);
+        level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(state));
+        level.updateNeighbourForOutputSignal(pos, state.getBlock());
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        return (state.getValue(STATE) != WoodenMixerState.EMPTY ? 1 : 0) + state.getValue(STEEL) / 2 + state.getValue(VEGETATION) + state.getValue(ECHO);
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
     }
 
     @Override
@@ -209,6 +223,7 @@ public class WoodenMixerBlock extends BaseEntityBlock {
     private void destroyAndDrop(Level level, BlockPos pos, BlockState state, ItemStack stack) {
         Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), stack);
         level.setBlock(pos, state, 3);
+        setChanged(level, pos, state);
     }
 
     private void destroyAndDropSlime(Level level, BlockPos pos, BlockState state) {

@@ -52,4 +52,14 @@ public class WoodenCasingWithHeavyAnvilBlock extends Block {
 
         entity.setPos(entity.getX(), entity.getY() + 0.35, entity.getZ());
     }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        return 1;
+    }
 }

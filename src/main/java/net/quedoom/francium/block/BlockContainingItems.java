@@ -3,6 +3,7 @@ package net.quedoom.francium.block;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.entity.player.Player;
@@ -51,5 +52,18 @@ public class BlockContainingItems extends BaseEntityBlock {
     @Override
     public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData) {
         return this.casingBlock.asItem().getDefaultInstance();
+    }
+
+    @Override
+    protected boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    protected int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos, Direction direction) {
+        if (level.getBlockEntity(pos) instanceof BlockContainingItemsEntity blockContainingItems) {
+            return blockContainingItems.getContainerSize() - blockContainingItems.availableSlots();
+        }
+        return super.getAnalogOutputSignal(state, level, pos, direction);
     }
 }

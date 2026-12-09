@@ -223,6 +223,12 @@ public class MixerEntity extends BlockEntity implements Container {
         setChanged();
     }
 
+    public int getComparatorPower() {
+        int i = 0;
+        for (ItemStack stack : this.CONTAINER) if (!stack.isEmpty()) i++;
+        return i;
+    }
+
     // save
 
     @Override
