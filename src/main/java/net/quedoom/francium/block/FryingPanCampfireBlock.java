@@ -38,7 +38,7 @@ public class FryingPanCampfireBlock extends CampfireLikeBlock {
     public static final MapCodec<CampfireLikeBlock> CODEC = RecordCodecBuilder.mapCodec ((i) -> i.group(Codec.BOOL.fieldOf("spawn_particles").forGetter(b -> b.spawnParticles), Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter((b) -> b.fireDamage), propertiesCodec()).apply(i, FryingPanCampfireBlock::new));
 
     public FryingPanCampfireBlock(final boolean spawnParticles, final int fireDamage, Properties properties) {
-        super(spawnParticles, fireDamage, properties);
+        super(false, spawnParticles, fireDamage, properties);
         this.registerDefaultState(this.getStateDefinition().any().setValue(LIT, false).setValue(FACING, Direction.NORTH));
     }
 

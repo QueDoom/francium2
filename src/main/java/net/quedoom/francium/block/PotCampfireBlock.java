@@ -32,7 +32,7 @@ public class PotCampfireBlock extends CampfireLikeBlock {
     public static final MapCodec<PotCampfireBlock> CODEC = RecordCodecBuilder.mapCodec ((i) -> i.group(Codec.BOOL.fieldOf("spawn_particles").forGetter(b -> b.spawnParticles), Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter((b) -> b.fireDamage), propertiesCodec()).apply(i, PotCampfireBlock::new));
 
     public PotCampfireBlock(final boolean spawnParticles, final int fireDamage, Properties properties) {
-        super(spawnParticles, fireDamage, properties);
+        super(false, spawnParticles, fireDamage, properties);
     }
 
     @Override
