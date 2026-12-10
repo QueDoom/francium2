@@ -106,6 +106,10 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         qtTranslationBuilder.auto(ModBlocks.WOODEN_CASING_WITH_HEAVY_ANVIL);
 
         qtTranslationBuilder.auto(ModBlocks.BELLOW);
+        qtTranslationBuilder.auto(ModBlocks.FAN);
+        qtTranslationBuilder.auto(ModBlocks.STOKED_FIRE);
+        qtTranslationBuilder.auto(ModBlocks.STOKED_CAMPFIRE);
+        qtTranslationBuilder.auto(ModBlocks.BRICK_OVEN);
 
         qtTranslationBuilder.auto(ModBlocks.WOODEN_CASING);
         qtTranslationBuilder.auto(ModBlocks.WOODEN_CASING_CONTAINING_BLOCK);
@@ -113,6 +117,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add(ModBlocks.MINERAL_MIX_BLOCK, "Block of Mineral Mix");
         qtTranslationBuilder.auto(ModBlocks.STONE_CASING);
         qtTranslationBuilder.auto(ModBlocks.OBSIDIAN_CASING);
+        qtTranslationBuilder.auto(ModBlocks.BEDROCK_CASING);
         qtTranslationBuilder.auto(ModBlocks.ECHO_BLOCK);
         qtTranslationBuilder.auto(ModBlocks.ECHO_BLOCK.asItem());
         qtTranslationBuilder.auto(ModBlocks.STEEL_BLOCK);
@@ -191,6 +196,8 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add(Francium.translationString("rrv", BedrockCrushingRecipe.Type.ID, "fall_distance", "line2"), "dist:");
         translationBuilder.add(Francium.translationString("rrv", BedrockCrushingRecipe.Type.ID, "fall_distance", "value"), "%s bl");
         translationBuilder.add(Francium.translationString("rrv", BrickOvenRecipe.Type.ID, "cookingTime"), "Time: %ss");
+
+        translationBuilder.add(Francium.translationString("jade", "tooltip", "stoked_block", "burnTimeLeft"), "Stoked time left: %d (ticks)");
 
         translationBuilder.add(Francium.translationString("stackgroup", "piles"), "Piles");
 
