@@ -9,7 +9,9 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.quedoom.francium.block.BrickOvenBlock;
 import net.quedoom.francium.init.ModBlockEntities;
+import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.recipe.BrickOvenRecipe;
 
 import java.util.Optional;
@@ -22,20 +24,28 @@ public class BrickOvenBlockEntity extends SingleItemBlockEntity {
     }
 
     public static void tick(ServerLevel level, BlockPos pos, BlockState state, BrickOvenBlockEntity blockEntity) {
-        Optional<RecipeHolder<BrickOvenRecipe>> brickHolderOptional = BrickOvenRecipe.findAndCampfire(level, blockEntity.getTheItem());
-        brickHolderOptional.ifPresentOrElse(brickOvenRecipeRecipeHolder -> {
-            blockEntity.progress += 1;
-            if (blockEntity.progress >= brickOvenRecipeRecipeHolder.value().cookingTime()) {
-                blockEntity.setTheItem(brickOvenRecipeRecipeHolder.value().result().create());
-                blockEntity.progress = 0;
-            }
-            blockEntity.setChanged();
-        }, () -> {
-            if (blockEntity.progress != 0) {
+        if (level.getBlockState(pos.below()).is(ModBlocks.STOKED_CAMPFIRE)) {
+            Optional<RecipeHolder<BrickOvenRecipe>> brickHolderOptional = BrickOvenRecipe.findAndCampfire(level, blockEntity.getTheItem());
+            brickHolderOptional.ifPresentOrElse(brickOvenRecipeRecipeHolder -> {
+                blockEntity.progress += 1;
+                if (blockEntity.progress >= brickOvenRecipeRecipeHolder.value().cookingTime()) {
+                    blockEntity.setTheItem(brickOvenRecipeRecipeHolder.value().result().create());
+                    blockEntity.progress = 0;
+                }
                 blockEntity.setChanged();
-            }
+            }, () -> {
+                if (blockEntity.progress != 0) {
+                    blockEntity.setChanged();
+                }
+                blockEntity.progress = 0;
+            });
+        } else {
             blockEntity.progress = 0;
-        });
+        }
+        boolean currentProperty = state.getValue(BrickOvenBlock.LIT);
+        boolean shouldBeLit = blockEntity.progress > 0;
+        if (currentProperty != shouldBeLit)
+            level.setBlockAndUpdate(pos, state.setValue(BrickOvenBlock.LIT, shouldBeLit));
     }
 
     @Override
