@@ -20,7 +20,6 @@ import net.quedoom.quet.init.QueTBlock;
 public class StokedCampfireBlockEntity extends CampfireLikeBlockEntity implements Blowable {
     private int stokedTimer = 0;
 
-
     public StokedCampfireBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.STOKED_CAMPFIRE, 2, worldPosition, blockState);
     }
@@ -45,6 +44,10 @@ public class StokedCampfireBlockEntity extends CampfireLikeBlockEntity implement
 
     public void addTime(int time) {
         this.stokedTimer = Math.clamp(this.stokedTimer - time, 0, FranciumConfigManager.CONFIG.stoked_fire_time);
+    }
+
+    public int getProgress() {
+        return this.stokedTimer;
     }
 
     @Override

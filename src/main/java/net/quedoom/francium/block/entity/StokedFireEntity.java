@@ -40,4 +40,8 @@ public class StokedFireEntity extends BlockEntity implements Blowable {
          float mult = 16f / FranciumConfigManager.CONFIG.stoked_fire_time;
          return ((int) (this.tick * mult));
     }
+
+    public int getStokedTimeLeft() {
+        return this.tick;
+    }
 }
