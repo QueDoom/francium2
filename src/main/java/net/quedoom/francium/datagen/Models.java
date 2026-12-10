@@ -138,7 +138,7 @@ public class Models extends QueTModelProvider {
 
     private static void slab(BlockModelGenerators gen, Block fullBlock, Block slab) {
         if (fullBlock == null) {
-            throw new IllegalStateException("Full block not generated yet");
+            throw new IllegalStateException("Full input not generated yet");
         }
 
         TextureMapping mapping = TextureMapping.cube(fullBlock);

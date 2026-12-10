@@ -11,6 +11,7 @@ import net.quedoom.francium.init.ModCreativeModeTabs;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.recipe.BedrockCrushingRecipe;
+import net.quedoom.francium.recipe.BrickOvenRecipe;
 import net.quedoom.quet.datagen.lang.QTTranslationBuilder;
 import net.quedoom.quet.datagen.lang.QueTLanguageProvider;
 
@@ -189,6 +190,7 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add(Francium.translationString("rrv", BedrockCrushingRecipe.Type.ID, "fall_distance", "line1"), "fall");
         translationBuilder.add(Francium.translationString("rrv", BedrockCrushingRecipe.Type.ID, "fall_distance", "line2"), "dist:");
         translationBuilder.add(Francium.translationString("rrv", BedrockCrushingRecipe.Type.ID, "fall_distance", "value"), "%s bl");
+        translationBuilder.add(Francium.translationString("rrv", BrickOvenRecipe.Type.ID, "cookingTime"), "Time: %ss");
 
         translationBuilder.add(Francium.translationString("stackgroup", "piles"), "Piles");
 

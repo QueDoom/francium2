@@ -36,7 +36,7 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
-        //block tags
+        //input tags
         generateItemTagsFromBlockTags(getItemTagsFromBlockTags(ModTags.Blocks.class, Francium.MOD_ID));
 
         conventional();

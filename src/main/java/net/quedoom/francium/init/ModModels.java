@@ -72,20 +72,20 @@ public class ModModels {
     public static final ModelTemplate SEWER_ITEM = item("sewer_item", TextureSlots.SEWER, TextureSlots.SEWER_ARROW);
 
     private static ModelTemplate sewer(String parent, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("block/sewer/" + parent)), Optional.empty(), requiredTextureKeys);
+        return new ModelTemplate(Optional.of(Francium.of("input/sewer/" + parent)), Optional.empty(), requiredTextureKeys);
     }
     private static ModelTemplate sewer(String parent, String variant, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("block/sewer/" + parent)), Optional.of(variant), requiredTextureKeys);
+        return new ModelTemplate(Optional.of(Francium.of("input/sewer/" + parent)), Optional.of(variant), requiredTextureKeys);
     }
 
     // helper method for creating Models
     private static ModelTemplate block(String parent, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("block/" + parent)), Optional.empty(), requiredTextureKeys);
+        return new ModelTemplate(Optional.of(Francium.of("input/" + parent)), Optional.empty(), requiredTextureKeys);
     }
 
     // helper method for creating Models with variants
     private static ModelTemplate block(String parent, String variant, TextureSlot... requiredTextureKeys) {
-        return new ModelTemplate(Optional.of(Francium.of("block/" + parent)), Optional.of(variant), requiredTextureKeys);
+        return new ModelTemplate(Optional.of(Francium.of("input/" + parent)), Optional.of(variant), requiredTextureKeys);
     }
     // helper method for creating Models
     private static ModelTemplate item(String parent, TextureSlot... requiredTextureKeys) {

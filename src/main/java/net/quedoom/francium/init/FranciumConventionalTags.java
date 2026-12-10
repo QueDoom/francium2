@@ -10,10 +10,10 @@ public class FranciumConventionalTags {
 
     public static class Items {
         private static final QueTTag.QTItemTags C = TAGS.item();
-        // region block items
+        // region input items
         public static final TagKey<Item> TUFF_COBBLESTONES = C.create("cobblestones/tuff");
         public static final TagKey<Item> COBBLESTONES = C.create("cobblestones");
-        // endregion block items
+        // endregion input items
         public static final TagKey<Item> GEMS = C.create("gems");
         public static final TagKey<Item> VOIDSTONE_GEM = C.create("gems/voidstone");
 

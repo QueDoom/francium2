@@ -223,6 +223,23 @@ public class ModRecipeTypes {
             new RecipeSerializer<>(ChiselingRecipe.CODEC, ChiselingRecipe.STREAM_CODEC)
     );
 
+    public static final RecipeType<BrickOvenRecipe> BRICK_OVEN = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            Francium.of(BrickOvenRecipe.Type.ID),
+            new RecipeType<BrickOvenRecipe>() {
+                @Override
+                public String toString() {
+                    return BrickOvenRecipe.Type.ID;
+                }
+            }
+    );
+
+    public static final RecipeSerializer<BrickOvenRecipe> BRICK_OVEN_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            Francium.of(BrickOvenRecipe.Type.ID),
+            new RecipeSerializer<>(BrickOvenRecipe.CODEC, BrickOvenRecipe.STREAM_CODEC)
+    );
+
 
 
     public static void registerRecipeTypes() {}
