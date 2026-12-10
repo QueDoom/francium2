@@ -6,10 +6,10 @@ import java.util.*;
 
 public class ChiselingActionResult {
     /**
-     * particle(p): should the chisel spawn block break particles?
-     * destroy(d): should the block be destroyed by the chisel? (basically you would destroy it in the class)
+     * particle(p): should the chisel spawn input break particles?
+     * destroy(d): should the input be destroyed by the chisel? (basically you would destroy it in the class)
      * hurt(h): should the chisel take damage?
-     * drop(r): should the block drop anything?
+     * drop(r): should the input drop anything?
      * dropcustom(c): should it drop the custom drop?
      */
     private final Map<RemoveActionType, Boolean> basicValues = new HashMap<>();

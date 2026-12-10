@@ -112,7 +112,7 @@ public final class ChiselingActionTypes {
 
     public record PlaceBlockAction(Block block) implements ChiselingAction {
         public static final MapCodec<PlaceBlockAction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(PlaceBlockAction::block)
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("input").forGetter(PlaceBlockAction::block)
         ).apply(i, PlaceBlockAction::new));
 
         @Override

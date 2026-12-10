@@ -206,7 +206,7 @@ public final class ChiselingOptionTypes {
 
     public record TestBlockOption(Block block) implements ChiselingOption {
         public static final MapCodec<TestBlockOption> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
-                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(TestBlockOption::block)
+                BuiltInRegistries.BLOCK.byNameCodec().fieldOf("input").forGetter(TestBlockOption::block)
         ).apply(i, TestBlockOption::new));
 
         @Override
