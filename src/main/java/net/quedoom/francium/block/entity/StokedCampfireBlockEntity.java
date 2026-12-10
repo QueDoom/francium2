@@ -41,7 +41,6 @@ public class StokedCampfireBlockEntity extends CampfireLikeBlockEntity implement
         }
 
         entity.stokedTimer = entity.stokedTimer + 1;
-        Francium.LOGGER.info("{}", entity.stokedTimer);
     }
 
     public void addTime(int time) {
