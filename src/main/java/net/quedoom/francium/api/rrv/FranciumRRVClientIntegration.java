@@ -11,8 +11,10 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -132,6 +134,23 @@ public class FranciumRRVClientIntegration implements ReliableRecipeViewerClientP
                     recipeList.add(ChiselingClientRecipe.of(
                             displayItem == Items.AIR ? ModItems.RRV_AIR : displayItem, recipe.chisel(), List.of(options, success, failure),
                             recipe.successActions().itemsOf(), recipe.failureActions().itemsOf()));
+                }
+            }
+        });
+        ItemView.addClientRecipeProvider(recipeList -> {
+            Collection<BrickOvenRecipe> recipesOven = ClientRecipeManager.INSTANCE.getRecipesForType(ModRecipeTypes.BRICK_OVEN).stream().map(RecipeHolder::value).toList();
+            Collection<CampfireCookingRecipe> recipesCampfire = ClientRecipeManager.INSTANCE.getRecipesForType(RecipeType.CAMPFIRE_COOKING).stream().map(RecipeHolder::value).toList();
+
+            for (BrickOvenRecipe ovenRecipe : recipesOven) {
+                recipeList.add(new BrickOvenClientRecipe(ovenRecipe.inputItem(), ovenRecipe.cookingTime(), ovenRecipe.result()));
+            }
+
+            for (CampfireCookingRecipe campfireRecipe : recipesCampfire) {
+                boolean hasOven = recipesOven.stream().anyMatch(ovenRecipe ->
+                        ovenRecipe.inputItem().values.stream().anyMatch(campfireRecipe.input().values::contains));
+
+                if (!hasOven) {
+                    recipeList.add(new BrickOvenClientRecipe(campfireRecipe.input(), campfireRecipe.cookingTime() / 2, campfireRecipe.result()));
                 }
             }
         });

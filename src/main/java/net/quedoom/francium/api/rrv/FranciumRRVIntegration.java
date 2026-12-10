@@ -4,7 +4,12 @@ import cc.cassian.rrv.api.ReliableRecipeViewerPlugin;
 import cc.cassian.rrv.api.recipe.ItemView;
 import cc.cassian.rrv.common.recipe.ServerRecipeManager;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.RecipeSerializers;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.init.ModRecipeTypes;
 import net.quedoom.quet.init.ModRegistrator;
@@ -23,6 +28,8 @@ public class FranciumRRVIntegration implements ReliableRecipeViewerPlugin {
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.BEDROCK_MIXING_SERIALIZER, ModRecipeTypes.BEDROCK_MIXING);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.BEDROCK_CRUSHING_SERIALIZER, ModRecipeTypes.BEDROCK_CRUSHING);
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.CHISELING_SERIALIZER, ModRecipeTypes.CHISELING);
+        ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.BRICK_OVEN_SERIALIZER, ModRecipeTypes.BRICK_OVEN);
+        ServerRecipeManager.INSTANCE.synchronizeRecipeType(CampfireCookingRecipe.SERIALIZER, RecipeType.CAMPFIRE_COOKING);
 
 
 

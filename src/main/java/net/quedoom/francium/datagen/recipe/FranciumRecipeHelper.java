@@ -14,8 +14,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
+import net.quedoom.francium.recipe.BrickOvenRecipe;
 import net.quedoom.quet.misc.GetPath;
 
+import java.util.Arrays;
 import java.util.Optional;
 
 public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output, String namespace) {
@@ -279,4 +281,37 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     public void bedrockCrushing(TagKey<Item> items, double fallDistance, ItemLike result) {
         bedrockCrushing(provider.tag(items), items, "has", fallDistance, result);
     }
-}
+
+    public void brickOven(Ingredient ingredient, ItemLike name, int cookingTime, ItemStackTemplate result) {
+        new BrickOvenRecipeBuilder(ingredient, cookingTime, result)
+                .unlockedBy(GetPath.get(name.asItem()), provider.has(name))
+                .save(output, namespace + ":brick_oven/" + GetPath.get(result.item().value()));
+    }
+    public void brickOven(TagKey<Item> tag, ItemLike name, int cookingTime, ItemStackTemplate result) {
+        new BrickOvenRecipeBuilder(provider.tag(tag), cookingTime, result)
+                .unlockedBy(GetPath.get(name.asItem()), provider.has(name))
+                .save(output, namespace + ":brick_oven/" + GetPath.get(result.item().value()));
+    }
+    public void brickOven(ItemLike item, int cookingTime, ItemLike result) {
+        brickOven(Ingredient.of(item), item, cookingTime, new ItemStackTemplate(result.asItem()));
+    }
+    public void brickOven(ItemLike result, int cookingTime, ItemLike... inputs) {
+        brickOven(Ingredient.of(inputs), Arrays.asList(inputs).getFirst(), cookingTime, new ItemStackTemplate(result.asItem()));
+    }
+    public void brickOven(Ingredient ingredient, ItemLike name, int cookingTime, ItemStackTemplate result, String suffix) {
+        new BrickOvenRecipeBuilder(ingredient, cookingTime, result)
+                .unlockedBy(GetPath.get(name.asItem()), provider.has(name))
+                .save(output, namespace + ":brick_oven/" + GetPath.get(result.item().value()) + "_" + suffix);
+    }
+    public void brickOven(TagKey<Item> tag, ItemLike name, int cookingTime, ItemStackTemplate result, String suffix) {
+        new BrickOvenRecipeBuilder(provider.tag(tag), cookingTime, result)
+                .unlockedBy(GetPath.get(name.asItem()), provider.has(name))
+                .save(output, namespace + ":brick_oven/" + GetPath.get(result.item().value()) + "_" + suffix);
+    }
+    public void brickOven(ItemLike item, int cookingTime, ItemLike result, String suffix) {
+        brickOven(Ingredient.of(item), item, cookingTime, new ItemStackTemplate(result.asItem()), suffix);
+    }
+    public void brickOven(ItemLike result, int cookingTime, String suffix, ItemLike... inputs) {
+        brickOven(Ingredient.of(inputs), Arrays.asList(inputs).getFirst(), cookingTime, new ItemStackTemplate(result.asItem()), suffix);
+    }
+ }

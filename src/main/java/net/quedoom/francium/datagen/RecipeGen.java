@@ -159,6 +159,15 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                         .save();
                 // endregion chiseling
 
+                recipes.brickOven(ModItems.SAND_PILE, 50, ModItems.GLASS_SHARDS);
+                recipes.brickOven(ModItems.IRON_ORE_PILE, 200, ModItems.IRON_DUST);
+                woodenMerging(this, output,
+                        ModItems.IRON_DUST, ModItems.IRON_DUST, Glue.VEGAN.asItem(), Items.IRON_INGOT, 1);
+                recipes.brickOven(ModItems.COPPER_ORE_PILE, 200, ModItems.COPPER_DUST);
+                deepMerging(this, output,
+                        ModItems.COPPER_DUST, ModItems.COPPER_DUST, ModItems.COPPER_DUST, Glue.VEGAN.asItem(), Items.COPPER_INGOT, 1);
+                recipes.brickOven(ModItems.STEEL_DUST, 200, ModItems.STEEL_INGOT);
+
                 registerMetalMixing(recipes, this,
                         Items.IRON_ORE, Items.DEEPSLATE_IRON_ORE, Items.RAW_IRON, Items.RAW_IRON_BLOCK,
                         ModItems.IRON_ORE_PILE, ModItems.DEEPSLATE_IRON_ORE_PILE, ModItems.IRON_DUST,
