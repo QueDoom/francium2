@@ -16,11 +16,11 @@ public class ModBlockStateModels {
     private static void register(ExtraModelKey<BlockStateModel> key, String name) {
         ModelLoadingPlugin.register(ctx ->
                 ctx.addModel(key, SimpleUnbakedExtraModel.blockStateModel(
-                        Francium.of("input/" + name)
+                        Francium.of("block/" + name)
                 )));
     }
 
     public static ExtraModelKey<BlockStateModel> create(String name) {
-        return ExtraModelKey.create(() -> Francium.MOD_ID + ":input/" + name);
+        return ExtraModelKey.create(() -> Francium.MOD_ID + ":block/" + name);
     }
 }

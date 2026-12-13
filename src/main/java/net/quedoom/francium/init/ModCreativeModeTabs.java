@@ -7,7 +7,6 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.Francium;
 import net.quedoom.quet.init.QueTCreativeTab;
-import net.quedoom.quet.init.QueTTag;
 
 public class  ModCreativeModeTabs {
     private static final QueTCreativeTab Q = new QueTCreativeTab(Francium.MOD_ID);
@@ -42,6 +41,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.SHARP_BEDROCK_ROCK);
 
       output.accept(Blocks.CAMPFIRE);
+      output.accept(ModItems.WET_BRICK);
       output.accept(ModBlocks.BRICK_OVEN);
 
       output.accept(ModBlocks.OBSIDIAN_MIXER);
@@ -61,6 +61,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.DASH_ORB);
 
       output.accept(ModBlocks.BELLOW);
+      output.accept(ModItems.FAN_BLADE);
       output.accept(ModBlocks.FAN);
 
       output.accept(ModItems.ANDESITE_COATED_ROCK);
@@ -98,7 +99,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.CHEWING_GUM);
       output.accept(ModItems.MICROPLASTIC);
       output.accept(ModItems.PLASTIC_SHEET);
-      output.accept(ModItems.PLASTIC_NECKLACE);
+      output.accept(ModItems.PLASTIC_CHARM);
       output.accept(ModBlocks.TRADER_BENCH);
       output.accept(ModBlocks.BUNDLE_TABLE);
 

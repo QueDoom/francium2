@@ -205,7 +205,9 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 qtRecipe.irreversible3x3Compacting(ModItems.SAND_PILE, Blocks.SAND);
                 qtRecipe.irreversible2x2Compacting(ModItems.RED_SAND_PILE, ModBlocks.RED_SAND_SLAB);
                 qtRecipe.irreversible3x3Compacting(ModItems.RED_SAND_PILE, Blocks.RED_SAND);
-                qtRecipe.irreversible2x2Compacting(ModItems.CLAY_PILE, ModBlocks.CLAY_SLAB);
+                qtRecipe.shaped(ModItems.CLAY_PILE, ModBlocks.CLAY_SLAB, "CC", "  ")
+                        .define('C', ModItems.CLAY_PILE)
+                        .save(output);
                 qtRecipe.irreversible3x3Compacting(ModItems.CLAY_PILE, Blocks.CLAY);
                 qtRecipe.shaped(ModItems.GRAVEL_PILE, ModBlocks.GRAVEL_SLAB, "GG", "  ")
                         .define('G', ModItems.GRAVEL_PILE)
@@ -215,13 +217,33 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 qtRecipe.irreversible2x2Compacting(ModItems.SOUL_PILE, ModBlocks.SOUL_SLAB);
                 qtRecipe.irreversible3x3Compacting(ModItems.SOUL_PILE, Blocks.SOUL_SAND);
 
-                campfireSmelting(ModItems.SAND_PILE, ModItems.GLASS_SHARDS, RecipeCategory.MISC, 400, this, output);
-                campfireSmelting(ModItems.STEEL_DUST, ModItems.STEEL_INGOT, RecipeCategory.MISC, 800, this, output);
-
                 oreSmelting(List.of(ModItems.STEEL_DUST), RecipeCategory.MISC, CookingBookCategory.MISC,
                         ModItems.STEEL_INGOT, 2, 200, "steel_dust");
                 oreBlasting(List.of(ModItems.STEEL_DUST), RecipeCategory.MISC, CookingBookCategory.MISC,
                         ModItems.STEEL_INGOT, 2, 100, "steel_dust");
+
+                qtRecipe.shaped(ModItems.ANDESITE_ALLOY, ModItems.FAN_BLADE, " I ", "IAI", " I ")
+                        .define('I', Items.IRON_INGOT)
+                        .define('A', ModItems.ANDESITE_ALLOY)
+                        .save(output);
+
+                qtRecipe.shaped(ModItems.FAN_BLADE, ModBlocks.FAN, "BFB", " S ", "SRS")
+                        .define('B', Items.IRON_BARS)
+                        .define('F', ModItems.FAN_BLADE)
+                        .define('S', ModItems.PLASTIC_SHEET)
+                        .define('R', ModBlocks.RUBBER_BLOCK)
+                        .save(output);
+
+                qtRecipe.shaped(ModItems.WOODEN_PLATE, ModItems.FANNING_BOARD, "S", "W")
+                        .define('S', Items.STICK)
+                        .define('W', ModItems.WOODEN_PLATE)
+                        .save(output);
+                qtRecipe.irreversible2x2Compacting(ModItems.CLAY_PILE, ModItems.WET_BRICK);
+                campfireSmelting(ModItems.WET_BRICK, Items.BRICK, RecipeCategory.MISC, 160, this, output);
+                qtRecipe.shaped(Items.BRICK, ModBlocks.BRICK_OVEN, "CB", "BB")
+                    .define('C', ModItems.COAL_DUST)
+                    .define('B', Items.BRICK)
+                    .save(output);
 
                 qtRecipe.reversible3x3Compacting(ModItems.STEEL_INGOT, ModBlocks.STEEL_BLOCK);
 

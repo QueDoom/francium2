@@ -28,3 +28,5 @@ accessible field net/minecraft/world/level/block/entity/CampfireBlockEntity cook
 accessible field net/minecraft/world/level/block/entity/CampfireBlockEntity cookingTime [I
 
 accessible method net/minecraft/world/item/crafting/SingleItemRecipe result ()Lnet/minecraft/world/item/ItemStackTemplate;
+
+accessible field net/minecraft/world/item/component/CustomData tag Lnet/minecraft/nbt/CompoundTag;

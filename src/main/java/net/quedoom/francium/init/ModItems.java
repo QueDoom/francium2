@@ -87,6 +87,7 @@ public class ModItems {
     public static Item BEDROCK_ROCK = Q.register(Q.create("bedrock_rock"), p -> new RockItem(p, SHARP_BEDROCK_ROCK), new Item.Properties());
 
     public static Item TOOLBOX = Q.register("toolbox");
+    public static Item WET_BRICK = Q.register("wet_brick");
 
     public static Item GLUE_BOTTLE = Q.register("glue_bottle");
     public static Item GLUE = Q.register("glue");
@@ -128,6 +129,7 @@ public class ModItems {
     public static Item DIORITE_COATED_ROCK = Q.register("diorite_coated_rock");
     public static Item GRANITE_COATED_ROCK = Q.register("granite_coated_rock");
 
+    public static Item FAN_BLADE = Q.register("fan_blade");
     public static Item MINERAL_MIX = Q.register("mineral_mix");
     public static Item DRIPSTONE_PASTE = Q.register("dripstone_paste");
     public static Item AMETHYST_PASTE = Q.register("amethyst_paste");
@@ -170,7 +172,7 @@ public class ModItems {
     public static Item CHEWING_GUM = Q.register("chewing_gum");
     public static Item MICROPLASTIC = Q.register("microplastic");
     public static Item PLASTIC_SHEET = Q.register("plastic_sheet");
-    public static Item PLASTIC_NECKLACE = Q.register("plastic_necklace");
+    public static Item PLASTIC_CHARM = Q.register("plastic_charm");
     public static Item DENCHO_SHARD = Q.register("dencho_shard", new Item.Properties().rarity(Rarity.RARE));
     public static Item CORRUPTED_MODEL = Q.register("corrupted_model");
 

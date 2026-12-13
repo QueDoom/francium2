@@ -9,6 +9,8 @@ import net.quedoom.quet.api.rrv.ReliableClientRecipeTypeHelper;
 import java.util.List;
 
 public class BrickOvenClientRecipeType extends ReliableClientRecipeTypeHelper {
+    public static final BrickOvenClientRecipeType INSTANCE = new BrickOvenClientRecipeType();
+
     public BrickOvenClientRecipeType() {
         super(
                 BrickOvenRecipe.Type.ID,

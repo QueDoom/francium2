@@ -30,4 +30,10 @@ public class BundleTableScreen extends AbstractContainerScreen<BundleTableMenu> 
         graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, xo, yo, 0, 0, this.imageWidth, this.imageHeight, 256, 256);
 //        graphics.blit(RenderPipelines.GUI_TEXTURED, CONTAINER_BACKGROUND, xo, yo + this.containerRows + 18 * 17, 0, 126, this.imageWidth, 96, 256, 256);
     }
+
+    @Override
+    public void removed() {
+        super.removed();
+
+    }
 }

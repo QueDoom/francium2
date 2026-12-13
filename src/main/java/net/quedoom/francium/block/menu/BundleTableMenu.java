@@ -75,4 +75,8 @@ public class BundleTableMenu extends AbstractContainerMenu {
         super.removed(player);
         this.container.stopOpen(player);
     }
+
+    public Container getContainer() {
+        return this.container;
+    }
 }

@@ -15,6 +15,9 @@ import net.quedoom.francium.init.ModRecipeTypes;
 import net.quedoom.quet.init.ModRegistrator;
 
 public class FranciumRRVIntegration implements ReliableRecipeViewerPlugin {
+    public static final Identifier WIDGETS = Francium.of("textures/rrv/francium2_widgets.png");
+    public static final Identifier STOKED_CAMPFIRE_WIDGET = Francium.of("textures/rrv/stoked_campfire_widget.png");
+
     @Override
     public void onIntegrationInitialize() {
         ServerRecipeManager.INSTANCE.synchronizeRecipeType(ModRecipeTypes.WOODEN_MERGING_SERIALIZER, ModRecipeTypes.WOODEN_MERGING);

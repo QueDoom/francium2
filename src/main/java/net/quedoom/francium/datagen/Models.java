@@ -162,6 +162,7 @@ public class Models extends QueTModelProvider {
 
         itemModelGenerators.generateFlatItem(ModItems.DIRT_PILE, PILE_FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.CLAY_PILE, PILE_FLAT_ITEM);
+        qtItemModelGenerators.generateGenerated(ModItems.WET_BRICK);
         itemModelGenerators.generateFlatItem(ModItems.MUD_PILE, PILE_FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.DRIED_MUD_PILE, PILE_FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.SAWDUST, PILE_FLAT_ITEM);
@@ -273,6 +274,7 @@ public class Models extends QueTModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.DIORITE_ALLOY, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.GRANITE_ALLOY, ModelTemplates.FLAT_ITEM);
 
+        itemModelGenerators.generateFlatItem(ModItems.FAN_BLADE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.MINERAL_MIX, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.DRIPSTONE_PASTE, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.AMETHYST_PASTE, ModelTemplates.FLAT_ITEM);
@@ -309,7 +311,8 @@ public class Models extends QueTModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.CHEWING_GUM, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.MICROPLASTIC, ModelTemplates.FLAT_ITEM);
         itemModelGenerators.generateFlatItem(ModItems.PLASTIC_SHEET, ModelTemplates.FLAT_ITEM);
-        itemModelGenerators.generateFlatItem(ModItems.PLASTIC_NECKLACE, ModelTemplates.FLAT_ITEM);
+        itemModelGenerators.generateFlatItem(ModItems.PLASTIC_CHARM, ModelTemplates.FLAT_ITEM);
+
     }
 
     public static final ModelTemplate PILE_FLAT_ITEM = createItem("pile_generated", TextureSlot.LAYER0);
