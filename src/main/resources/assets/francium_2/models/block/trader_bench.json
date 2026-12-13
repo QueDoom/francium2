@@ -2,7 +2,7 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"textures": {
-		"2": "francium_2:block/trader_bench_top",
+		"2": "francium_2:block/corrupted_model",
 		"particle": "francium_2:block/plastic_charm",
 		"charm": "francium_2:block/plastic_charm",
 		"planks": "block/oak_planks"
