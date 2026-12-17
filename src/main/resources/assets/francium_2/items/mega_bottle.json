@@ -1,0 +1,17 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "francium_2:item/mega_bottle"
+      },
+      {
+        "type": "minecraft:special",
+        "base": "francium_2:item/mega_bottle",
+        "model": { "type": "francium_2:mega_bottle" }
+      }
+    ]
+  },
+  "oversized_in_gui": true
+}

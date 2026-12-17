@@ -41,6 +41,12 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 
         conventional();
 
+        valueLookupBuilder(ModTags.Items.MEGA_GLUE_ADDITIVES)
+                .add(
+                        Items.ECHO_SHARD,
+                        ModItems.LEAF,
+                        ModItems.FIRE_ESSENCE
+                );
         valueLookupBuilder(ModTags.Items.LEVER_BASE)
                 .addOptionalTag(ItemTags.STONE_TOOL_MATERIALS);
         valueLookupBuilder(ModTags.Items.LEVER_TOP)

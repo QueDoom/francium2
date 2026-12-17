@@ -8,9 +8,12 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
 import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -24,6 +27,7 @@ import net.quedoom.francium.block.menu.DeepMergerScreen;
 import net.quedoom.francium.block.menu.WoodenMergerScreen;
 import net.quedoom.francium.datagen.recipe.FranciumSyncedRecipes;
 import net.quedoom.francium.init.*;
+import net.quedoom.francium.item.render.MEGABottleRenderer;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -37,12 +41,19 @@ public class FranciumClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.DEEP_MERGER, DeepMergerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.GLUE_MIXER, GlueMixerRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.MIXER, MixerRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.MEGA_MIXER_ADDITIVES, MEGAMixerAdditivesBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BLOCK_CONTAINING, BlockContainingRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BLOCK_CONTAINING_ITEMS, BlockContainingItemsRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.FAN, FanBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BEDROCK_PLATEAU, BedrockPlateauEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.STOKED_CAMPFIRE, StokedCampfireBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.BRICK_OVEN, BrickOvenBlockEntityRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.MEGA_MIXER_CENTER, MEGAMixerCenterBlockEntityRenderer::new);
+
+        SpecialModelRenderers.ID_MAPPER.put(
+                Francium.of("mega_bottle"),
+                MEGABottleRenderer.Unbaked.MAP_CODEC
+        );
 
         EntityRenderers.register(ModEntityTypes.STEEL_IN_A_BOTTLE, ThrownItemRenderer::new);
 
