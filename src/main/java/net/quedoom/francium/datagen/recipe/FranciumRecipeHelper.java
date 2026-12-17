@@ -265,21 +265,21 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
                 .save(output, namespace + ":bedrock_mixing/" + GetPath.get(result.asItem()));
     }
 
-    public void bedrockCrushing(Ingredient item, ItemLike name, double fallDistance, ItemLike result) {
-        new BedrockCrushingRecipeBuilder(RecipeCategory.MISC, item, fallDistance, new ItemStackTemplate(result.asItem()))
+    public void bedrockCrushing(Ingredient item, ItemLike name, double fallDistance, ItemLike result, int count) {
+        new BedrockCrushingRecipeBuilder(RecipeCategory.MISC, item, fallDistance, new ItemStackTemplate(result.asItem(), count))
                 .unlockedBy(GetPath.get(name.asItem()), provider.has(name))
                 .save(output, namespace + ":bedrock_crushing/" + GetPath.get(result.asItem()));
     }
-    public void bedrockCrushing(Ingredient item, TagKey<Item> name, String has, double fallDistance, ItemLike result) {
-        new BedrockCrushingRecipeBuilder(RecipeCategory.MISC, item, fallDistance, new ItemStackTemplate(result.asItem()))
+    public void bedrockCrushing(Ingredient item, TagKey<Item> name, String has, double fallDistance, ItemLike result, int count) {
+        new BedrockCrushingRecipeBuilder(RecipeCategory.MISC, item, fallDistance, new ItemStackTemplate(result.asItem(), count))
                 .unlockedBy(has, provider.has(name))
                 .save(output, namespace + ":bedrock_crushing/" + GetPath.get(result.asItem()));
     }
-    public void bedrockCrushing(ItemLike item, double fallDistance, ItemLike result) {
-        bedrockCrushing(Ingredient.of(item), item, fallDistance, result);
+    public void bedrockCrushing(ItemLike item, double fallDistance, ItemLike result, int count) {
+        bedrockCrushing(Ingredient.of(item), item, fallDistance, result, count);
     }
-    public void bedrockCrushing(TagKey<Item> items, double fallDistance, ItemLike result) {
-        bedrockCrushing(provider.tag(items), items, "has", fallDistance, result);
+    public void bedrockCrushing(TagKey<Item> items, double fallDistance, ItemLike result, int count) {
+        bedrockCrushing(provider.tag(items), items, "has", fallDistance, result, count);
     }
 
     public void brickOven(Ingredient ingredient, ItemLike name, int cookingTime, ItemStackTemplate result) {

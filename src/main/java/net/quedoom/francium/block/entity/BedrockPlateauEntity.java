@@ -31,6 +31,7 @@ import net.quedoom.francium.init.ModRecipeTypes;
 import net.quedoom.francium.recipe.BedrockCrushingRecipe;
 import net.quedoom.francium.recipe.BedrockCrushingRecipeInput;
 import net.quedoom.francium.recipe.DeepMergingRecipe;
+import net.quedoom.quet.misc.QTLogger;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Collection;
@@ -49,8 +50,8 @@ public class BedrockPlateauEntity extends SingleItemBlockEntity {
         if (level instanceof ServerLevel serverLevel) {
             Collection<RecipeHolder<BedrockCrushingRecipe>> bedrockCrushingRecipes = serverLevel.recipeAccess().getAllOfType(ModRecipeTypes.BEDROCK_CRUSHING);
             foundRecipe = bedrockCrushingRecipes.stream()
-                    .filter(h -> h.value().matches(input, level))
-                    .max(Comparator.comparingDouble(h -> h.value().fallDistance()));
+                    .filter(recipe -> recipe.value().matches(input, level))
+                    .max(Comparator.comparingDouble(recipe -> QTLogger.logAndReturn("Crushed with height: ", recipe.value().fallDistance())));
         } else {
             foundRecipe = Optional.empty();
         }

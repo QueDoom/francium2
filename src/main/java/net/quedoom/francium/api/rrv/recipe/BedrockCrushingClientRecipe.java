@@ -33,7 +33,7 @@ public class BedrockCrushingClientRecipe extends ReliableClientRecipeWithoutTran
 
     @Override
     protected ReliableClientRecipeType zeType() {
-        return new BedrockCrushingClientRecipeType();
+        return BedrockCrushingClientRecipeType.INSTANCE;
     }
 
     @Override

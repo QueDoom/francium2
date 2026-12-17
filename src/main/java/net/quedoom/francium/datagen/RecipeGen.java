@@ -110,7 +110,8 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
 
                 // bedrock processing
                 //recipes.itemsBlocksAnvilPressing(ModBlocks.BEDROCK_CHUNK, ModBlocks.OBSIDIAN_CASING, ModBlocks.OBSIDIAN_CASING_CONTAINING_ITEMS, Blocks.BEDROCK);
-                recipes.bedrockCrushing(ModBlocks.BEDROCK_CHUNK, 200, Blocks.BEDROCK);
+                recipes.bedrockCrushing(ModBlocks.BEDROCK_CHUNK, 200, Blocks.BEDROCK, 1);
+                recipes.bedrockCrushing(ModBlocks.VOIDSTONE, 335, ModItems.VOIDSTONE_GEM, 3);
 
                 recipes.burning(Blocks.CACTUS, 0.25f, ModBlocks.SMOOTH_CACTUS.defaultBlockState());
 
@@ -133,8 +134,8 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.THICK_POTATO, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
                 chiseling.special(Chisel.CAN_BREAK_ALL.get(), Blocks.PUMPKIN, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
                 chiseling.special(Chisel.CAN_BREAK_ALL.get(), Blocks.MELON, SpecialActionType.EIGHTHS_EATABLE_BLOCK).save();
-                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.BEDROCK_PLATEAU, SpecialActionType.BEDROCK_PLATEAU).save();
-                chiseling.special(Chisel.CAN_BREAK_ALL.get(), ModBlocks.ANCIENT_BUNS, SpecialActionType.ANCIENT_BUNS).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.BEDROCK_PLATEAU, SpecialActionType.BEDROCK_PLATEAU).save();
+                chiseling.special(Chisel.ALL.get(), ModBlocks.ANCIENT_BUNS, SpecialActionType.ANCIENT_BUNS).save();
 
                 chiseling.special(Chisel.ALL.get(), ModBlocks.WOODEN_CASING_CONTAINING_BLOCK, SpecialActionType.BLOCK_CONTAINING_BLOCK).save();
                 chiseling.special(Chisel.ALL.get(), ModBlocks.WOODEN_CASING_CONTAINING_ITEMS, SpecialActionType.BLOCK_CONTAINING_ITEMS).save();
@@ -156,6 +157,11 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                         .onSuccess(ChiselingRecipes.Do.place(ModBlocks.STEEL_BLOCK)).noDrop()
                         .onFailure().fail()
                         .when(ChiselingRecipes.If.canChiselEverything())
+                        .save();
+
+                chiseling.chisel(Chisel.ALL.get(), ModBlocks.BEDROCK_CHUNK)
+                        .drop(ModBlocks.BEDROCK_CHUNK.asItem())
+                        .onFailure().fail()
                         .save();
                 // endregion chiseling
 

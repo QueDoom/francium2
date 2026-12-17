@@ -332,7 +332,7 @@ public final class ChiselingActionTypes {
                         level.setBlockAndUpdate(pos, ModBlocks.BEDROCK_PLATEAU.defaultBlockState());
                         yield ChiselingActionResult.of(ModBlocks.BEDROCK_CRUSHER.asItem().getDefaultInstance()).particle().destroy().setYOffset(0.25f);
                     }
-                    yield new ChiselingActionResult();
+                    yield new ChiselingActionResult().fail();
                 }
                 case EIGHTHS_EATABLE_BLOCK -> {
                     if (state.getBlock() instanceof EighthsEatableBlock eighthsEatableBlock) {

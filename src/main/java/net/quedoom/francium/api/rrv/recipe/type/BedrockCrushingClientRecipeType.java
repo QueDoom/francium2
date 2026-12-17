@@ -11,6 +11,8 @@ import net.quedoom.quet.api.rrv.ReliableClientRecipeTypeHelper;
 import java.util.List;
 
 public class BedrockCrushingClientRecipeType extends ReliableClientRecipeTypeHelper {
+    public static final BedrockCrushingClientRecipeType INSTANCE = new BedrockCrushingClientRecipeType();
+
     public BedrockCrushingClientRecipeType() {
         super(
                 BedrockCrushingRecipe.Type.ID,
