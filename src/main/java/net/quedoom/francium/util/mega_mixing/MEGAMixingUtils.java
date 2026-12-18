@@ -9,6 +9,7 @@ import net.quedoom.francium.init.ModTags;
 public class MEGAMixingUtils {
     private static final int LEG_HEIGHT = 1;
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     public static boolean isFormed(Level level, BlockPos center) {
         BlockPos origin = center.below();
         // SUSTENANCE
@@ -20,8 +21,6 @@ public class MEGAMixingUtils {
                 }
             }
         }
-
-        Francium.LOGGER.info("GOO");
 
         // MIXER
         for (int x = -2; x <= 2; x++) {
@@ -42,10 +41,10 @@ public class MEGAMixingUtils {
             }
         }
 
-        Francium.LOGGER.info("The shape is good!");
         return true;
     }
 
+    @SuppressWarnings("BooleanMethodIsAlwaysInverted")
     private static boolean isPlank(Level level, BlockPos pos) {
         return level.getBlockState(pos).is(BlockTags.PLANKS);
     }
