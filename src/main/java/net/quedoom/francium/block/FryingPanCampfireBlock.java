@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.particles.SimpleParticleType;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
@@ -26,20 +27,30 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.quedoom.francium.entity.FlippingItemEntity;
 import net.quedoom.francium.init.ModBlocks;
+import net.quedoom.francium.init.ModEntityTypes;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.util.SetBlocker;
 import org.jspecify.annotations.Nullable;
 
 public class FryingPanCampfireBlock extends CampfireLikeBlock {
     public static final MapCodec<CampfireLikeBlock> CODEC = RecordCodecBuilder.mapCodec ((i) -> i.group(Codec.BOOL.fieldOf("spawn_particles").forGetter(b -> b.spawnParticles), Codec.intRange(0, 1000).fieldOf("fire_damage").forGetter((b) -> b.fireDamage), propertiesCodec()).apply(i, FryingPanCampfireBlock::new));
+    public static final BooleanProperty HAS_ITEM = BooleanProperty.create("has_item");
 
     public FryingPanCampfireBlock(final boolean spawnParticles, final int fireDamage, Properties properties) {
         super(false, spawnParticles, fireDamage, properties);
-        this.registerDefaultState(this.getStateDefinition().any().setValue(LIT, false).setValue(FACING, Direction.NORTH));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(LIT, false).setValue(FACING, Direction.NORTH).setValue(HAS_ITEM, false));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(HAS_ITEM);
     }
 
     @Override
@@ -58,7 +69,49 @@ public class FryingPanCampfireBlock extends CampfireLikeBlock {
     }
 
     @Override
+    protected InteractionResult useItemOn(ItemStack itemStack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        InteractionResult result = super.useItemOn(itemStack, state, level, pos, player, hand, hitResult);
+        if (result != InteractionResult.PASS || itemStack.isEmpty()) {
+            return result;
+        }
+
+        if (state.getValue(HAS_ITEM)) {
+            return InteractionResult.PASS;
+        }
+        if (level instanceof ServerLevel serverLevel) {
+            FlippingItemEntity flipper = new FlippingItemEntity(ModEntityTypes.FLIPPING_ITEM, level);
+            flipper.setPos(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5);
+            flipper.setOwner(pos);
+            flipper.setItem(itemStack.copyWithCount(1));
+            serverLevel.addFreshEntity(flipper);
+            level.setBlock(pos, state.setValue(HAS_ITEM, true), 3);
+            itemStack.consume(1, player);
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (level instanceof ServerLevel serverLevel) {
+            FlippingItemEntity flipper = findFlipper(serverLevel, pos);
+            if (flipper != null) {
+                flipper.giveBack(player);
+                return InteractionResult.SUCCESS;
+            }
+        }
+        return level.isClientSide() ? InteractionResult.SUCCESS : InteractionResult.PASS;
+    }
+
+    public static @Nullable FlippingItemEntity findFlipper(ServerLevel level, BlockPos pos) {
+        AABB column = new AABB(pos.getX(), pos.getY(), pos.getZ(), pos.getX() + 1, level.getMaxY() + 1, pos.getZ() + 1);
+        for (FlippingItemEntity flippingItem : level.getEntitiesOfClass(FlippingItemEntity.class, column)) {
+            if (flippingItem.getOwner().equals(pos)) return flippingItem;
+        }
+        return null;
+    }
+
+    @Override
     public void place(Level level, BlockPos pos, BlockState state) {
-        level.setBlockAndUpdate(pos, ModBlocks.FRYING_PAN_CAMPFIRE.defaultBlockState().setValue(LIT, state.getValue(LIT)).setValue(FACING, state.getValue(FACING)));
+        level.setBlockAndUpdate(pos, ModBlocks.FRYING_PAN_CAMPFIRE.defaultBlockState().setValue(LIT, state.getValue(LIT)).setValue(FACING, state.getValue(FACING)).setValue(WATERLOGGED, state.getValue(CampfireBlock.WATERLOGGED)).setValue(SIGNAL_FIRE, state.getValue(CampfireBlock.SIGNAL_FIRE)).setValue(HAS_ITEM, false));
     }
 }
