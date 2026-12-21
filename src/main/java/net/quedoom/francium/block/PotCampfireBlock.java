@@ -13,10 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
-import net.minecraft.world.level.block.BaseEntityBlock;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.HorizontalDirectionalBlock;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -42,7 +39,7 @@ public class PotCampfireBlock extends CampfireLikeBlock {
 
     @Override
     public void place(Level level, BlockPos pos, BlockState state) {
-        level.setBlockAndUpdate(pos, ModBlocks.POT_CAMPFIRE.defaultBlockState().setValue(LIT, state.getValue(LIT)).setValue(FACING, state.getValue(FACING)));
+        level.setBlockAndUpdate(pos, ModBlocks.POT_CAMPFIRE.defaultBlockState().setValue(LIT, state.getValue(LIT)).setValue(FACING, state.getValue(FACING)).setValue(WATERLOGGED, state.getValue(CampfireBlock.WATERLOGGED)).setValue(SIGNAL_FIRE, state.getValue(CampfireBlock.SIGNAL_FIRE)));
     }
 
     @Override
