@@ -55,10 +55,7 @@ public class ModTags {
         public static final TagKey<Block> THICK_CROPS = Q.create("thick_crops");
         public static final TagKey<Block> THICK_CROP_FOLIAGE = Q.create("thick_crop_foliage");
 
-        public static final TagKey<Block> OBSIDIAN_CHISEL_CAN_ALSO_BREAK = Q.create("obsidian_chisel_can_also_break");
-
-        public static final TagKey<Block> MEGA_MIXER_SUSTENANCE = Q.create("mega_mixer_sustenance");
-    }
+        public static final TagKey<Block> OBSIDIAN_CHISEL_CAN_ALSO_BREAK = Q.create("obsidian_chisel_can_also_break");}
     public static class Items {
         private static final QueTTag.QTItemTags Q = BUILDER.item();
 
@@ -97,6 +94,8 @@ public class ModTags {
         public static final TagKey<Item> FORBIDDEN_ITEMS = Q.create("foridden_items");
 
         public static final TagKey<Item> MEGA_GLUE_ADDITIVES = Q.create("mega_glue_additives");
+
+        public static final TagKey<Item> RENDERS_UPRIGHT_IN_FRYING_PAN = Q.create("renders_upright_in_frying_pan");
 
         // rrv
         public static final TagKey<Item> ECHO_ITEMS = Q.create("glue_mixer_rrv_echo_items");

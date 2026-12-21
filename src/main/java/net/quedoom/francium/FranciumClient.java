@@ -12,6 +12,7 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
 import net.minecraft.tags.TagKey;
@@ -26,8 +27,11 @@ import net.quedoom.francium.block.menu.BundleTableScreen;
 import net.quedoom.francium.block.menu.DeepMergerScreen;
 import net.quedoom.francium.block.menu.WoodenMergerScreen;
 import net.quedoom.francium.datagen.recipe.FranciumSyncedRecipes;
+import net.quedoom.francium.entity.render.FlippingItemEntityRenderer;
 import net.quedoom.francium.init.*;
+import net.quedoom.francium.item.render.AnimatedItemModel;
 import net.quedoom.francium.item.render.MEGABottleRenderer;
+import net.quedoom.francium.item.render.SpinningItemRenderer;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -55,7 +59,17 @@ public class FranciumClient implements ClientModInitializer {
                 MEGABottleRenderer.Unbaked.MAP_CODEC
         );
 
+        SpecialModelRenderers.ID_MAPPER.put(
+                Francium.of("spinning_item"),
+                SpinningItemRenderer.Unbaked.MAP_CODEC
+        );
+        ItemModels.ID_MAPPER.put(
+                Francium.of("animated"),
+                AnimatedItemModel.Unbaked.MAP_CODEC
+        );
+
         EntityRenderers.register(ModEntityTypes.STEEL_IN_A_BOTTLE, ThrownItemRenderer::new);
+        EntityRenderers.register(ModEntityTypes.FLIPPING_ITEM, FlippingItemEntityRenderer::new);
 
         MenuScreens.register(ModMenuTypes.WOODEN_MERGER, WoodenMergerScreen::new);
         MenuScreens.register(ModMenuTypes.DEEP_MERGER, DeepMergerScreen::new);

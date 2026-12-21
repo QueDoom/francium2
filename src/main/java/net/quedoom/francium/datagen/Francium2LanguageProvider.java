@@ -83,6 +83,10 @@ public class Francium2LanguageProvider extends QueTLanguageProvider {
         translationBuilder.add(ModBlocks.PILE_OF_LEAVES, "Leaf");
 
         translationBuilder.add(ModBlocks.GLUE_MIXER, "Glue Mixer");
+        translationBuilder.add(ModItems.MEGA_MIXER_ITEM, "Mega Mixer (Multiblock)");
+        qtTranslationBuilder.auto(ModBlocks.MEGA_MIXER_ADDITIVES);
+        qtTranslationBuilder.auto(ModBlocks.MEGA_MIXER_CENTER);
+        qtTranslationBuilder.auto(ModBlocks.MEGA_MIXER_GHOST);
 
         qtTranslationBuilder.auto(ModBlocks.WOODEN_MERGER);
         qtTranslationBuilder.auto(ModBlocks.DRIPSTONE_SPIKES);

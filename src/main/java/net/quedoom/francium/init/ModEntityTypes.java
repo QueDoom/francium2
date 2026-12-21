@@ -8,6 +8,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.quedoom.francium.Francium;
+import net.quedoom.francium.entity.FlippingItemEntity;
 import net.quedoom.francium.entity.ThrownSteelInABottle;
 
 public class ModEntityTypes {
@@ -18,6 +19,14 @@ public class ModEntityTypes {
                     .sized(0.25F, 0.25F)
                     .clientTrackingRange(4)
                     .updateInterval(10));
+
+    public static final EntityType<FlippingItemEntity> FLIPPING_ITEM = register("flipping_item",
+            EntityType.Builder.of(FlippingItemEntity::new, MobCategory.MISC)
+                    .noLootTable()
+                    .sized(0.4f, 0.5f)
+                    .fireImmune()
+                    .clientTrackingRange(4)
+                    .updateInterval(2));
 
 
     private static <T extends Entity> EntityType<T> register(String name, EntityType.Builder<T> builder) {

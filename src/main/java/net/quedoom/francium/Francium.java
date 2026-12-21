@@ -47,6 +47,7 @@ public class Francium implements ModInitializer {
 	public void onInitialize() {
 		LoadedMods.set();
 		FranciumConfigManager.init();
+		ModRegistries.init();
 
 		if (!LoadedMods.MODMENU_BADGES) LOGGER.warn("You should get Modmenu Badges lib :), I'd quite like it!");
 

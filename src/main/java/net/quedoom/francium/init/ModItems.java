@@ -97,6 +97,8 @@ public class ModItems {
     public static Item GLUE_MIX = Q.register("glue_mix");
     public static Item NETHER_GLUE = Q.register("nether_glue");
 
+    public static Item MEGA_MIXER_ITEM = Q.register("mega_mixer_item", MEGAMixerItem::new, false);
+
     public static Item STRENGTHENED_SHAFT = Q.register(Q.create("strengthened_shaft"));
 
     public static Item OBSIDIAN_CHISEL = Q.register(Q.create("obsidian_chisel"), p -> new ChiselItem(false, p), new Item.Properties().tool(ModToolMaterials.STEEL, ModTags.Blocks.CHISEL_MINES_EFFICIENTLY, -1, -0.5f, 0));
