@@ -41,6 +41,11 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 
         conventional();
 
+        valueLookupBuilder(ModTags.Items.RENDERS_UPRIGHT_IN_FRYING_PAN)
+                .add(
+                        ModItems.FRYING_PAN,
+                        ModItems.POT
+                );
         valueLookupBuilder(ModTags.Items.MEGA_GLUE_ADDITIVES)
                 .add(
                         Items.ECHO_SHARD,
