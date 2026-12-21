@@ -31,7 +31,7 @@ public abstract class MEGAMixerItemsMixin extends Entity {
         ItemStack stack = self.getItem();
 
         if (!stack.is(ModTags.Items.MEGA_GLUE_ADDITIVES)) return;
-        if (!level.getBlockState(pos.below()).is(ModTags.Blocks.MEGA_MIXER_SUSTENANCE)) return;
+        if (!MEGAMixingUtils.isSustenance(level, level.getBlockState(pos.below()))) return;
         if (!MEGAMixingUtils.isFormed(level, pos)) return;
 
         if (level.getBlockState(pos).is(BlockTags.AIR)) {

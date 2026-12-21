@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.quedoom.francium.datagen.*;
 import net.quedoom.francium.init.ModConfiguredFeatures;
 import net.quedoom.francium.init.ModPlacedFeatures;
+import net.quedoom.francium.init.ModRegistries;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.quet.datagen.QTRegistryBuilder;
 import net.quedoom.quet.datagen.QueTDataGeneratorEntrypoint;
@@ -26,11 +27,13 @@ public class FranciumDataGenerator extends QueTDataGeneratorEntrypoint {
 		pack.addProvider(Models::new);
 		pack.addProvider(RecipeGen::new);
 		pack.addProvider(FranciumRegistryDataProvider::new);
+		pack.addProvider(GooProvider::new);
 	}
 
 	@Override
 	protected void buildRegistry(QTRegistryBuilder qtRegistryBuilder) {
 		qtRegistryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
 		qtRegistryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
+		qtRegistryBuilder.add(ModRegistries.MEGA_GOO, ModGoos::bootstrap);
 	}
 }
