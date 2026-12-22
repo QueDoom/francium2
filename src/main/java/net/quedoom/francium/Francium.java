@@ -9,7 +9,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.api.LoadedMods;
 import net.quedoom.francium.api.prickle.FranciumConfigManager;
-import net.quedoom.francium.datagen.ItemTagGen;
 import net.quedoom.francium.init.*;
 import net.quedoom.francium.util.Packs;
 import net.quedoom.quet.datagen.lang.QTTranslationBuilder;
@@ -54,6 +53,7 @@ public class Francium implements ModInitializer {
 		QTTranslationBuilder.SHOULD_AUTO_TRANSLATE_BY_DEFAULT = true;
 		ModAdvancementTriggers.init();
 
+		ModComponents.register();
 		ModItems.registerItem();
 		ModCreativeModeTabs.registerTabs();
 

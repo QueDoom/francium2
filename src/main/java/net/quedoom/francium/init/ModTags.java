@@ -97,6 +97,10 @@ public class ModTags {
 
         public static final TagKey<Item> RENDERS_UPRIGHT_IN_FRYING_PAN = Q.create("renders_upright_in_frying_pan");
 
+        public static final TagKey<Item> ADDITIVE_ECHO = Q.create("additive/echo");
+        public static final TagKey<Item> ADDITIVE_VEGO = Q.create("additive/vego");
+        public static final TagKey<Item> ADDITIVE_NETHER = Q.create("additive/nether");
+
         // rrv
         public static final TagKey<Item> ECHO_ITEMS = Q.create("glue_mixer_rrv_echo_items");
         public static final TagKey<Item> LEAF_ITEMS = Q.create("glue_mixer_rrv_leaf_items");

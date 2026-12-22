@@ -6,6 +6,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.quedoom.francium.block.entity.MEGAMixerAdditivesBlockEntity;
 import net.quedoom.francium.init.ModBlocks;
@@ -22,27 +23,42 @@ public abstract class MEGAMixerItemsMixin extends Entity {
         super(type, level);
     }
 
-    @Inject(method = "tick",
-    at = @At("HEAD"))
+    @Inject(method = "tick", at = @At("HEAD"))
     private void francium_2$megaMixing(CallbackInfo ci) {
         ItemEntity self = (ItemEntity) (Object) this;
         Level level = self.level();
-        BlockPos pos = self.blockPosition();
-        ItemStack stack = self.getItem();
+        if (level.isClientSide()) return;
 
-        if (!stack.is(ModTags.Items.MEGA_GLUE_ADDITIVES)) return;
+        ItemStack stack = self.getItem();
+        boolean stick = stack.is(Items.STICK);
+        if (!stick && !stack.is(ModTags.Items.MEGA_GLUE_ADDITIVES)) return;
+
+        BlockPos pos = self.blockPosition();
+
+        if (stick) {
+            for (int x = -1; x <= 1; x++) {
+                for (int z = -1; z <= 1; z++) {
+                    BlockPos center = pos.offset(x, -2, z);
+                    if (!MEGAMixingUtils.isFormed(level, center)) continue;
+
+                    if (MEGAMixingUtils.startMixing(level, center)) {
+                        stack.shrink(1);
+                        if (stack.isEmpty()) this.discard();
+                    }
+                    return;
+                }
+            }
+            return;
+        }
+
         if (!MEGAMixingUtils.isSustenance(level, level.getBlockState(pos.below()))) return;
         if (!MEGAMixingUtils.isFormed(level, pos)) return;
 
         if (level.getBlockState(pos).is(BlockTags.AIR)) {
             level.setBlockAndUpdate(pos, ModBlocks.MEGA_MIXER_ADDITIVES.defaultBlockState());
-            if (level.getBlockEntity(pos) instanceof MEGAMixerAdditivesBlockEntity MEGAMixer) {
-                MEGAMixer.add(self.getItem());
-            }
-        } else {
-            if (level.getBlockEntity(pos) instanceof MEGAMixerAdditivesBlockEntity MEGAMixer) {
-                MEGAMixer.add(self.getItem());
-            }
+        }
+        if (level.getBlockEntity(pos) instanceof MEGAMixerAdditivesBlockEntity mixer) {
+            mixer.add(stack);
         }
         this.discard();
     }

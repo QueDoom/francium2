@@ -98,6 +98,7 @@ public class ModItems {
     public static Item NETHER_GLUE = Q.register("nether_glue");
 
     public static Item MEGA_MIXER_ITEM = Q.register("mega_mixer_item", MEGAMixerItem::new, false);
+    public static Item MEGA_BOTTLE = Q.register("mega_bottle", MEGABottleItem::new);
 
     public static Item STRENGTHENED_SHAFT = Q.register(Q.create("strengthened_shaft"));
 

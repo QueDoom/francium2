@@ -11,10 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.Francium;
-import net.quedoom.francium.init.FranciumConventionalTags;
-import net.quedoom.francium.init.ModBlocks;
-import net.quedoom.francium.init.ModItems;
-import net.quedoom.francium.init.ModTags;
+import net.quedoom.francium.init.*;
 import net.quedoom.francium.util.TagSet;
 import net.quedoom.francium.util.TagSets;
 import net.quedoom.quet.init.ModRegistrator;
@@ -41,6 +38,19 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 
         conventional();
 
+        valueLookupBuilder(ModTags.Items.ADDITIVE_ECHO)
+                .addOptionalTag(
+                        ModTags.Items.SMALL_ECHO
+                );
+        valueLookupBuilder(ModTags.Items.ADDITIVE_VEGO)
+                .addOptionalTag(
+                        ModTags.Items.SMALL_VEGETATION
+                );
+        valueLookupBuilder(ModTags.Items.ADDITIVE_NETHER)
+                .add(
+                        Items.MAGMA_CREAM,
+                        ModItems.FIRE_ESSENCE
+                );
         valueLookupBuilder(ModTags.Items.RENDERS_UPRIGHT_IN_FRYING_PAN)
                 .add(
                         ModItems.FRYING_PAN,

@@ -17,7 +17,6 @@
     "MEGAMixerItemsMixin",
     "OpenFurnacesNeedsTokenMixin",
     "OpenSmithingTableNeedsTokenMixin",
-    "PlaceBlockMixin",
     "PlayerDestroyBlockMixin",
     "RegisterBlockMixin",
     "RegisterItemMixin",

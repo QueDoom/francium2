@@ -8,7 +8,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.quedoom.francium.Francium;
+import net.quedoom.francium.block.entity.MEGAMixerAdditivesBlockEntity;
 import net.quedoom.francium.datagen.ModGoos;
+import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModRegistries;
 import net.quedoom.francium.init.ModTags;
 
@@ -104,4 +106,28 @@ public class MEGAMixingUtils {
         return result;
     }
 
+    public static boolean startMixing(Level level, BlockPos center) {
+        if (level.isClientSide()) return false;
+        if (level.getBlockState(center).is(ModBlocks.MEGA_MIXER_CENTER)) return false;
+
+        MEGASustenance sustenance = sustenanceFromWorld(level, center);
+        if (!sustenance.hasGoo()) return false;
+
+        if (level.getBlockState(center).isAir()) {
+            level.setBlockAndUpdate(center, ModBlocks.MEGA_MIXER_ADDITIVES.defaultBlockState());
+        }
+        if (!(level.getBlockEntity(center) instanceof MEGAMixerAdditivesBlockEntity additives)) return false;
+
+        BlockPos corner = center.below().north().west();
+        BlockState ghost = ModBlocks.MEGA_MIXER_GHOST.defaultBlockState();
+        for (int x = 0; x < 3; x++)
+            for (int y = 0; y < 3; y++)
+                for (int z = 0; z < 3; z++) {
+                    if (x == 1 && y == 1 && z == 1) continue;
+                    level.setBlock(corner.south(z).above(y).east(x), ghost, Block.UPDATE_CLIENTS);
+                }
+
+        additives.turnToCenter(sustenance);
+        return true;
+    }
 }

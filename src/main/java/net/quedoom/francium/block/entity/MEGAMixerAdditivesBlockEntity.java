@@ -6,6 +6,7 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.Containers;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -47,6 +48,17 @@ public class MEGAMixerAdditivesBlockEntity extends BlockEntity {
         }
         setChanged();
         if (level != null) level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+    }
+
+    public void checkBowl() {
+        if (level == null || level.isClientSide()) return;
+        if (MEGAMixingUtils.isFormed(level, worldPosition)) return;
+
+        for (ItemStack stack : CONTAINS) {
+            Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), stack.copy());
+        }
+        CONTAINS.clear();
+        level.removeBlock(worldPosition, false);
     }
 
     public void turnToCenter(MEGASustenance sustenance) {

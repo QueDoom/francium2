@@ -1,16 +1,17 @@
 {
 	"format_version": "1.21.11",
-	"credit": "Made with Blockbench",
+	"credit": "Made with Blockbench by QueDoom",
 	"textures": {
-		"glass": "francium_2:mega_bottle",
 		"particle": "francium_2:item/mega_bottle",
+		"glass": "francium_2:item/mega_bottle",
 		"cork": "francium_2:item/mega_bottle_cork"
 	},
 	"elements": [
 		{
 			"name": "cube_0_2",
-			"from": [0, 13, 3],
-			"to": [3, 16, 16],
+			"from": [-0.05475, 13.02385, 2.94243],
+			"to": [2.97525, 16.05385, 16.07243],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.05475, -0.10615, -0.08757]},
 			"faces": {
 				"south": {"uv": [0, 0, 3, 3], "texture": "#glass"},
 				"west": {"uv": [3, 0, 16, 3], "texture": "#glass"},
@@ -19,8 +20,9 @@
 		},
 		{
 			"name": "cube_0_1",
-			"from": [0, 0, 0],
-			"to": [3, 13, 16],
+			"from": [-0.05475, -0.10615, -0.08757],
+			"to": [2.97525, 13.02385, 16.07243],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.05475, -0.10615, -0.08757]},
 			"faces": {
 				"north": {"uv": [13, 3, 16, 16], "texture": "#glass"},
 				"south": {"uv": [0, 3, 3, 16], "texture": "#glass"},
@@ -30,8 +32,9 @@
 		},
 		{
 			"name": "cube_0_0",
-			"from": [3, 0, 0],
-			"to": [16, 16, 16],
+			"from": [2.97525, -0.10615, -0.08757],
+			"to": [16.10525, 16.05385, 16.07243],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.05475, -0.10615, -0.08757]},
 			"faces": {
 				"north": {"uv": [0, 0, 13, 16], "texture": "#glass"},
 				"east": {"uv": [0, 0, 16, 16], "texture": "#glass"},
@@ -84,7 +87,7 @@
 			"scale": [0.625, 0.625, 0.625]
 		},
 		"on_shelf": {
-			"rotation": [0, 180, 0],
+			"rotation": [0, -180, 0],
 			"scale": [1.21, 1.21, 1.21]
 		}
 	},

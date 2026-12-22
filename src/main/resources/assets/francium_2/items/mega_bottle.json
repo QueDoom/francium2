@@ -1,17 +1,25 @@
 {
   "model": {
-    "type": "minecraft:composite",
-    "models": [
-      {
-        "type": "minecraft:model",
-        "model": "francium_2:item/mega_bottle"
-      },
-      {
-        "type": "minecraft:special",
-        "base": "francium_2:item/mega_bottle",
-        "model": { "type": "francium_2:mega_bottle" }
-      }
-    ]
-  },
-  "oversized_in_gui": true
+    "type": "minecraft:condition",
+    "property": "minecraft:has_component",
+    "component": "francium_2:mega_goos",
+    "on_true": {
+      "type": "minecraft:composite",
+      "models": [
+        {
+          "type": "minecraft:model",
+          "model": "francium_2:item/mega_bottle"
+        },
+        {
+          "type": "minecraft:special",
+          "base": "francium_2:item/mega_bottle",
+          "model": { "type": "francium_2:mega_bottle" }
+        }
+      ]
+    },
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "francium_2:item/mega_bottle"
+    }
+  }
 }

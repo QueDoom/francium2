@@ -15,6 +15,7 @@ import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.item.ItemModels;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;
+import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -32,6 +33,7 @@ import net.quedoom.francium.init.*;
 import net.quedoom.francium.item.render.AnimatedItemModel;
 import net.quedoom.francium.item.render.MEGABottleRenderer;
 import net.quedoom.francium.item.render.SpinningItemRenderer;
+import net.quedoom.francium.util.mega_mixing.render.MEGABottleSpecialRenderer;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -55,9 +57,8 @@ public class FranciumClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.MEGA_MIXER_CENTER, MEGAMixerCenterBlockEntityRenderer::new);
 
         SpecialModelRenderers.ID_MAPPER.put(
-                Francium.of("mega_bottle"),
-                MEGABottleRenderer.Unbaked.MAP_CODEC
-        );
+                Identifier.fromNamespaceAndPath(Francium.MOD_ID, "mega_bottle"),
+                MEGABottleSpecialRenderer.Unbaked.MAP_CODEC);
 
         SpecialModelRenderers.ID_MAPPER.put(
                 Francium.of("spinning_item"),
