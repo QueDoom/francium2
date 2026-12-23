@@ -27,7 +27,6 @@ public class FranciumDataGenerator extends QueTDataGeneratorEntrypoint {
 		pack.addProvider(Models::new);
 		pack.addProvider(RecipeGen::new);
 		pack.addProvider(FranciumRegistryDataProvider::new);
-		pack.addProvider(GooProvider::new);
 	}
 
 	@Override
@@ -35,5 +34,6 @@ public class FranciumDataGenerator extends QueTDataGeneratorEntrypoint {
 		qtRegistryBuilder.add(Registries.CONFIGURED_FEATURE, ModConfiguredFeatures::bootstrap);
 		qtRegistryBuilder.add(Registries.PLACED_FEATURE, ModPlacedFeatures::bootstrap);
 		qtRegistryBuilder.add(ModRegistries.MEGA_GOO, ModGoos::bootstrap);
+		qtRegistryBuilder.add(ModRegistries.MEGA_ADDITION, ModAdditives::bootstrap);
 	}
 }

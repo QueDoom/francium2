@@ -19,6 +19,7 @@ import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModComponents;
 import net.quedoom.francium.init.ModRegistries;
+import net.quedoom.francium.util.mega_mixing.MEGAAddition;
 import net.quedoom.francium.util.mega_mixing.MEGAGoo;
 import net.quedoom.francium.util.mega_mixing.MEGASustenance;
 import org.jspecify.annotations.Nullable;
@@ -43,7 +44,7 @@ public class MEGAMixerCenterBlockEntity extends MEGAMixerAdditivesBlockEntity {
         super(ModBlockEntities.MEGA_MIXER_CENTER, worldPosition, blockState);
     }
 
-    public void fromAdditive(List<ItemStack> contains, MEGASustenance incoming) {
+    public void fromAdditive(List<MEGAAddition> contains, MEGASustenance incoming) {
         int count = incoming.gooCount();
         if (count == 0 || count <= sustenance().gooCount()) return;
         CONTAINS.clear();
@@ -105,9 +106,6 @@ public class MEGAMixerCenterBlockEntity extends MEGAMixerAdditivesBlockEntity {
     public float mixProgress(float partialTick) {
         return Mth.clamp(mixTicks(partialTick) / mixDurationTicks, 0f, 1f);
     }
-
-    public void setMixDurationTicks(int ticks) { this.mixDurationTicks = Math.max(1, ticks); }
-    public void setShrinkDelayTicks(int ticks) { this.shrinkDelayTicks = Math.max(0, ticks); }
 
     public MEGASustenance sustenance() {
         if (sustenance != null) return sustenance;
@@ -182,7 +180,7 @@ public class MEGAMixerCenterBlockEntity extends MEGAMixerAdditivesBlockEntity {
     public void fillBottle(ItemStack bottle) {
         if (level == null) return;
         bottle.set(ModComponents.MEGA_GOOS, List.copyOf(gooIds));
-        bottle.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(CONTAINS));
+        bottle.set(ModComponents.MEGA_ADDITIONS, List.copyOf(CONTAINS));
 
         CONTAINS.clear();
         removeGhosts();

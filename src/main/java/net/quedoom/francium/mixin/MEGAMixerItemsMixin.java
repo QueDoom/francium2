@@ -9,6 +9,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.quedoom.francium.block.entity.MEGAMixerAdditivesBlockEntity;
+import net.quedoom.francium.datagen.ModAdditives;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModTags;
 import net.quedoom.francium.util.mega_mixing.MEGAMixingUtils;
@@ -31,7 +32,7 @@ public abstract class MEGAMixerItemsMixin extends Entity {
 
         ItemStack stack = self.getItem();
         boolean stick = stack.is(Items.STICK);
-        if (!stick && !stack.is(ModTags.Items.MEGA_GLUE_ADDITIVES)) return;
+        if (!stick && ModAdditives.getRegistry(level).stream().noneMatch(addition -> addition.matches(stack.getItem()))) return;
 
         BlockPos pos = self.blockPosition();
 

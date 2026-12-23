@@ -3,6 +3,8 @@ package net.quedoom.francium.util.mega_mixing;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
@@ -17,6 +19,12 @@ public class MEGAGoo {
             MEGASustenanceType.CODEC.fieldOf("type").forGetter(MEGAGoo::type),
             BuiltInRegistries.BLOCK.byNameCodec().fieldOf("block").forGetter(MEGAGoo::block)
     ).apply(i, MEGAGoo::new));
+
+    public static final StreamCodec<RegistryFriendlyByteBuf, MEGAGoo> STREAM_CODEC = StreamCodec.composite(
+            Identifier.STREAM_CODEC,
+            MEGAGoo::texture,
+            MEGASustenanceType
+    );
 
     private final Optional<Identifier> texture;
     private final MEGASustenanceType type;

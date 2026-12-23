@@ -11,6 +11,7 @@ import net.quedoom.francium.api.LoadedMods;
 import net.quedoom.francium.api.prickle.FranciumConfigManager;
 import net.quedoom.francium.init.*;
 import net.quedoom.francium.util.Packs;
+import net.quedoom.francium.util.mega_mixing.render.AdditionModels;
 import net.quedoom.quet.datagen.lang.QTTranslationBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -72,6 +73,7 @@ public class Francium implements ModInitializer {
 		ModStats.registerStats();
 		ModLootTables.registerLootTables();
 		ModParticles.server();
+		AdditionModels.register();
 
 		FlammableBlockRegistry.getDefaultInstance().add(Blocks.CACTUS, 5, 5);
 

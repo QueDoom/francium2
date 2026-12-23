@@ -4,6 +4,9 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
@@ -20,36 +23,48 @@ public class MEGAAddition {
     public static final Codec<MEGAAddition> CODEC = RecordCodecBuilder.create(i -> i.group(
             Identifier.CODEC.fieldOf("model").forGetter(a -> a.model.orElseThrow()),
             MEGAAdditiveType.CODEC.listOf().fieldOf("types").forGetter(MEGAAddition::types),
-            BuiltInRegistries.ITEM.byNameCodec().optionalFieldOf("item").forGetter(a -> Optional.ofNullable(a.item)),
+            BuiltInRegistries.ITEM.byNameCodec().fieldOf("item").forGetter(MEGAAddition::item),
             TagKey.codec(Registries.ITEM).optionalFieldOf("tag").forGetter(a -> Optional.ofNullable(a.tag))
     ).apply(i, (model, types, item, tag) ->
-            new MEGAAddition(Optional.of(withFolder(model)), types, item.orElse(null), tag.orElse(null))));
+            new MEGAAddition(Optional.of(withFolder(model)), types, item, tag.orElse(null))));
 
-    public static final MEGAAddition EMPTY = new MEGAAddition(Optional.empty(), List.of(), Items.AIR, null);
+    public static final StreamCodec<RegistryFriendlyByteBuf, MEGAAddition> STREAM_CODEC = StreamCodec.composite(
+            ByteBufCodecs.optional(Identifier.STREAM_CODEC), a -> a.model,
+            MEGAAdditiveType.STREAM_CODEC.apply(ByteBufCodecs.list()), MEGAAddition::types,
+            ByteBufCodecs.registry(Registries.ITEM), MEGAAddition::item,
+            ByteBufCodecs.optional(TagKey.streamCodec(Registries.ITEM)), a -> Optional.ofNullable(a.tag),
+            MEGAAddition::new   
+    );
+
+    public static final MEGAAddition EMPTY = new MEGAAddition(Optional.empty(), List.of(), Items.AIR, Optional.empty());
 
     private final Optional<Identifier> model;
     private final List<MEGAAdditiveType> types;
-    private final @Nullable Item item;
+    private final Item item;
     private final @Nullable TagKey<Item> tag;
 
     private MEGAAddition(Optional<Identifier> model, List<MEGAAdditiveType> types,
-                         @Nullable Item item, @Nullable TagKey<Item> tag) {
+                         Item item, @Nullable TagKey<Item> tag) {
         this.model = model;
         this.types = types;
         this.item = item;
         this.tag = tag;
     }
 
+    public MEGAAddition(Optional<Identifier> identifier, List<MEGAAdditiveType> megaAdditiveTypes, Item item, Optional<TagKey<Item>> itemTagKey) {
+        this(identifier, megaAdditiveTypes, item, itemTagKey.orElse(null));
+    }
+
     public MEGAAddition(Identifier model, List<MEGAAdditiveType> types, ItemLike item) {
-        this(Optional.of(withFolder(model)), types, item.asItem(), null);
+        this(Optional.of(withFolder(model)), types, item.asItem(), Optional.empty());
     }
 
     public MEGAAddition(Identifier model, ItemLike item, MEGAAdditiveType... types) {
         this(model, Arrays.asList(types), item);
     }
 
-    public MEGAAddition(Identifier model, TagKey<Item> tag, MEGAAdditiveType... types) {
-        this(Optional.of(withFolder(model)), Arrays.asList(types), null, tag);
+    public MEGAAddition(Identifier model, ItemLike item, TagKey<Item> tag, MEGAAdditiveType... types) {
+        this(Optional.of(withFolder(model)), Arrays.asList(types), item.asItem(), tag);
     }
 
     private static Identifier withFolder(Identifier model) {
@@ -57,14 +72,23 @@ public class MEGAAddition {
                 : Identifier.fromNamespaceAndPath(model.getNamespace(), "addition/" + model.getPath());
     }
 
-    public boolean matches(Item other) {
-        if (tag != null) {
-            return BuiltInRegistries.ITEM.wrapAsHolder(other).is(tag);
-        }
+    public MEGAAddition withItem(Item newItem) {
+        return new MEGAAddition(model, types, newItem, tag);
+    }
+
+    public boolean matchesItem(Item other) {
         return item == other;
     }
 
-    public @Nullable Item item() {
+    public boolean matchesTag(Item other) {
+        return tag != null && BuiltInRegistries.ITEM.wrapAsHolder(other).is(tag);
+    }
+
+    public boolean matches(Item other) {
+        return matchesItem(other) || matchesTag(other);
+    }
+
+    public Item item() {
         return item;
     }
     public @Nullable TagKey<Item> tag() {

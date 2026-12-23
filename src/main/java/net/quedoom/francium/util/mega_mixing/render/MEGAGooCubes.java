@@ -3,6 +3,7 @@ package net.quedoom.francium.util.mega_mixing.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.TextureAtlas;
@@ -15,7 +16,7 @@ import net.quedoom.francium.util.mega_mixing.MEGASustenance;
 
 public final class MEGAGooCubes {
     public static void submit(MEGASustenance sustenance, float progress, PoseStack poseStack,
-                       SubmitNodeCollector collector, int lightCoords, int overlayCoords) {
+                              OrderedSubmitNodeCollector collector, int lightCoords, int overlayCoords) {
         float lerp = Mth.lerp(progress, 1f, 1f / 3f);
         float origin = 0.5f - 1.5f * lerp;
         TextureAtlas atlas = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.BLOCKS);
