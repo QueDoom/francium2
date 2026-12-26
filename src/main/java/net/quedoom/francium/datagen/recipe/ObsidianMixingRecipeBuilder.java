@@ -9,9 +9,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
-import net.minecraft.world.level.ItemLike;
+import net.quedoom.francium.recipe.HeatedMixerRecipe;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
-import net.quedoom.francium.recipe.WoodenMergingRecipe;
 import org.jspecify.annotations.Nullable;
 
 public class ObsidianMixingRecipeBuilder implements RecipeBuilder {

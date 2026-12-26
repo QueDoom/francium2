@@ -22,6 +22,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.recipe.BedrockMixerRecipe;
+import net.quedoom.francium.recipe.HeatedMixerRecipe;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
 import org.jspecify.annotations.Nullable;
 
@@ -105,18 +106,24 @@ public class MixerEntity extends BlockEntity implements Container {
     }
 
     protected static void bedrockMixing(Level level, BlockPos pos, final MixerEntity entity, BlockState below) {
-        Optional<RecipeHolder<BedrockMixerRecipe>> recipe = entity.getAvailableSlots() == 0
+        Optional<? extends RecipeHolder<? extends HeatedMixerRecipe>> recipe = entity.getAvailableSlots() == 0
                 ? BedrockMixerRecipe.find(level, entity)
                 : Optional.empty();
 
-        recipe.ifPresentOrElse(bedrockMixerRecipeRecipeHolder -> {
+        if (recipe.isEmpty()) {
+            recipe = entity.getAvailableSlots() == 0
+                    ? ObsidianMixerRecipe.find(level, entity)
+                    : Optional.empty();
+        }
+
+        recipe.ifPresentOrElse(heatedMixerRecipeRecipeHolder -> {
             entity.mixing = true;
-            entity.mixTime = Math.max(1, bedrockMixerRecipeRecipeHolder.value().time());
+            entity.mixTime = Math.max(1, heatedMixerRecipeRecipeHolder.value().time());
             if (below.is(ModBlocks.STOKED_FIRE)) {
                 entity.progress += 1;
-                if (entity.progress >= bedrockMixerRecipeRecipeHolder.value().time()) {
+                if (entity.progress >= heatedMixerRecipeRecipeHolder.value().time()) {
                     entity.clearContent();
-                    Containers.dropItemStack(level, pos.getCenter().x, pos.getCenter().y, pos.getCenter().z, bedrockMixerRecipeRecipeHolder.value().assemble());
+                    Containers.dropItemStack(level, pos.getCenter().x, pos.getCenter().y, pos.getCenter().z, heatedMixerRecipeRecipeHolder.value().assemble());
 
                     entity.progress = 0;
                     entity.mixing = false;

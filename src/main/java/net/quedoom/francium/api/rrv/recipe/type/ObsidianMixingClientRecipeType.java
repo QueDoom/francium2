@@ -1,9 +1,8 @@
 package net.quedoom.francium.api.rrv.recipe.type;
 
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
-import net.minecraft.world.item.ItemStack;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.init.ModBlocks;
+import net.quedoom.francium.recipe.HeatedMixerRecipe;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeTypeHelper;
 

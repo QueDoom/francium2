@@ -10,7 +10,6 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.crafting.Recipe;
 import net.quedoom.francium.recipe.BedrockMixerRecipe;
-import net.quedoom.francium.recipe.ObsidianMixerRecipe;
 import org.jspecify.annotations.Nullable;
 
 public class BedrockMixingRecipeBuilder implements RecipeBuilder {

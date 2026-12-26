@@ -3,7 +3,6 @@ package net.quedoom.francium.api.rrv.recipe;
 import cc.cassian.rrv.api.client.RecipeScreenContext;
 import cc.cassian.rrv.api.recipe.ReliableClientRecipeType;
 import cc.cassian.rrv.api.recipe.SlotPlacementDefinition;
-import cc.cassian.rrv.common.recipe.inventory.RecipeViewMenu;
 import cc.cassian.rrv.common.recipe.inventory.SlotContent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -12,9 +11,8 @@ import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.api.rrv.recipe.type.BedrockMixingClientRecipeType;
-import net.quedoom.francium.api.rrv.recipe.type.ObsidianMixingClientRecipeType;
+import net.quedoom.francium.recipe.HeatedMixerRecipe;
 import net.quedoom.francium.recipe.ObsidianMixerRecipe;
-import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransfer;
 import net.quedoom.quet.api.rrv.ReliableClientRecipeWithoutTransferOLD;
 
 import java.util.List;

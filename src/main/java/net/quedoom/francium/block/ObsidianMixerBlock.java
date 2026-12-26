@@ -10,7 +10,7 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.quedoom.francium.init.ModBlocks;
 
-public class ObsidianMixerBlock extends MixerBlock{
+public class ObsidianMixerBlock extends MixerBlock {
     public static final IntegerProperty HEAT = IntegerProperty.create("heat", 0, 12);
 
     public ObsidianMixerBlock(Properties properties) {
