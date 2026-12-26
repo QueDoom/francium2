@@ -11,8 +11,7 @@ import net.minecraft.world.level.Level;
 import net.quedoom.francium.block.entity.MEGAMixerAdditivesBlockEntity;
 import net.quedoom.francium.datagen.ModAdditives;
 import net.quedoom.francium.init.ModBlocks;
-import net.quedoom.francium.init.ModTags;
-import net.quedoom.francium.util.mega_mixing.MEGAMixingUtils;
+import net.quedoom.francium.util.mega_mixing.MEGAMixerMultiblock;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -40,9 +39,9 @@ public abstract class MEGAMixerItemsMixin extends Entity {
             for (int x = -1; x <= 1; x++) {
                 for (int z = -1; z <= 1; z++) {
                     BlockPos center = pos.offset(x, -2, z);
-                    if (!MEGAMixingUtils.isFormed(level, center)) continue;
+                    if (!MEGAMixerMultiblock.INSTANCE.isFormed(level, center)) continue;
 
-                    if (MEGAMixingUtils.startMixing(level, center)) {
+                    if (MEGAMixerMultiblock.INSTANCE.start(level, center)) {
                         stack.shrink(1);
                         if (stack.isEmpty()) this.discard();
                     }
@@ -52,8 +51,7 @@ public abstract class MEGAMixerItemsMixin extends Entity {
             return;
         }
 
-        if (!MEGAMixingUtils.isSustenance(level, level.getBlockState(pos.below()))) return;
-        if (!MEGAMixingUtils.isFormed(level, pos)) return;
+        if (!MEGAMixerMultiblock.INSTANCE.isFormed(level, pos)) return;
 
         if (level.getBlockState(pos).is(BlockTags.AIR)) {
             level.setBlockAndUpdate(pos, ModBlocks.MEGA_MIXER_ADDITIVES.defaultBlockState());

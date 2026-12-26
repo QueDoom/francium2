@@ -19,13 +19,12 @@ import net.quedoom.francium.datagen.ModAdditives;
 import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.util.mega_mixing.MEGAAddition;
-import net.quedoom.francium.util.mega_mixing.MEGAMixingUtils;
+import net.quedoom.francium.util.mega_mixing.MEGAMixerMultiblock;
 import net.quedoom.francium.util.mega_mixing.MEGASustenance;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Optional;
 
 public class MEGAMixerAdditivesBlockEntity extends BlockEntity {
     protected final List<MEGAAddition> CONTAINS = new ArrayList<>();
@@ -58,7 +57,7 @@ public class MEGAMixerAdditivesBlockEntity extends BlockEntity {
 
     public void checkBowl() {
         if (level == null || level.isClientSide()) return;
-        if (MEGAMixingUtils.isFormed(level, worldPosition)) return;
+        if (MEGAMixerMultiblock.INSTANCE.isFormed(level, worldPosition)) return;
 
         for (MEGAAddition addition : CONTAINS) {
             Containers.dropItemStack(level, worldPosition.getX(), worldPosition.getY(), worldPosition.getZ(), addition.item().getDefaultInstance());

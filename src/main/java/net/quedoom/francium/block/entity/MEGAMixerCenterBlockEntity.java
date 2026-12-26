@@ -162,7 +162,7 @@ public class MEGAMixerCenterBlockEntity extends MEGAMixerAdditivesBlockEntity {
         if (key != null) return key;
         for (Identifier id : registry.keySet()) {
             MEGAGoo getGoo = registry.getValue(id);
-            if (getGoo != null && getGoo.type() == ofGoo.type() && getGoo.texture().equals(ofGoo.texture())) return id;
+            if (getGoo != null && getGoo.texture().equals(ofGoo.texture())) return id;
         }
         return null;
     }
