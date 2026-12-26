@@ -56,12 +56,6 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
                         ModItems.FRYING_PAN,
                         ModItems.POT
                 );
-        valueLookupBuilder(ModTags.Items.MEGA_GLUE_ADDITIVES)
-                .add(
-                        Items.ECHO_SHARD,
-                        ModItems.LEAF,
-                        ModItems.FIRE_ESSENCE
-                );
         valueLookupBuilder(ModTags.Items.LEVER_BASE)
                 .addOptionalTag(ItemTags.STONE_TOOL_MATERIALS);
         valueLookupBuilder(ModTags.Items.LEVER_TOP)
@@ -157,7 +151,27 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
 
         valueLookupBuilder(ModTags.Items.BIG_VEGETATION)
                 .addOptionalTag(ItemTags.LEAVES);
-
+        valueLookupBuilder(ModTags.Items.MEAT)
+                .add(
+                        Items.RABBIT,
+                        Items.COOKED_RABBIT,
+                        Items.BEEF,
+                        Items.COOKED_BEEF,
+                        Items.MUTTON,
+                        Items.COOKED_MUTTON,
+                        Items.PORKCHOP,
+                        Items.COOKED_PORKCHOP,
+                        Items.CHICKEN,
+                        Items.COOKED_CHICKEN
+                );
+        valueLookupBuilder(ModTags.Items.FISH)
+                .add(
+                        Items.COD,
+                        Items.COOKED_COD,
+                        Items.SALMON,
+                        Items.COOKED_SALMON,
+                        Items.TROPICAL_FISH
+                );
         valueLookupBuilder(ModTags.Items.SMALL_ECHO)
                 .add(Items.ECHO_SHARD);
 

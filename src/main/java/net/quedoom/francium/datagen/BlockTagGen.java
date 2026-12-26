@@ -19,6 +19,21 @@ public class BlockTagGen extends QueTBlockTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider registries) {
+
+        valueLookupBuilder(ModTags.Blocks.KILN_BLOCKS)
+                .add(
+                        Blocks.BRICKS
+                );
+        valueLookupBuilder(ModTags.Blocks.MEGA_CAMPFIRE_COALS)
+                .add(
+                        Blocks.COAL_BLOCK,
+                        ModBlocks.MEGA_CAMPFIRE_COALS
+                );
+        valueLookupBuilder(ModTags.Blocks.MEGA_CAMPFIRE_FIRES)
+                .add(
+                        Blocks.FIRE,
+                        ModBlocks.MEGA_CAMPFIRE_FIRE
+                );
         // region conventional
         valueLookupBuilder(FranciumConventionalTags.Blocks.TUFF_COBBLESTONES)
                 .add(
