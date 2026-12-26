@@ -1,0 +1,15 @@
+{
+  "model": {
+    "type": "francium_2:animated",
+    "model": {
+      "type": "minecraft:special",
+      "base": "francium_2:item/mega_campfire_item_technical",
+      "model": {
+        "type": "francium_2:spinning_item",
+        "speed": 30,
+        "switch_seconds": 4,
+        "model": "francium_2:mega_campfire_item_geometry"
+      }
+    }
+  }
+}
