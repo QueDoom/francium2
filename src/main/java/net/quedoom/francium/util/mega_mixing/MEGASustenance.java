@@ -10,12 +10,8 @@ public class MEGASustenance {
     protected static final int MIDDLE = 13;
 
     protected final NonNullList<MEGAGoo> sustenance = NonNullList.withSize(27, MEGAGoo.EMPTY);
-    protected final Map<MEGAAdditiveType, Integer> strength = new HashMap<>();
 
     public MEGASustenance() {
-        for (MEGAAdditiveType type : MEGAAdditiveType.values()) {
-            strength.put(type, 0);
-        }
     }
 
     public MEGASustenance(MEGAGoo... goos) {
@@ -34,11 +30,6 @@ public class MEGASustenance {
     public MEGASustenance set(MEGAGoo goo, int x, int y, int z) {
         sustenance.set(index(x, y, z), goo);
 
-        return this;
-    }
-
-    public MEGASustenance setStrength(MEGAAdditiveType type, int value) {
-        strength.replace(type, value);
         return this;
     }
 
@@ -61,10 +52,5 @@ public class MEGASustenance {
         int index = y * 9 + z * 3 + x;
         if (index == MIDDLE) throw new IllegalArgumentException("There is no sustenance in the middle.");
         return index;
-    }
-
-    public int strength(MEGAAdditiveType type) {
-        if (!hasGoo()) return 0;
-        return strength.get(type);
     }
 }

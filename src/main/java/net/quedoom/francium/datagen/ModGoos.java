@@ -11,7 +11,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.init.ModRegistries;
 import net.quedoom.francium.util.mega_mixing.MEGAGoo;
-import net.quedoom.francium.util.mega_mixing.MEGASustenanceType;
 
 import java.util.Optional;
 
@@ -44,7 +43,7 @@ public class ModGoos {
     }
 
     public static void bootstrap(BootstrapContext<MEGAGoo> ctx) {
-        ctx.register(SLIME, new MEGAGoo("minecraft:slime_block", MEGASustenanceType.SLIME, Blocks.SLIME_BLOCK));
-        ctx.register(HONEY, new MEGAGoo("minecraft:honey_block_bottom", MEGASustenanceType.HONEY, Blocks.HONEY_BLOCK));
+        ctx.register(SLIME, new MEGAGoo("minecraft:slime_block", Blocks.SLIME_BLOCK));
+        ctx.register(HONEY, new MEGAGoo("minecraft:honey_block_bottom", Blocks.HONEY_BLOCK));
     }
 }
