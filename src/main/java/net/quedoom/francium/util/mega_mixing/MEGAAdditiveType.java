@@ -7,7 +7,7 @@ import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 
-public enum MEGAAdditiveType implements StringRepresentable {
+public enum MEGAAdditiveType implements StringRepresentable, Comparable<MEGAAdditiveType> {
     CHLOROPHYLL("chlorophyll"),
     ECHO("echo"),
     NETHER("nether"),
