@@ -2,6 +2,7 @@ package net.quedoom.francium.init;
 
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.quedoom.francium.Francium;
+import net.quedoom.francium.block.KilnBlock;
 import net.quedoom.francium.block.MEGAMixerCenterBlock;
 import net.quedoom.francium.block.entity.*;
 import net.quedoom.quet.init.QueTBlockEntity;
@@ -54,6 +55,8 @@ public class ModBlockEntities {
 
     public static final BlockEntityType<BrickOvenBlockEntity> BRICK_OVEN =
             Q.register("brick_oven", BrickOvenBlockEntity::new, ModBlocks.BRICK_OVEN);
+    public static final BlockEntityType<KilnBlockEntity> KILN =
+            Q.register("kiln", KilnBlockEntity::new, ModBlocks.KILN);
 
     
     public static void registerBlockEntities() {}

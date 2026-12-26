@@ -4,6 +4,9 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.world.item.*;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.item.*;
+import net.quedoom.francium.util.multiblock.KilnMultiblock;
+import net.quedoom.francium.util.multiblock.MEGACampfireMultiblock;
+import net.quedoom.francium.util.mega_mixing.MEGAMixerMultiblock;
 import net.quedoom.quet.datagen.lang.QTTranslationBuilder;
 import net.quedoom.quet.init.QueTItem;
 
@@ -97,7 +100,9 @@ public class ModItems {
     public static Item GLUE_MIX = Q.register("glue_mix");
     public static Item NETHER_GLUE = Q.register("nether_glue");
 
-    public static Item MEGA_MIXER_ITEM = Q.register("mega_mixer_item", MEGAMixerItem::new, false);
+    public static Item MEGA_MIXER_ITEM = Q.register("mega_mixer_item", p -> new MultiblockStuctureItem(MEGAMixerMultiblock.INSTANCE::buildFromBottom, p), false);
+    public static Item MEGA_CAMPFIRE_ITEM = Q.register("mega_campfire_item", p -> new MultiblockStuctureItem(MEGACampfireMultiblock.INSTANCE::buildRotated, p), false);
+    public static Item KILN_ITEM = Q.register("kiln_item", p -> new MultiblockStuctureItem(KilnMultiblock.INSTANCE::buildFromBottomRotated, p), false);
     public static Item MEGA_BOTTLE = Q.register("mega_bottle", MEGABottleItem::new);
 
     public static Item STRENGTHENED_SHAFT = Q.register(Q.create("strengthened_shaft"));

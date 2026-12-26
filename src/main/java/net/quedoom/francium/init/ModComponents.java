@@ -16,8 +16,8 @@ public class ModComponents {
     public static final DataComponentType<List<String>> MEGA_GOOS = Registry.register(
             BuiltInRegistries.DATA_COMPONENT_TYPE,
             Francium.of("mega_goos"),
-            DataComponentType.<List<MEGAGoo>>builder()
-                    .persistent(MEGAGoo.CODEC.listOf())
+            DataComponentType.<List<String>>builder()
+                    .persistent(Codec.STRING.listOf())
                     .networkSynchronized(ByteBufCodecs.STRING_UTF8.apply(ByteBufCodecs.list()))
                     .build());
     public static final DataComponentType<List<MEGAAddition>> MEGA_ADDITIONS = Registry.register(

@@ -55,6 +55,7 @@ public class  ModCreativeModeTabs {
       output.accept(ModItems.GLUE_MIX);
       output.accept(ModItems.NETHER_GLUE);
       output.accept(ModItems.FIRE_ESSENCE);
+      output.accept(ModItems.MEGA_BOTTLE);
 
       output.accept(ModItems.TOOLBOX);
       output.accept(ModItems.FLATTENED_ENDER_PEARL);

@@ -34,6 +34,7 @@ public class ModBlocks  {
             .strength(2.5F, 3.5F).sound(SoundType.WOOD));
     public static final Block OBSIDIAN_MIXER = Q.register("obsidian_mixer", ObsidianMixerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OBSIDIAN).noOcclusion().randomTicks());
     public static final Block BEDROCK_MIXER = Q.register("bedrock_mixer", MixerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BEDROCK).noOcclusion().randomTicks());
+
     public static final Block WOODEN_MERGER = Q.register("wooden_merger", WoodenMergerBlock::new, BlockBehaviour.Properties.of()
             .ignitedByLava().mapColor(Blocks.OAK_PLANKS.defaultMapColor()).instrument(NoteBlockInstrument.BASS)
             .strength(2.5F, 3.5F).sound(SoundType.WOOD));
@@ -41,11 +42,18 @@ public class ModBlocks  {
     public static final Block DEEP_MERGER = Q.register("deep_merger", DeepMergerBlock::new, BlockBehaviour.Properties.of()
             .noOcclusion().mapColor(Blocks.DRIPSTONE_BLOCK.defaultMapColor()).instrument(NoteBlockInstrument.BASS)
             .strength(4.5F, 3.5F).sound(SoundType.DEEPSLATE).requiresCorrectToolForDrops());
+
     public static final Block BUNDLE_TABLE = Q.register("bundle_table", BundleTableBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
     public static final Block TRADER_BENCH = Q.register("trader_bench", TraderBenchBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.OAK_PLANKS).noOcclusion());
+
     public static final Block MEGA_MIXER_ADDITIVES = Q.register("mega_mixer_additives", MEGAMixerAdditivesBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BARRIER).noCollision().noOcclusion().mapColor(MapColor.NONE), false);
     public static final Block MEGA_MIXER_GHOST = Q.register("mega_mixer_ghost", MEGAMixerGhostBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BARRIER).mapColor(MapColor.NONE).noOcclusion(), false);
     public static final Block MEGA_MIXER_CENTER = Q.register("mega_mixer_center", MEGAMixerCenterBlock::new, BlockBehaviour.Properties.ofFullCopy(MEGA_MIXER_ADDITIVES), false);
+
+    public static final Block MEGA_CAMPFIRE_COALS = Q.register("mega_campfire_coals", MEGACampfireCoals::new, BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_BLOCK), false);
+    public static final Block MEGA_CAMPFIRE_FIRE = Q.register("mega_campfire_fire", AirLikeBlock::new, BlockBehaviour.Properties.of().replaceable().noCollision().noLootTable(), false);
+
+    public static final Block KILN = Q.register("kiln", KilnBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS));
 
     public static final Block BRICK_OVEN = Q.register("brick_oven", BrickOvenBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion());
 
