@@ -27,6 +27,10 @@ public class ModAdditives {
     public static final ResourceKey<MEGAAddition> BIG_VEGO = key("big_vego");
     public static final ResourceKey<MEGAAddition> FIRE = key("fire");
     public static final ResourceKey<MEGAAddition> MAGMA = key("magma");
+    public static final ResourceKey<MEGAAddition> VANILLA_MEATS = key("vanilla_meat");
+    public static final ResourceKey<MEGAAddition> VANILLA_FISHES = key("vanilla_fish");
+    public static final ResourceKey<MEGAAddition> STEEL = key("steel");
+    public static final ResourceKey<MEGAAddition> STEEL_DUST = key("steel_dust");
 
     protected static ResourceKey<MEGAAddition> key(String name) {
         return ResourceKey.create(ModRegistries.MEGA_ADDITION, Francium.of(name));
@@ -56,12 +60,15 @@ public class ModAdditives {
     }
 
     public static void bootstrap(BootstrapContext<MEGAAddition> ctx) {
-        ctx.register(ECHO, new MEGAAddition(Francium.of("echo"), List.of(MEGAAdditiveType.ECHO), Items.ECHO_SHARD));
+        ctx.register(ECHO, new MEGAAddition(Francium.of("echo"), List.of(MEGAAdditiveType.ECHO), Items.ECHO_SHARD) );
         ctx.register(BIG_ECHO, new MEGAAddition(Francium.of("big_echo"), ModBlocks.ECHO_BLOCK.asItem(), MEGAAdditiveType.ECHO, MEGAAdditiveType.ECHO, MEGAAdditiveType.ECHO, MEGAAdditiveType.ECHO));
         ctx.register(VEGO, new MEGAAddition(Francium.of("vego"), Items.AIR, ModTags.Items.SMALL_VEGETATION, MEGAAdditiveType.CHLOROPHYLL));
         ctx.register(BIG_VEGO, new MEGAAddition(Francium.of("big_vego"), Items.AIR, ItemTags.LEAVES, MEGAAdditiveType.CHLOROPHYLL, MEGAAdditiveType.CHLOROPHYLL, MEGAAdditiveType.CHLOROPHYLL, MEGAAdditiveType.CHLOROPHYLL));
         ctx.register(FIRE, new MEGAAddition(Francium.of("nether"), ModItems.FIRE_ESSENCE, MEGAAdditiveType.NETHER));
         ctx.register(MAGMA, new MEGAAddition(Francium.of("nether"), Items.MAGMA_CREAM, MEGAAdditiveType.NETHER));
-
+        ctx.register(VANILLA_MEATS, new MEGAAddition(Francium.of("vanilla_meat"), Items.AIR, ModTags.Items.MEAT, MEGAAdditiveType.PROTEIN));
+        ctx.register(VANILLA_FISHES, new MEGAAddition(Francium.of("vanilla_fish"), Items.AIR, ModTags.Items.FISH, MEGAAdditiveType.PROTEIN));
+        ctx.register(STEEL, new MEGAAddition(Francium.of("steel"), ModItems.STEEL_INGOT, MEGAAdditiveType.METALLIC));
+        ctx.register(STEEL_DUST, new MEGAAddition(Francium.of("steel_dust"), ModItems.STEEL_DUST, MEGAAdditiveType.METALLIC));
     }
 }
