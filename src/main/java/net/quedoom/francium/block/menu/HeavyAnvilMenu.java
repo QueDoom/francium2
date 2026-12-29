@@ -66,14 +66,7 @@ public class HeavyAnvilMenu extends AnvilMenu {
                     }
 
                     if (result.isDamageableItem() && !usingBook) {
-                        int remaining1 = input.getMaxDamage() - input.getDamageValue();
-                        int remaining2 = addition.getMaxDamage() - addition.getDamageValue();
-                        int additional = remaining2 + result.getMaxDamage() * 12 / 100;
-                        int remaining = remaining1 + additional;
-                        int resultDamage = result.getMaxDamage() - remaining;
-                        if (resultDamage < 0) {
-                            resultDamage = 0;
-                        }
+                        int resultDamage = getResultDamage(input, addition, result);
 
                         if (resultDamage < result.getDamageValue()) {
                             result.setDamageValue(resultDamage);
@@ -182,5 +175,17 @@ public class HeavyAnvilMenu extends AnvilMenu {
             this.resultSlots.setItem(0, ItemStack.EMPTY);
             this.cost.set(0);
         }
+    }
+
+    private static int getResultDamage(ItemStack input, ItemStack addition, ItemStack result) {
+        int remaining1 = input.getMaxDamage() - input.getDamageValue();
+        int remaining2 = addition.getMaxDamage() - addition.getDamageValue();
+        int additional = remaining2 + result.getMaxDamage() * 12 / 100;
+        int remaining = remaining1 + additional;
+        int resultDamage = result.getMaxDamage() - remaining;
+        if (resultDamage < 0) {
+            resultDamage = 0;
+        }
+        return resultDamage;
     }
 }
