@@ -17,11 +17,18 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.item.crafting.CampfireCookingRecipe;
+import net.minecraft.world.item.crafting.RecipeManager;
+import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -31,7 +38,10 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.quedoom.francium.block.entity.FryingPanCampfireBlockEntity;
+import net.quedoom.francium.block.entity.MEGAMixerAdditivesBlockEntity;
 import net.quedoom.francium.entity.FlippingItemEntity;
+import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModEntityTypes;
 import net.quedoom.francium.init.ModTags;
@@ -65,7 +75,7 @@ public class FryingPanCampfireBlock extends CampfireLikeBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
-        return null;
+        return new FryingPanCampfireBlockEntity(worldPosition, blockState);
     }
 
     @Override
@@ -88,6 +98,19 @@ public class FryingPanCampfireBlock extends CampfireLikeBlock {
             itemStack.consume(1, player);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public @Nullable <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState blockState, BlockEntityType<T> type) {
+        if (level instanceof ServerLevel serverLevel) {
+            if (blockState.getValue(LIT)) {
+                RecipeManager.CachedCheck<SingleRecipeInput, CampfireCookingRecipe> quickCheck = RecipeManager.createCheck(RecipeType.CAMPFIRE_COOKING);
+                return createTickerHelper(
+                        type, ModBlockEntities.FRYING_PAN_CAMPFIRE, (innerLevel, pos, state, entity) -> FryingPanCampfireBlockEntity.tick(serverLevel, pos, state, entity, quickCheck)
+                );
+            }
+        }
+        return super.getTicker(level, blockState, type);
     }
 
     @Override

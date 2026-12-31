@@ -25,6 +25,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
 import net.quedoom.francium.block.FryingPanCampfireBlock;
+import net.quedoom.francium.init.ModComponents;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 
@@ -41,6 +42,9 @@ public class FlippingItemEntity extends Entity {
     private static final double JUMP_VELOCITY = 0.27;
     private static final double MAX_VELOCITY = 0.8;
     private static final double KEEP = 0.5;
+    public static final double COOK_RANGE = 0.4;
+
+    private float flipHeight;
 
     private float spin;
     private float spinO;
@@ -123,6 +127,8 @@ public class FlippingItemEntity extends Entity {
                 this.applyEffectsFromBlocksForLastMovements();
             } else {
                 this.move(MoverType.SELF, this.getDeltaMovement());
+                float height = (float) (this.getY() - (this.getOwner().getY() + REST_OFFSET));
+                if (height > this.flipHeight) this.flipHeight = height;
                 this.applyEffectsFromBlocks();
                 float friction = 0.98F;
                 if (this.onGround()) {
@@ -166,6 +172,15 @@ public class FlippingItemEntity extends Entity {
             this.spinO -= 360.0F;
         }
     }
+
+    public double getHeightAboveRest() {
+        return this.getY() - (this.getOwner().getY() + REST_OFFSET);
+    }
+
+    public boolean isNearPan() {
+        return this.getHeightAboveRest() <= COOK_RANGE;
+    }
+
     @Override
     public @NonNull BlockPos getBlockPosBelowThatAffectsMyMovement() {
         return this.getOwner();
@@ -255,6 +270,10 @@ public class FlippingItemEntity extends Entity {
 
     public ItemStack getItem() {
         return this.getEntityData().get(DATA_ITEM);
+    }
+    
+    public float getFlipHeight() {
+        return this.flipHeight;
     }
 
     public void setItem(final ItemStack itemStack) {
