@@ -30,3 +30,5 @@ accessible field net/minecraft/world/level/block/entity/CampfireBlockEntity cook
 accessible method net/minecraft/world/item/crafting/SingleItemRecipe result ()Lnet/minecraft/world/item/ItemStackTemplate;
 
 accessible field net/minecraft/world/item/component/CustomData tag Lnet/minecraft/nbt/CompoundTag;
+
+extend-enum  net/minecraft/world/inventory/RecipeBookType FRANCIUM_2_POT_COOKING

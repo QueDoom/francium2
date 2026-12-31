@@ -10,6 +10,8 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
+import net.quedoom.quet.block.entity.SingleItemBlockEntityRenderState;
+import net.quedoom.quet.block.entity.SingleItemBlockEntityRenderer;
 import org.jspecify.annotations.Nullable;
 
 public class BrickOvenBlockEntityRenderer extends SingleItemBlockEntityRenderer<BrickOvenBlockEntity, BrickOvenBlockEntityRenderer.BrickOvenBlockEntityRenderState> {

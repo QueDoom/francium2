@@ -14,7 +14,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.quedoom.francium.block.entity.BedrockPlateauEntity;
-import net.quedoom.francium.block.entity.SingleItemBlockEntity;
+import net.quedoom.quet.block.entity.SingleItemBlockEntity;
 import org.jspecify.annotations.Nullable;
 
 public abstract class SingleItemBlock extends BaseEntityBlock {

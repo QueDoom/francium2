@@ -19,6 +19,7 @@
     "OpenFurnacesNeedsTokenMixin",
     "OpenSmithingTableNeedsTokenMixin",
     "PlayerDestroyBlockMixin",
+    "RecipeBookTypeMixin",
     "RegisterBlockMixin",
     "RegisterItemMixin",
     "ShiftBlockBreakInteractionMixin",
@@ -29,6 +30,7 @@
   ],
   "client": [
     "AddModRangeSelectItemModelPropertiesMixin",
+    "GuiGraphicsExtractorMixin",
     "ShiftBlockBreakInteractionClientMixin",
     "ShiftUseInteractionClientMixin"
   ],

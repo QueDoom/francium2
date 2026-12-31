@@ -13,6 +13,7 @@ import net.quedoom.francium.block.BrickOvenBlock;
 import net.quedoom.francium.init.ModBlockEntities;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.recipe.BrickOvenRecipe;
+import net.quedoom.quet.block.entity.SingleItemBlockEntity;
 
 import java.util.Optional;
 

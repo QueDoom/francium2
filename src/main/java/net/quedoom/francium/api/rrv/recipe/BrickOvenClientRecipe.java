@@ -57,11 +57,8 @@ public class BrickOvenClientRecipe extends ReliableClientRecipeWithoutTransfer {
                 Minecraft.getInstance().font,
                 Component.translatable(Francium.translationString("rrv", BrickOvenRecipe.Type.ID, "cookingTime"), this.cookingTime / 20),
                 38, 48, -16777216, false);
-        int stokedFrame = this.stokedCampfireTicker.getTick() * 8 / this.stokedCampfireTicker.getDuration();
-        int stokedU = stokedFrame * 32;
         GuiAnimation.frames(context.guiGraphics(), FranciumRRVIntegration.STOKED_CAMPFIRE_WIDGET,
-                6, 23, 32, 32, 8, 256, 32,
-                (float) this.stokedCampfireTicker.getTick() / this.stokedCampfireTicker.getDuration());
+                6, 23, 32, 32, 8, 256, 32, this.stokedCampfireTicker);
 
         GuiAnimation.progress(context.guiGraphics(), FranciumRRVIntegration.WIDGETS,
                 44, 18, 0, 0, 15, 8, 128, 128,

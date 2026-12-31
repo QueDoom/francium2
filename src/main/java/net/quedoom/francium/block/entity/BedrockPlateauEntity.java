@@ -31,6 +31,7 @@ import net.quedoom.francium.init.ModRecipeTypes;
 import net.quedoom.francium.recipe.BedrockCrushingRecipe;
 import net.quedoom.francium.recipe.BedrockCrushingRecipeInput;
 import net.quedoom.francium.recipe.DeepMergingRecipe;
+import net.quedoom.quet.block.entity.SingleItemBlockEntity;
 import net.quedoom.quet.misc.QTLogger;
 import org.jspecify.annotations.Nullable;
 
