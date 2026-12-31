@@ -26,6 +26,7 @@ import net.quedoom.francium.recipe.WoodenMixerGlueType;
 import net.quedoom.francium.util.Glue;
 import net.quedoom.francium.util.chiseling.Chisel;
 import net.quedoom.francium.util.chiseling.SpecialActionType;
+import net.quedoom.francium.util.soup.Soup;
 import net.quedoom.quet.datagen.recipe.QueTRecipeProvider;
 import net.quedoom.quet.misc.GetPath;
 import net.quedoom.quet.misc.LocalizedGetPath;
@@ -200,6 +201,8 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                 registerOreDustMixing(recipes, Items.DIAMOND_ORE, Items.DEEPSLATE_DIAMOND_ORE, ModItems.DIAMOND_ORE_PILE, ModItems.DEEPSLATE_DIAMOND_ORE_PILE, ModItems.DIAMOND_DUST, Items.DIAMOND);
 //                registerOreMixing(recipes, Items.EMERALD_ORE, ModItems.EMERALD_ORE_PILE, ModItems.EMERALD_DUST, Items.EMERALD);
 //                registerOreMixing(recipes, Items.NETHER_QUARTZ_ORE, ModItems.QUARTZ_ORE_PILE, ModItems.QUARTZ_DUST, Items.QUARTZ);
+
+                potCooking(this, output, recipes);
 
                 qtRecipe.shaped(ModItems.DIRT_PILE, ModBlocks.COARSE_DIRT_SLAB, "DG", "GD")
                                 .define('D', ModItems.DIRT_PILE)
@@ -464,6 +467,104 @@ public class RecipeGen extends QueTRecipeProvider implements LocalizedGetPath {
                         .save(output);
             }
         };
+    }
+
+    private void potCooking(RecipeProvider provider, RecipeOutput output, FranciumRecipeHelper recipes) {
+        recipes.potCooking(Soup.BEETROOT_SOUP, Items.BEETROOT_SOUP, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.BEETROOT), provider.has(Items.BEETROOT))
+                .addIngredient(Items.BEETROOT)
+                .addIngredient(Items.BEETROOT)
+                .addIngredient(Items.BEETROOT)
+                .addIngredient(Items.BEETROOT)
+                .addIngredient(Items.BEETROOT)
+                .addIngredient(Items.BEETROOT)
+                .save(output, "beetroot_soup");
+
+        recipes.potCooking(Soup.MUSHROOM_STEW, Items.MUSHROOM_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .save(output, "mushroom_stew");
+
+        recipes.potCooking(Soup.RABBIT_STEW, Items.RABBIT_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.COOKED_RABBIT), provider.has(Items.COOKED_RABBIT))
+                .addIngredient(Items.COOKED_RABBIT)
+                .addIngredient(Items.CARROT)
+                .addIngredient(Items.BAKED_POTATO)
+                .addIngredient(Ingredient.of(Items.BROWN_MUSHROOM, Items.RED_MUSHROOM))
+                .save(output, "rabbit_stew");
+
+        // region Suspicious Stew (10 recipes)
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_SATURATION, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Ingredient.of(Items.DANDELION, Items.GOLDEN_DANDELION, Items.BLUE_ORCHID))
+                .save(output, "suspicious_stew_saturation");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_NIGHT_VISION, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Ingredient.of(Items.POPPY, Items.TORCHFLOWER))
+                .save(output, "suspicious_stew_night_vision");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_FIRE_RESISTANCE, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.ALLIUM)
+                .save(output, "suspicious_stew_fire_resistance");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_BLINDNESS, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Ingredient.of(Items.AZURE_BLUET, Items.OPEN_EYEBLOSSOM))
+                .save(output, "suspicious_stew_blindness");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_WEAKNESS, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Ingredient.of(Items.RED_TULIP, Items.ORANGE_TULIP, Items.WHITE_TULIP, Items.PINK_TULIP))
+                .save(output, "suspicious_stew_weakness");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_REGENERATION, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.OXEYE_DAISY)
+                .save(output, "suspicious_stew_regeneration");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_JUMP_BOOST, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.CORNFLOWER)
+                .save(output, "suspicious_stew_jump_boost");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_POISON, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.LILY_OF_THE_VALLEY)
+                .save(output, "suspicious_stew_poison");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_WITHER, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.WITHER_ROSE)
+                .save(output, "suspicious_stew_wither");
+
+        recipes.potCooking(Soup.SUSPICIOUS_STEW_NAUSEA, Items.SUSPICIOUS_STEW, 200)
+                .unlockedBy(RecipeProvider.getHasName(Items.RED_MUSHROOM), provider.has(Items.RED_MUSHROOM))
+                .addIngredient(Items.RED_MUSHROOM)
+                .addIngredient(Items.BROWN_MUSHROOM)
+                .addIngredient(Items.CLOSED_EYEBLOSSOM)
+                .save(output, "suspicious_stew_nausea");
+        // endregion Suspicious Stew (10 recipes)
     }
 
     private void registerMetalMixing(

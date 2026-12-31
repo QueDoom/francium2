@@ -21,6 +21,7 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
+import net.quedoom.francium.block.entity.PotCampfireBlockEntity;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.util.SetBlocker;
 import org.jspecify.annotations.Nullable;
@@ -44,6 +45,6 @@ public class PotCampfireBlock extends CampfireLikeBlock {
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos worldPosition, BlockState blockState) {
-        return null;
+        return new PotCampfireBlockEntity(worldPosition, blockState);
     }
 }
