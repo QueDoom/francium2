@@ -15,6 +15,7 @@ import net.quedoom.francium.Francium;
 import net.quedoom.francium.init.ModBlocks;
 import net.quedoom.francium.init.ModItems;
 import net.quedoom.francium.recipe.BrickOvenRecipe;
+import net.quedoom.francium.util.soup.Soup;
 import net.quedoom.quet.misc.GetPath;
 
 import java.util.Arrays;
@@ -313,5 +314,8 @@ public record FranciumRecipeHelper(RecipeProvider provider, RecipeOutput output,
     }
     public void brickOven(ItemLike result, int cookingTime, String suffix, ItemLike... inputs) {
         brickOven(Ingredient.of(inputs), Arrays.asList(inputs).getFirst(), cookingTime, new ItemStackTemplate(result.asItem()), suffix);
+    }
+    public PotCookingRecipeBuilder potCooking(Soup result, ItemLike itemResult, int cookingTime) {
+        return new PotCookingRecipeBuilder(itemResult, result, cookingTime, namespace);
     }
  }

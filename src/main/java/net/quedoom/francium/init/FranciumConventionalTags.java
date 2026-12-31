@@ -23,6 +23,8 @@ public class FranciumConventionalTags {
         public static final TagKey<Item> STEEL_INGOTS = C.create("ingots/steel");
         public static final TagKey<Item> RAW_DIAMONDS = C.create("raw_materials/diamond");
         public static final TagKey<Item> RAW_MATERIALS = C.create("raw_materials");
+
+        public static final TagKey<Item> DRINKS_MILK = C.create("drinks/milk");
     }
     public static class Piles {
         public static final TagKey<Item> SANDS = pile("sands");

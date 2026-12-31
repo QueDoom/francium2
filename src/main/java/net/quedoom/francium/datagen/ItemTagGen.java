@@ -12,10 +12,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.init.*;
-import net.quedoom.francium.util.TagSet;
-import net.quedoom.francium.util.TagSets;
 import net.quedoom.quet.init.ModRegistrator;
 import net.quedoom.quet.init.QueTTag;
+import net.quedoom.quet.misc.TagSet;
+import net.quedoom.quet.misc.TagSets;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -270,6 +270,11 @@ public class ItemTagGen extends FabricTagsProvider.ItemTagsProvider {
                 .addOptionalTag(FranciumConventionalTags.Items.RAW_DIAMONDS);
         valueLookupBuilder(ConventionalItemTags.RAW_MATERIALS)
                 .add(ModItems.RAW_COPPER_CLUMP);
+
+        valueLookupBuilder(FranciumConventionalTags.Items.DRINKS_MILK)
+                .add(
+                        Items.MILK_BUCKET
+                );
     }
 
     private void pilesAndDustsConventional() {
