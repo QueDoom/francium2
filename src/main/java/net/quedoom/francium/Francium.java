@@ -10,9 +10,9 @@ import net.minecraft.world.level.block.Blocks;
 import net.quedoom.francium.api.LoadedMods;
 import net.quedoom.francium.api.prickle.FranciumConfigManager;
 import net.quedoom.francium.init.*;
-import net.quedoom.francium.util.Packs;
 import net.quedoom.francium.util.mega_mixing.render.AdditionModels;
 import net.quedoom.quet.datagen.lang.QTTranslationBuilder;
+import net.quedoom.quet.misc.Packs;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -64,6 +64,7 @@ public class Francium implements ModInitializer {
 
 		ModEntityTypes.registerEntityTypes();
 
+		ModRecipeBooks.register();
 		ModRecipeTypes.registerRecipeTypes();
 
 		ModMenuTypes.registerMenus();

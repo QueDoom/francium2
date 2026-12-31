@@ -53,7 +53,7 @@ public class ModBlocks  {
     public static final Block MEGA_CAMPFIRE_COALS = Q.register("mega_campfire_coals", MEGACampfireCoals::new, BlockBehaviour.Properties.ofFullCopy(Blocks.COAL_BLOCK), false);
     public static final Block MEGA_CAMPFIRE_FIRE = Q.register("mega_campfire_fire", AirLikeBlock::new, BlockBehaviour.Properties.of().replaceable().noCollision().noLootTable(), false);
 
-    public static final Block KILN = Q.register("kiln", KilnBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS));
+    public static final Block KILN = Q.register("kiln", KilnBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS), false);
 
     public static final Block BRICK_OVEN = Q.register("brick_oven", BrickOvenBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.BRICKS).noOcclusion());
 

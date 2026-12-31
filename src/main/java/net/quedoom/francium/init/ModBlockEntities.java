@@ -1,5 +1,6 @@
 package net.quedoom.francium.init;
 
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.quedoom.francium.Francium;
 import net.quedoom.francium.block.KilnBlock;
@@ -46,6 +47,11 @@ public class ModBlockEntities {
             Q.register("stoked_fire", StokedFireEntity::new, ModBlocks.STOKED_FIRE);
     public static final BlockEntityType<StokedCampfireBlockEntity> STOKED_CAMPFIRE =
             Q.register("stoked_campfire", StokedCampfireBlockEntity::new, ModBlocks.STOKED_CAMPFIRE);
+
+    public static final BlockEntityType<FryingPanCampfireBlockEntity> FRYING_PAN_CAMPFIRE =
+            Q.register("frying_pan_campfire", FryingPanCampfireBlockEntity::new, ModBlocks.FRYING_PAN_CAMPFIRE);
+    public static final BlockEntityType<PotCampfireBlockEntity> POT_CAMPFIRE =
+            Q.register("pot_campfire", PotCampfireBlockEntity::new, ModBlocks.POT_CAMPFIRE);
 
     public static final BlockEntityType<FanBlockEntity> FAN =
             Q.register("fan", FanBlockEntity::new, ModBlocks.FAN);

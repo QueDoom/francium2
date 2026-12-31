@@ -231,6 +231,25 @@ public class ModRecipeTypes {
             new RecipeSerializer<>(BrickOvenRecipe.CODEC, BrickOvenRecipe.STREAM_CODEC)
     );
 
+    public static final RecipeType<PotCookingRecipe> POT_COOKING = Registry.register(
+            BuiltInRegistries.RECIPE_TYPE,
+            Francium.of(PotCookingRecipe.Type.ID),
+            new RecipeType<PotCookingRecipe>() {
+                @Override
+                public String toString() {
+                    return PotCookingRecipe.Type.ID;
+                }
+            }
+    );
+
+    public static final RecipeSerializer<PotCookingRecipe> POT_COOKING_SERIALIZER = Registry.register(
+            BuiltInRegistries.RECIPE_SERIALIZER,
+            Francium.of(PotCookingRecipe.Type.ID),
+            new RecipeSerializer<>(PotCookingRecipe.CODEC, PotCookingRecipe.STREAM_CODEC)
+    );
+
+
+
 
 
     public static void registerRecipeTypes() {}

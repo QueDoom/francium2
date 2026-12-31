@@ -7,6 +7,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.resources.Identifier;
 import net.quedoom.francium.Francium;
+import net.quedoom.francium.item.ItemFlipHeight;
 import net.quedoom.francium.util.mega_mixing.MEGAAddition;
 import net.quedoom.francium.util.mega_mixing.MEGAGoo;
 
@@ -27,6 +28,14 @@ public class ModComponents {
                     .persistent(MEGAAddition.CODEC.listOf())
                     .networkSynchronized(MEGAAddition.STREAM_CODEC.apply(ByteBufCodecs.list()))
                     .build());
+    public static final DataComponentType<ItemFlipHeight> FLIP_HEIGHT = Registry.register(
+            BuiltInRegistries.DATA_COMPONENT_TYPE,
+            Francium.of("flip_height"),
+            DataComponentType.<ItemFlipHeight>builder()
+                    .persistent(ItemFlipHeight.CODEC)
+                    .networkSynchronized(ItemFlipHeight.STREAM_CODEC)
+                    .build()
+    );
 
     public static void register() {
     }

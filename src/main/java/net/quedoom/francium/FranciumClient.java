@@ -5,6 +5,7 @@ import cc.cassian.rrv.api.recipe.ItemView;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.recipe.v1.sync.ClientRecipeSynchronizedEvent;
 import net.fabricmc.fabric.api.event.lifecycle.v1.CommonLifecycleEvents;
+import net.fabricmc.fabric.api.item.v1.ItemComponentTooltipProviderRegistry;
 import net.fabricmc.fabric.api.recipe.v1.sync.SynchronizedRecipes;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
@@ -68,6 +69,8 @@ public class FranciumClient implements ClientModInitializer {
                 Francium.of("animated"),
                 AnimatedItemModel.Unbaked.MAP_CODEC
         );
+
+        ItemComponentTooltipProviderRegistry.addLast(ModComponents.FLIP_HEIGHT);
 
         EntityRenderers.register(ModEntityTypes.STEEL_IN_A_BOTTLE, ThrownItemRenderer::new);
         EntityRenderers.register(ModEntityTypes.FLIPPING_ITEM, FlippingItemEntityRenderer::new);
