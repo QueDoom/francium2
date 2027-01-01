@@ -64,7 +64,6 @@ public class Francium implements ModInitializer {
 
 		ModEntityTypes.registerEntityTypes();
 
-		ModRecipeBooks.register();
 		ModRecipeTypes.registerRecipeTypes();
 
 		ModMenuTypes.registerMenus();

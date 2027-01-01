@@ -2,7 +2,6 @@ package net.quedoom.francium.util.soup;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.core.component.DataComponents;
@@ -60,10 +59,6 @@ public record Soup(Identifier texture, String name, ItemStackTemplate item) {
     }
     public static Soup create(String textureFileName, String name, ItemStackTemplate item) {
         return new Soup(Francium.of("textures/gui/sprites/campfire_pot/" + textureFileName + "_soup.png"), name, item);
-    }
-
-    public void render(GuiGraphicsExtractor extractor, int x, int y, int fill) {
-        extractor.blit(texture, x, y, x + 20, y + Math.min(fill, 53), 0f, 1f, 0f, 1f);
     }
 
     public boolean matches(Soup other) {

@@ -19,7 +19,6 @@
     "OpenFurnacesNeedsTokenMixin",
     "OpenSmithingTableNeedsTokenMixin",
     "PlayerDestroyBlockMixin",
-    "RecipeBookTypeMixin",
     "RegisterBlockMixin",
     "RegisterItemMixin",
     "ShiftBlockBreakInteractionMixin",

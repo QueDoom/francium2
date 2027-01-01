@@ -14,6 +14,7 @@ public class ModStats {
     public static final Identifier INTERACTION_WITH_WOODEN_MERGER = makeCustomStat("interaction_with_wooden_merger", StatFormatter.DEFAULT);
     public static final Identifier INTERACTION_WITH_DEEP_MERGER = makeCustomStat("interaction_with_deep_merger", StatFormatter.DEFAULT);
     public static final Identifier INTERACTION_WITH_BUNDLE_TABLE = makeCustomStat("interaction_with_bundle_table", StatFormatter.DEFAULT);
+    public static final Identifier INTERACTION_WITH_POT_CAMPFIRE = makeCustomStat("interaction_with_pot_campfire", StatFormatter.DEFAULT);
     public static final Identifier EAT_EIGHTHS_BLOCK = makeCustomStat("eat_eighths_block", StatFormatter.DEFAULT);
 
 

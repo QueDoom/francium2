@@ -6,15 +6,33 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
+import net.quedoom.francium.block.entity.PotCampfireBlockEntity;
 import net.quedoom.francium.init.ModMenuTypes;
+import net.quedoom.francium.util.soup.Soup;
 import org.jspecify.annotations.Nullable;
 
+import java.util.List;
+
 public class PotCookingMenu extends AbstractContainerMenu {
-    private Inventory playerInventory;
+    private static final int POT_COLUMNS = 3, POT_ROWS = 2;
+    private static final int POT_X = 30, POT_Y = 17;
+
+    private final PotCampfireBlockEntity entity;
 
     public PotCookingMenu(int containerId, Inventory inventory) {
+        this(containerId, inventory, null);
+    }
+
+    public PotCookingMenu(int containerId, Inventory inventory, PotCampfireBlockEntity entity) {
         super(ModMenuTypes.POT_COOKING, containerId);
-        this.playerInventory = inventory;
+        this.entity = entity;
+
+        for (int row = 0; row < POT_ROWS; row++) {
+            for (int column = 0; column < POT_COLUMNS; column++) {
+                this.addSlot(new Slot(entity, column + row * POT_COLUMNS,
+                        POT_X + column * 18, POT_Y + row * 18));
+            }
+        }
 
         this.addStandardInventorySlots(inventory, 8, 84);
     }
@@ -26,7 +44,7 @@ public class PotCookingMenu extends AbstractContainerMenu {
 
         ItemStack stack = slot.getItem();
         ItemStack original = stack.copy();
-        int potSlots = 6;
+        int potSlots = POT_COLUMNS * POT_ROWS;
 
         if (slotIndex < potSlots) {
             if (!this.moveItemStackTo(stack, potSlots, this.slots.size(), true)) return ItemStack.EMPTY;
@@ -47,6 +65,10 @@ public class PotCookingMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return true;
+        return this.entity.stillValid(player);
+    }
+
+    public List<Soup> getSoups() {
+        return this.entity.getSoups();
     }
 }

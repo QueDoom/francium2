@@ -27,6 +27,7 @@ import net.quedoom.francium.api.rrv.recipe.ForbiddenClientRecipe;
 import net.quedoom.francium.block.entity.*;
 import net.quedoom.francium.block.menu.BundleTableScreen;
 import net.quedoom.francium.block.menu.DeepMergerScreen;
+import net.quedoom.francium.block.menu.PotCookingScreen;
 import net.quedoom.francium.block.menu.WoodenMergerScreen;
 import net.quedoom.francium.datagen.recipe.FranciumSyncedRecipes;
 import net.quedoom.francium.entity.render.FlippingItemEntityRenderer;
@@ -78,6 +79,7 @@ public class FranciumClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.WOODEN_MERGER, WoodenMergerScreen::new);
         MenuScreens.register(ModMenuTypes.DEEP_MERGER, DeepMergerScreen::new);
         MenuScreens.register(ModMenuTypes.BUNDLE_TABLE, BundleTableScreen::new);
+        MenuScreens.register(ModMenuTypes.POT_COOKING, PotCookingScreen::new);
 
         ModParticles.client();
 
